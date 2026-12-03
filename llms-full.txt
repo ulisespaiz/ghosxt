@@ -39,7 +39,7 @@ This file is the full-content companion to llms.txt (https://ghosxt.com/llms.txt
 
 ## https://ghosxt.com/managed-it-services
 
-Title: Managed IT Services | Ghosxt – California
+Title: Managed IT Services in Monterey County | Ghosxt
 Meta description: Managed IT for California small business: MDR, 24/7 remote monitoring, patching, helpdesk, M365 & backup. Engineer with DoD infrastructure experience.
 
 # Managed IT Services for California Small Business
@@ -120,7 +120,7 @@ A: Yes. For US-based clients outside our drive radius we deliver the same manage
 Q: What can't you do remotely?
 A: Anything physical: a failed workstation, a network drop, a new-hire desk setup, or an office move. Within Monterey County and surrounding areas we go on-site for that. Elsewhere, laptops ship sealed to the person and set themselves up on first boot, and a lost or departing employee's laptop is locked or erased remotely. If a job needs an engineer in your building and you are outside our on-site area, we say so up front.
 Q: What hours do you cover if we're on the East Coast?
-A: Routine help desk runs 8am to 6pm Pacific, Monday through Friday, which is 11am to 9pm Eastern. Routine requests filed overnight are picked up at the start of the next business day. Monitoring keeps running around the clock, and on an actual or reasonably suspected critical incident you hear from the owner within 4 hours. Compliance & Continuity includes after-hours support and 24/7 SOC threat monitoring and response; on the other tiers, after-hours help is available on request.
+A: Routine help desk runs 8am to 6pm Pacific, Monday through Friday, which is 11am to 9pm Eastern. Routine requests filed overnight are picked up at the start of the next business day. Monitoring keeps running around the clock, and on an actual or reasonably suspected critical incident you hear from the owner within 4 hours. Compliance & Continuity adds 24/7 SOC threat monitoring and response. On every plan, after-hours help is available on request.
 Q: Who actually answers when we call?
 A: Ulises Paiz, the owner and the engineer who manages your environment. Support is US-based; there is no offshore tier-1 queue and no script.
 Q: How much does remote managed IT cost?
@@ -136,7 +136,7 @@ A: No. Tiny Team covers 1 to 4 users at a flat $600 per month; the per-user tier
 
 ## https://ghosxt.com/help-desk-it-support
 
-Title: IT Help Desk & IT Support | Ghosxt – California
+Title: IT Help Desk & Support, Monterey County | Ghosxt
 Meta description: IT help desk & support for California small business: live US-based help, direct access to the owner, remote & on-site. No offshore scripts.
 
 # IT Help Desk & IT Support for California Small Business
@@ -174,7 +174,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 
 ## https://ghosxt.com/it-consulting-vcio
 
-Title: IT Consulting & vCIO Services | Ghosxt – California
+Title: IT Consulting & vCIO Services, Monterey County | Ghosxt
 Meta description: IT consulting & vCIO services for California small business: roadmap, budget planning & compliance strategy from an engineer with DoD infrastructure.
 
 # IT Consulting & vCIO Services for Small Business
@@ -265,7 +265,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 
 ## https://ghosxt.com/managed-detection-response
 
-Title: Managed Detection & Response (MDR) for SMBs | Ghosxt
+Title: Managed Detection & Response, Monterey County | Ghosxt
 Meta description: Managed detection and response with a 24/7 SOC for Monterey County small businesses: endpoints, network and cloud, human-reviewed alerts, containment.
 
 # Managed Detection & Response (MDR)
@@ -303,8 +303,8 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 
 ## https://ghosxt.com/penetration-testing
 
-Title: Penetration Testing for Small Business | Ghosxt
-Meta description: We scope and coordinate manual, adversarial penetration testing for small business networks and web apps, overseen by an engineer with DoD infrastructure.
+Title: Penetration Testing, Monterey County SMBs | Ghosxt
+Meta description: Penetration testing scoped and coordinated for Monterey County small businesses, overseen by an engineer with DoD infrastructure experience.
 
 # Penetration Testing for Small Business
 A vulnerability scanner tells you what's theoretically wrong. A penetration test tells you what an attacker could actually do with it. Ghosxt scopes and coordinates manual, adversarial testing on Central Coast small business networks and web applications, overseen by an engineer with DoD infrastructure experience, not a scanner running on autopilot.
@@ -340,7 +340,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 
 ## https://ghosxt.com/zero-trust-security
 
-Title: Zero Trust Security for Small Business | Ghosxt
+Title: Zero Trust Security, Monterey County SMBs | Ghosxt
 Meta description: Zero trust for a small business, in practice: identity first, device checks, least access, on the Microsoft 365 or Google Workspace you already pay for.
 
 # Zero Trust Security for Small Business
@@ -420,8 +420,8 @@ Book a free assessment, or call (831) 204-0501. See what a cloud VoIP move would
 
 ## https://ghosxt.com/cloud-services
 
-Title: Cloud Services & Microsoft 365 | Ghosxt – California
-Meta description: Microsoft 365 hardening and hybrid cloud planning for California small business. Engineer with DoD infrastructure experience, hardened tenants, clean migrations.
+Title: Microsoft 365 & Cloud Services, Monterey County | Ghosxt
+Meta description: Microsoft 365 hardening with Intune, Defender and Conditional Access, Google Workspace with phishing-resistant MFA, clean migrations. Monterey County.
 
 # Cloud Services and Microsoft 365 for California Small Business
 A cloud tenant set up in an afternoon and never hardened is where most of the small-business breaches we see begin, and nobody can show what is locked down. Ghosxt, run by an engineer with DoD infrastructure experience, provides cloud services for small businesses across Monterey County and surrounding areas: Microsoft 365 management and baseline hardening in every managed IT plan at published pricing, migrations and projects quoted per scope.
@@ -432,6 +432,7 @@ Cloud Services and Microsoft 365 for California Small Business: at a glance
 "Move to the cloud" was the slogan that built a generation of overpriced consulting engagements. Most small businesses do not need a cloud strategy deck. They need someone who knows how to set Microsoft 365 up properly, decide what genuinely belongs in Azure, and keep everything running without quietly leaking data to the internet. Ghosxt does that work. Built on a Federal-grade engineer's playbook, applied to small business. On-site across Monterey County and California, remote across the United States.
 The cloud is not a single thing and it is not always the right answer. Some workloads belong in M365. Some belong on an on-premises virtualization host. Some belong in Azure. The decision is rarely about technology and almost always about latency, data sovereignty, line-of-business app compatibility, and cost over a five-year window. We make the call honestly because we are not selling cloud licenses on commission.
 ## Microsoft 365 done right
+What we deliver is the tenant most providers skip:
 ### Defender for Business & Defender for Endpoint
 ### Conditional Access
 ### Microsoft Intune
@@ -460,7 +461,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 
 ## https://ghosxt.com/backup-disaster-recovery
 
-Title: Backup & Disaster Recovery | Ghosxt – California
+Title: Backup & Disaster Recovery, Monterey County | Ghosxt
 Meta description: Cloud backup for Microsoft 365 and Google Workspace, plus business continuity planning, for California small business. Free assessment.
 
 # Backup and Disaster Recovery for California Small Business
@@ -502,7 +503,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 
 ## https://ghosxt.com/network-design
 
-Title: Network Design & Architecture | Ghosxt – California
+Title: Network Design & Deployment, Monterey County | Ghosxt
 Meta description: Network design, VLAN segmentation, firewall & wireless for California small business. Engineer with DoD infrastructure experience, vendor-neutral.
 
 # Network Design and Architecture for California Small Business
@@ -1719,7 +1720,7 @@ A: Start with a free 30-minute assessment. We will look at your environment, tel
 
 ## https://ghosxt.com/contact
 
-Title: Contact Ghosxt | Free IT Assessment – California
+Title: Contact Ghosxt: Free IT Assessment, Monterey County
 Meta description: Contact Ghosxt to schedule a free IT assessment for your California small business, straight answers, no sales scripts.
 
 # Let's Talk About Your IT Needs
@@ -1781,7 +1782,7 @@ Specific fixes for specific problems: the kind of writeup the engineer keeps in 
 
 ## https://ghosxt.com/services
 
-Title: IT Services | Ghosxt – California
+Title: IT Services for Monterey County Small Business | Ghosxt
 Meta description: Full IT service catalog for California small business: managed IT, cybersecurity, cloud, backup & DR, network design, web development, C-TPAT compliance.
 
 # IT Services for California Small Business
@@ -1813,7 +1814,6 @@ Already have an IT person or team? We augment them (help-desk overflow, after-ho
 ### Break-Fix vs. Managed IT
 Not sure whether to just call someone when IT breaks or pay to have it managed? An honest, jargon-free comparison of cost, downtime, security, and which model actually fits your business.
 ### What Managed IT Costs
-Real numbers for Monterey County and the Central Coast: our published tiers, how MSPs price, and three worked examples with the arithmetic shown.
 ### IT for Nonprofits on Google Workspace
 ### Remote, Mac-First Teams
 ### Remote IT Support, Nationwide
@@ -1826,4 +1826,5 @@ Real numbers for Monterey County and the Central Coast: our published tiers, how
 ### VoIP & Business Phone Systems
 ### Managed Detection & Response
 ## Service areas by county
+We serve California small business on-site across the Central Coast and South Bay, and remotely nationwide. Browse by county:
 ## Not sure which service you need?
