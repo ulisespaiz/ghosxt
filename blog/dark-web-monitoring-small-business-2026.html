@@ -350,21 +350,6 @@
       </div>
     </main>
 
-    <div class="cookie-banner" id="cookieBanner">
-      <div class="cookie-banner-container">
-        <div class="cookie-content">
-          <div class="cookie-icon"><i class="fi fi-rs-cookie"></i></div>
-          <div class="cookie-text">
-            <p class="cookie-message">We use cookies to measure traffic and improve the site. Choose Accept All to consent. <a href="/privacy-policy" class="cookie-link">Privacy Policy</a></p>
-          </div>
-        </div>
-        <div class="cookie-actions">
-          <button class="cookie-btn cookie-btn-secondary" id="cookieDecline">Decline</button>
-          <button class="cookie-btn cookie-btn-primary" id="cookieAccept">Accept All</button>
-        </div>
-      </div>
-    </div>
-
     <footer class="footer" id="footerSection">
       <div class="footer-container">
         <div class="footer-brand-row">
@@ -587,17 +572,6 @@
         scrollBtn.classList.toggle("visible", window.scrollY > 400);
       });
       scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-      // Cookie banner
-      const banner = document.getElementById("cookieBanner");
-      if (!localStorage.getItem("cookieConsent")) banner.style.display = "flex";
-      document.getElementById("cookieAccept").addEventListener("click", () => {
-        localStorage.setItem("cookieConsent", "accepted");
-        banner.style.display = "none";
-      });
-      document.getElementById("cookieDecline").addEventListener("click", () => {
-        localStorage.setItem("cookieConsent", "declined");
-        banner.style.display = "none";
-      });
     </script>
     <!-- ghosxt:mobile-cta-bar -->
     <div class="mobile-cta-bar" aria-label="Quick contact">
