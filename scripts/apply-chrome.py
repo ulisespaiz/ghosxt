@@ -110,7 +110,7 @@ def insert_cookie_banner_after_main(text, cookie_banner_block, had_banner):
     apply_to_file), before remove_cookie_banner_before_nav has had a
     chance to strip an existing banner out of body_top.
     """
-    if not had_banner:
+    if not had_banner or not cookie_banner_block.strip():
         return text
     main_end_marker = "</main>"
     idx = text.find(main_end_marker)
