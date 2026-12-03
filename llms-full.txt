@@ -1125,7 +1125,7 @@ Ransomware that reaches an OT segment stops the shop floor, and the ERP outage t
 ### NIST SP 800-82 for ICS and SCADA security
 ## Common IT problems we see at manufacturers
 ### Legacy CNC controller hit by ransomware
-### CAD server failed before a customer release
+### Main office workstation drive started failing
 ### Shop-floor wifi dead spots killing handhelds
 ### Ex-engineer kept VPN access to the PLM system
 ## Sub-industries we serve in manufacturing
@@ -1170,7 +1170,7 @@ An EHR outage in the middle of a clinic day costs revenue and trust, and a lost 
 ### FTC Health Breach Notification Rule and online tracking
 ## Common IT problems we see at healthcare practices
 ### EHR offline mid-clinic-day
-### Ransomware attempt at a healthcare practice
+### Clinic server offline after a routine update
 ### Lost laptop with PHI
 ### Vendor breach with no BAA on file
 ## Sub-industries we serve in healthcare
@@ -1350,7 +1350,7 @@ Your project files are the business, and a BIM model that will not open over the
 ### Federal project flow-down (NIST 800-171 / CMMC)
 ## Common engineering IT problems we fix
 ### Five-minute file open over the VPN
-### Four-terabyte BIM vault, backup never tested
+### Update reboots kept out of the workday
 ### Engineer left, downloaded the project archive
 ### Remote-engineer device with no enforced encryption
 ## We also support other MSPs with engineering escalation

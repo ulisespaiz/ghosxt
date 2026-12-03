@@ -591,9 +591,9 @@
                     <path d="M15 9 V8 a2 2 0 0 1 4 0 V9"/>
                   </svg>
                 </div>
-                <h3>Ransomware attempt at a healthcare practice</h3>
+                <h3>Clinic server offline after a routine update</h3>
               </div>
-              <p>A healthcare practice had a single workstation hit with a ransomware loader after a phishing click. The endpoint detection product we had deployed flagged the behavior and isolated the workstation within seconds, before the encryption could spread to the file server or the imaging system. The post-incident work confirmed the practice had a clean backup of its mail and shared files from the prior night, held outside the tenant. <!-- [VERIFY] --> We rebuilt the affected workstation from scratch, audited the practice's full PHI footprint to confirm no exfiltration, and ran the documentation through a written incident response so the file is ready if a future event ever crosses a breach threshold.</p>
+              <p>After a routine host update, a clinic's virtualization server came back up with no network, taking its domain controllers and practice database with it. We recovered it from the server's out-of-band management console without a drive to the office, set the virtual servers to start in the right order (domain controllers first, then the database server that depends on them), opened a warranty case on the failing onboard network card, and planned a second network link and a battery backup for the rack. The fix list came from what actually broke, not from a generic checklist.</p>
             </article>
 
             <article class="scenario-card">
@@ -627,15 +627,6 @@
               <p>A practice was notified by a third-party patient-communication vendor that the vendor had been breached and the practice's patient list was affected. The first question OCR asks in that situation is whether a Business Associate Agreement was in place. The practice could not find one. We rebuilt the BAA inventory across all vendors, retroactively signed where signing was still possible, and walked the practice through the affected-individual notification process under both HIPAA and the California CMIA. The remediation also produced a vendor-onboarding control that prevents new vendors from being plugged in without a signed BAA on file.</p>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section class="vertical-section">
-        <div class="container">
-          <blockquote class="pull-quote">
-            <p>"Ghosxt has been the steady hand on our IT through a stretch where everything in healthcare felt like it was changing at once. Ulises is responsive, he documents everything, and the cybersecurity work he did genuinely improved how the practice operates. We sleep better knowing the back-end is being looked after by someone who treats it like it matters."</p>
-            <cite>Healthcare client, multi-year Ghosxt partner<!-- [VERIFY: testimonial attribution and consent] --></cite>
-          </blockquote>
         </div>
       </section>
 
