@@ -105,6 +105,14 @@
   opacity: 0.7;
 }
 
+/* Inline links in the hero lead used the browser's default blue; use the
+   brand red. The lead sits at 0.7 opacity, so the darker red-dark tone is
+   needed to keep the link above 4.5:1 contrast. */
+.hero-subtitle a {
+  color: var(--ghosxt-red-dark);
+  text-underline-offset: 2px;
+}
+
 .hero-buttons {
   display: flex;
   gap: 12px;
@@ -5374,13 +5382,20 @@ main > div:not(.hero-section) .problem-badge .badge-container,
 
   .hero-buttons {
     flex-direction: column;
-    width: 80%;
+    width: 100%;
+    max-width: 400px;
   }
 
+  /* Full-width buttons with centred text: at 80 percent width the primary
+     label wrapped onto two left-aligned lines on a 390 px phone. */
   .hero-buttons .button-primary,
   .hero-buttons .button-secondary {
     width: 100%;
     justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
   }
 
   .hero-comparison {

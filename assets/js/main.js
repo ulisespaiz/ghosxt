@@ -89,43 +89,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-
-// Cookie Consent Banner Functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const cookieBanner = document.getElementById('cookieBanner');
-    const cookieAccept = document.getElementById('cookieAccept');
-    const cookieDecline = document.getElementById('cookieDecline');
-    if (!cookieBanner || !cookieAccept || !cookieDecline) return;
-
-    // Check if user has already responded to cookies
-    const cookieConsent = localStorage.getItem('cookieConsent');
-
-    // The banner's resting position (above the mobile sticky CTA bar, or
-    // flush with the bottom when there is none) is fixed in CSS from first
-    // paint (see .cookie-banner in assets/css/main.css), so no JS height
-    // measurement is needed here; only the show/hide transform changes.
-
-    // Show banner if no consent has been given
-    if (!cookieConsent) {
-        setTimeout(() => {
-            cookieBanner.classList.add('visible');
-        }, 1000); // Delay 1 second before showing
-    }
-
-    // Accept cookies
-    cookieAccept.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.classList.remove('visible');
-    });
-
-    // Decline cookies
-    cookieDecline.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'declined');
-        cookieBanner.classList.remove('visible');
-    });
-});
-
-
 document.addEventListener('DOMContentLoaded', function() {
     // Mobile menu toggle
     const mobileToggle = document.getElementById('mobileToggle');
