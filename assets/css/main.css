@@ -488,6 +488,24 @@ canvas {
   transform: translateY(0);
 }
 
+/* Keep page content under the fixed chrome on every engine. isolation puts
+   everything inside <main> into one stacking context painted at z-index 0,
+   so no card, badge or scroll-reveal block (which animates opacity and
+   translate) can paint over the cookie banner, the mobile CTA bar or the
+   sticky header, whatever z-index it carries inside the page. It changes no
+   layout: main stays position: static, so no containing block moves.
+   will-change keeps the banner and the CTA bar on their own compositing
+   layers, which iOS Safari needs to hold their stacking order while the
+   page scrolls past animating content. */
+main {
+  isolation: isolate;
+}
+
+.cookie-banner,
+.mobile-cta-bar {
+  will-change: transform;
+}
+
 .cookie-banner-container {
   max-width: 1400px;
   margin: 0 auto;
