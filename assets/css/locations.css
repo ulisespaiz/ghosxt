@@ -272,6 +272,13 @@
   margin: 0 auto 2rem;
 }
 
+/* Inline links on the black CTA band stay white and underlined; the
+   site-wide body-link red would not read on black. */
+.location-cta p a:not([class]) {
+  color: var(--ghosxt-white);
+  text-decoration: underline;
+}
+
 .location-cta .location-btn-primary {
   background: var(--ghosxt-white);
   color: var(--ghosxt-black);
@@ -441,9 +448,9 @@
   border-bottom: none;
 }
 
-/* Phones: on a first visit the cookie banner and the sticky call/book bar
-   cover roughly y 665 to 844 at 390x844, which is exactly where the hero CTA
-   pair landed under a 10 to 13 line lead (AUDIT.md M-06). Reorder the hero
+/* Phones: the sticky call/book bar covers the bottom of the first screen,
+   which is where the hero CTA pair landed under a 10 to 13 line lead
+   (AUDIT.md M-06). Reorder the hero
    visually so the booking button sits under the H1. DOM order is unchanged
    (H1, then lead), so the answer-first opening is still what crawlers read.
    Elements without an explicit order (breadcrumbs, a callout before the H1)
