@@ -421,7 +421,7 @@ Book a free assessment, or call (831) 204-0501. See what a cloud VoIP move would
 ## https://ghosxt.com/cloud-services
 
 Title: Cloud Services & Microsoft 365 | Ghosxt – California
-Meta description: Microsoft 365 hardening and hybrid cloud planning for California small business. Engineer with DoD infrastructure experience, hardened tenants, clean migrations.
+Meta description: Microsoft 365 hardening, hybrid cloud planning, and clean migrations for California small business, from an engineer with DoD infrastructure experience.
 
 # Cloud Services and Microsoft 365 for California Small Business
 A cloud tenant set up in an afternoon and never hardened is where most of the small-business breaches we see begin, and nobody can show what is locked down. Ghosxt, run by an engineer with DoD infrastructure experience, provides cloud services for small businesses across Monterey County and surrounding areas: Microsoft 365 management and baseline hardening in every managed IT plan at published pricing, migrations and projects quoted per scope.
@@ -432,6 +432,7 @@ Cloud Services and Microsoft 365 for California Small Business: at a glance
 "Move to the cloud" was the slogan that built a generation of overpriced consulting engagements. Most small businesses do not need a cloud strategy deck. They need someone who knows how to set Microsoft 365 up properly, decide what genuinely belongs in Azure, and keep everything running without quietly leaking data to the internet. Ghosxt does that work. Built on a Federal-grade engineer's playbook, applied to small business. On-site across Monterey County and California, remote across the United States.
 The cloud is not a single thing and it is not always the right answer. Some workloads belong in M365. Some belong on an on-premises virtualization host. Some belong in Azure. The decision is rarely about technology and almost always about latency, data sovereignty, line-of-business app compatibility, and cost over a five-year window. We make the call honestly because we are not selling cloud licenses on commission.
 ## Microsoft 365 done right
+What we deliver is the tenant most providers skip:
 ### Defender for Business & Defender for Endpoint
 ### Conditional Access
 ### Microsoft Intune
