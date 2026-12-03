@@ -21,6 +21,20 @@
   box-sizing: border-box;
 }
 
+/* Body links with no class of their own fell back to the browser's default
+   blue on 86 pages (so did two classes with no rules of their own). Give
+   them the brand red. :where() keeps the specificity
+   at a bare `a`, so every link that already has a styled class or a
+   page-level rule keeps its own colour. red-dark (#8b0000) rather than
+   red-0 because several leads and hero subtitles sit at 0.7 opacity, where
+   red-0 would drop below 4.5:1 contrast. */
+:where(main) a:not([class]),
+:where(main) a.pricing-link,
+:where(main) a.blog-see-more-link {
+  color: var(--ghosxt-red-dark);
+  text-underline-offset: 2px;
+}
+
 /* Visually hidden but accessible to screen readers and crawlers. */
 .sr-only {
   position: absolute;
