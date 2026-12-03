@@ -341,7 +341,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 ## https://ghosxt.com/zero-trust-security
 
 Title: Zero Trust Security for Small Business | Ghosxt
-Meta description: Zero trust for a 15-person company, in practice: identity first, device checks, least access, on the Microsoft 365 or Google Workspace you already pay for.
+Meta description: Zero trust for a small business, in practice: identity first, device checks, least access, on the Microsoft 365 or Google Workspace you already pay for.
 
 # Zero Trust Security for Small Business
 Once a phished password is inside your network, nothing else asks it to prove who it is. Ghosxt, run by an engineer with DoD infrastructure experience, builds zero trust security for small businesses across Monterey County and surrounding areas, using the tools you likely already own and configuring them to actually enforce it, at published pricing.
@@ -590,7 +590,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 ## https://ghosxt.com/ctpat
 
 Title: C-TPAT Cybersecurity Compliance IT, Monterey County | Ghosxt
-Meta description: IT controls and evidence for the C-TPAT cybersecurity minimum security criteria, for importers, carriers and packers in Monterey County and nearby.
+Meta description: IT controls and evidence for the C-TPAT cybersecurity minimum security criteria, for importers, carriers and forwarders in Monterey County and nearby.
 
 # C-TPAT Compliance Starts With Your IT Security.
 CBP's updated Minimum Security Criteria require a dedicated cybersecurity program, and "our IT guy handles it" is not one. Ghosxt, run by an engineer with DoD infrastructure experience, helps importers, carriers, freight forwarders, 3PLs and customs brokers across Monterey County and surrounding areas meet and maintain the C-TPAT cybersecurity criteria, at published pricing.
