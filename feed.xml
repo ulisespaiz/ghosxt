@@ -7,9 +7,18 @@
     <description>Practical IT, cybersecurity, and compliance guidance for small businesses on California's Central Coast, from an engineer with DoD infrastructure experience.</description>
     <language>en-us</language>
     <copyright>Ghosxt</copyright>
-    <lastBuildDate>Wed, 25 Nov 2026 20:26:13 +0000</lastBuildDate>
-    <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Thu, 03 Dec 2026 15:27:01 +0000</lastBuildDate>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
     <ttl>1440</ttl>
+    <item>
+      <title>Tech Round-Up: AI Hacking, WP Rocket, Old iPhones</title>
+      <link>https://ghosxt.com/blog/tech-roundup-ai-hacking-wordpress-iphone-small-business-december-2026</link>
+      <guid isPermaLink="true">https://ghosxt.com/blog/tech-roundup-ai-hacking-wordpress-iphone-small-business-december-2026</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ulises Paiz</dc:creator>
+      <category>Cybersecurity</category>
+      <description>This week's security news for small businesses: AI hacking tools, a WordPress plugin under attack, the 1Password breach, and old iPhones.</description>
+    </item>
     <item>
       <title>Fake Voicemail Notification Emails: Spot the Scam</title>
       <link>https://ghosxt.com/blog/fake-voicemail-notification-email-phishing-small-business</link>
@@ -270,15 +279,6 @@
       <dc:creator>Ulises Paiz</dc:creator>
       <category>Microsoft 365</category>
       <description>Microsoft 365 is not a backup. Learn what Microsoft does and does not protect, and how to back up email, OneDrive, SharePoint, and Teams in 3 steps.</description>
-    </item>
-    <item>
-      <title>SaaS Subscription Audit for Small Business</title>
-      <link>https://ghosxt.com/blog/saas-subscription-audit-unused-software-accounts-small-business-2026</link>
-      <guid isPermaLink="true">https://ghosxt.com/blog/saas-subscription-audit-unused-software-accounts-small-business-2026</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Ulises Paiz</dc:creator>
-      <category>Cybersecurity</category>
-      <description>Unused software seats waste money and leave live logins behind. A 4-step SaaS audit to find, cut, and secure every subscription your business pays for.</description>
     </item>
   </channel>
 </rss>
