@@ -593,9 +593,9 @@
                     <line x1="14" y1="13.5" x2="22" y2="21.5" stroke-width="2.4"/>
                   </svg>
                 </div>
-                <h3>CAD server failed before a customer release</h3>
+                <h3>Main office workstation drive started failing</h3>
               </div>
-              <p>An engineering team's CAD/PDM server died three days before a major release deliverable. The most recent backup was two weeks old because the backup target had been silently full for a month. Recovery would have meant losing every check-in since. We extracted what we could from the failed disks, restored partial work, and put together an emergency PDM rebuild that hit the deadline by 30 minutes. We then redesigned the backup chain with monitored health checks, a copy held outside the company's own account, and an alert that fires before the silent failure can ever happen again. <!-- [VERIFY] --></p>
+              <p>The main office workstation at a small machine shop started failing its disk. There was no scramble: every shop PC was already on image backups, and the accounting software had already moved off that machine to a hosted option, so nothing important lived only on that drive. We cloned it to a new disk with the latest image as the fallback, and the shop kept running.</p>
             </article>
 
             <article class="scenario-card">
