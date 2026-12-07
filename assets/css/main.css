@@ -287,7 +287,35 @@ html {
   --text-inverse: #ffffff;
   --text-inverse-secondary: rgba(255, 255, 255, 0.75);
 
-  --font-family-2: "Roboto", sans-serif;
+  --font-family-2: "Roboto", "Roboto Fallback", sans-serif;
+}
+
+/* Metric-matched stand-in for Roboto while the web font loads. The
+   overrides size a local Arial-metric face (Arial, Liberation Sans or
+   Arimo) to Roboto's advance widths and line box, so text does not
+   reflow when Roboto swaps in. Values are computed from the Roboto v51
+   and Liberation Sans font tables; once Roboto has loaded these faces
+   are never used, so the rendered page is unchanged. */
+@font-face {
+  font-family: "Roboto Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo");
+  font-style: normal;
+  font-weight: 100 549;
+  size-adjust: 99.76%;
+  ascent-override: 93%;
+  descent-override: 24.47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Roboto Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold");
+  font-style: normal;
+  font-weight: 550 900;
+  size-adjust: 95.16%;
+  ascent-override: 97.49%;
+  descent-override: 25.66%;
+  line-gap-override: 0%;
 }
 
 .stars {
