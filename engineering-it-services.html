@@ -40,9 +40,9 @@
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" /></noscript>
 
-    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-07a" />
-    <link rel="stylesheet" href="assets/css/locations.min.css?v=2026-12-07a" />
-    <link rel="stylesheet" href="assets/css/verticals.min.css?v=2026-12-07a" />
+    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/locations.min.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/verticals.min.css?v=2026-12-08a" />
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
     <noscript><link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css" /></noscript>
 
@@ -630,8 +630,8 @@
               <p>A civil firm with two satellite offices was opening Revit and AutoCAD files over a single corporate VPN routed through the main office. Every project file had to fully stream across the link before it became editable. Engineers timed it: five minutes on average, sometimes ten. We deployed a PDM read replica at each satellite, set up a local cache layer for the active working set, and switched the firm to Autodesk Desktop Connector with a tuned cache. File-open times dropped to under thirty seconds for most working files. The VPN stopped being the bottleneck because most engineering traffic stopped touching it.</p>
             </li>
             <li class="workflow-step">
-              <h3>Four-terabyte BIM vault, backup never tested</h3>
-              <p>An A/E firm had a four-terabyte BIM and PDM vault that had been "backed up" to a single attached disk for years. Nobody had ever restored from it. When we ran a tabletop exercise, we discovered the most recent full backup had failed silently nine months earlier and only changed-block deltas were being captured against a snapshot that no longer existed. We rebuilt the chain around a backup held outside the firm's own account, with monitored health checks and an alert that fires when a job fails instead of nine months later, and we restored from it to prove it worked. <!-- [VERIFY] --></p>
+              <h3>Update reboots kept out of the workday</h3>
+              <p>An architecture firm asked for update restarts to stay out of working hours. Workstation updates now install after hours the Thursday after Patch Tuesday, reboots run at 4 a.m. Friday, a window the firm picked, and every month the team gets a plain-English note on what is being patched before it happens. Patching never gets skipped; it just stops competing with deadlines.</p>
             </li>
             <li class="workflow-step">
               <h3>Engineer left, downloaded the project archive</h3>
@@ -783,21 +783,6 @@
         </div>
       </section>
     </main>
-
-    <div class="cookie-banner" id="cookieBanner">
-      <div class="cookie-banner-container">
-        <div class="cookie-content">
-          <div class="cookie-icon"><i class="fi fi-rs-cookie"></i></div>
-          <div class="cookie-text">
-            <p class="cookie-message">We use cookies to measure traffic and improve the site. Choose Accept All to consent. <a href="/privacy-policy" class="cookie-link">Privacy Policy</a></p>
-          </div>
-        </div>
-        <div class="cookie-actions">
-          <button class="cookie-btn cookie-btn-secondary" id="cookieDecline">Decline</button>
-          <button class="cookie-btn cookie-btn-primary" id="cookieAccept">Accept All</button>
-        </div>
-      </div>
-    </div>
 
     <footer class="footer" id="footerSection">
       <div class="footer-container">
@@ -979,7 +964,7 @@
       </div>
     </footer>
 
-    <script src="assets/js/main.min.js?v=2026-12-07a" defer></script>
+    <script src="assets/js/main.min.js?v=2026-12-08a" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <div class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>

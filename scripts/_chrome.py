@@ -57,11 +57,18 @@ def extract_chrome(path=CHROME_SOURCE):
     # template), used by apply-chrome.py to surgically insert/verify the
     # banner right after a live page's own </main> without touching
     # whatever page-specific content already lives in that gap.
-    cookie_banner = slice_between(
-        t,
-        '    <div class="cookie-banner" id="cookieBanner">',
-        '    <footer class="footer" id="footerSection">',
-    )
+    # The cookie banner was retired in Dec 2026 (the site sets no cookies of
+    # its own and the banner gated nothing). The slice is empty when the
+    # template carries no banner, so generators and apply-chrome.py insert
+    # nothing.
+    if '<div class="cookie-banner" id="cookieBanner">' in t:
+        cookie_banner = slice_between(
+            t,
+            '    <div class="cookie-banner" id="cookieBanner">',
+            '    <footer class="footer" id="footerSection">',
+        )
+    else:
+        cookie_banner = ""
     # "footer" runs to end-of-file (not just </footer>) because the page
     # generators use it as a literal suffix: it also carries the trailing
     # main.js include, mobile-cta-bar markup, and closing tags that every

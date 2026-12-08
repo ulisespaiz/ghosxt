@@ -40,9 +40,9 @@
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" /></noscript>
 
-    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-07a" />
-    <link rel="stylesheet" href="assets/css/locations.min.css?v=2026-12-07a" />
-    <link rel="stylesheet" href="assets/css/verticals.min.css?v=2026-12-07a" />
+    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/locations.min.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/verticals.min.css?v=2026-12-08a" />
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
     <noscript><link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css" /></noscript>
 
@@ -593,9 +593,9 @@
                     <line x1="14" y1="13.5" x2="22" y2="21.5" stroke-width="2.4"/>
                   </svg>
                 </div>
-                <h3>CAD server failed before a customer release</h3>
+                <h3>Main office workstation drive started failing</h3>
               </div>
-              <p>An engineering team's CAD/PDM server died three days before a major release deliverable. The most recent backup was two weeks old because the backup target had been silently full for a month. Recovery would have meant losing every check-in since. We extracted what we could from the failed disks, restored partial work, and put together an emergency PDM rebuild that hit the deadline by 30 minutes. We then redesigned the backup chain with monitored health checks, a copy held outside the company's own account, and an alert that fires before the silent failure can ever happen again. <!-- [VERIFY] --></p>
+              <p>The main office workstation at a small machine shop started failing its disk. There was no scramble: every shop PC was already on image backups, and the accounting software had already moved off that machine to a hosted option, so nothing important lived only on that drive. We cloned it to a new disk with the latest image as the fallback, and the shop kept running.</p>
             </article>
 
             <article class="scenario-card">
@@ -749,21 +749,6 @@
         </div>
       </section>
     </main>
-
-    <div class="cookie-banner" id="cookieBanner">
-      <div class="cookie-banner-container">
-        <div class="cookie-content">
-          <div class="cookie-icon"><i class="fi fi-rs-cookie"></i></div>
-          <div class="cookie-text">
-            <p class="cookie-message">We use cookies to measure traffic and improve the site. Choose Accept All to consent. <a href="/privacy-policy" class="cookie-link">Privacy Policy</a></p>
-          </div>
-        </div>
-        <div class="cookie-actions">
-          <button class="cookie-btn cookie-btn-secondary" id="cookieDecline">Decline</button>
-          <button class="cookie-btn cookie-btn-primary" id="cookieAccept">Accept All</button>
-        </div>
-      </div>
-    </div>
 
     <footer class="footer" id="footerSection">
       <div class="footer-container">
@@ -945,7 +930,7 @@
       </div>
     </footer>
 
-    <script src="assets/js/main.min.js?v=2026-12-07a" defer></script>
+    <script src="assets/js/main.min.js?v=2026-12-08a" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <div class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>
