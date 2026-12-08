@@ -82,12 +82,12 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "LocalBusiness",
+            "@type": [ "LocalBusiness", "ProfessionalService" ],
             "@id": "https://ghosxt.com/#business",
             "name": "Ghosxt",
-            "url": "https://ghosxt.com",
-            "logo": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp",
-            "description": "Custom web development agency serving small businesses across California and the United States. Specializing in WordPress, e-commerce, and custom-coded websites.",
+            "url": "https://ghosxt.com/",
+            "logo": { "@type": "ImageObject", "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp", "width": 160, "height": 160 },
+            "description": "Owner-run managed IT and cybersecurity for small businesses in Monterey County and surrounding areas, with remote support anywhere in the United States. Based in Salinas, CA.",
             "priceRange": "$$",
             "areaServed": [
               { "@type": "City", "name": "Salinas" },
@@ -230,7 +230,14 @@
             },
             "telephone": "+18312040501",
             "email": "sales@ghosxt.com",
-            "address": { "@type": "PostalAddress", "addressLocality": "Salinas", "addressRegion": "CA", "postalCode": "93901", "addressCountry": "US" }
+            "address": { "@type": "PostalAddress", "addressLocality": "Salinas", "addressRegion": "CA", "postalCode": "93901", "addressCountry": "US" },
+            "geo": { "@type": "GeoCoordinates", "latitude": 36.6777, "longitude": -121.6555 },
+            "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ], "opens": "08:00", "closes": "18:00" },
+            "foundingDate": "2022",
+            "founder": { "@id": "https://ghosxt.com/#ulises-paiz" },
+            "contactPoint": { "@type": "ContactPoint", "contactType": "technical support", "telephone": "+18312040501", "areaServed": "US", "availableLanguage": "English" },
+            "sameAs": [ "https://share.google/88vsSuams5s62RdPJ", "https://www.linkedin.com/company/ghosxt/", "https://www.facebook.com/GhosxtTech", "https://www.instagram.com/ghosxttech/" ],
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Ghosxt&query_place_id=ChIJ7--3mvAHkoARlgqSLZ7Q45c"
           },
           {
             "@type": "WebPage",
@@ -397,7 +404,8 @@
               "@type": "Country",
               "name": "United States"
             }
-          ]
+          ],
+          "description": "Custom web development agency serving small businesses across California and the United States. Specializing in WordPress, e-commerce, and custom-coded websites."
         }
       ]
     }
