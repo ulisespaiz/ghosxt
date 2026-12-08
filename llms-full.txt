@@ -524,6 +524,7 @@ The same five problems show up over and over when we open up a new client's netw
 ### 5. Document
 ### 6. Hand-off & Monitor
 ## How we choose network equipment
+- 10GbE / SFP+ uplinks and fiber. Where coolers, warehouses, and multi-floor offices need actual backbone, not consumer-grade trunks.
 ## Free network architecture assessment
 ## Wireless that actually works in the building you have
 ## Multi-site, VPN, and SD-WAN
@@ -532,7 +533,7 @@ The same five problems show up over and over when we open up a new client's netw
 Q: Do you replace our existing equipment, or work with what we have?
 A: Both, depending on what is in the rack. If your existing firewall and switches are still under support and capable of doing the job, we configure them properly and document them. If they are end-of-life, undersized, or insecure by design, we replace what needs replacing and reuse the rest.
 Q: What firewall vendors do you deploy?
-A: We evaluate on real firewall capability, licensing model, centralized management, and integrated threat feeds rather than brand loyalty. Cisco Meraki MX is one of the firewalls we deploy, depending on the environment. We are vendor-neutral and pick the right tool for the size of business, the throughput needed, and your budget. We do not deploy ISP-provided routers as firewalls.
+A: We evaluate on real firewall capability, licensing model, centralized management, and integrated threat feeds rather than brand loyalty. We are vendor-neutral and pick the right tool for the size of business, the throughput needed, and your budget. We do not deploy ISP-provided routers as firewalls.
 Q: Why do small businesses need VLANs?
 A: VLANs separate traffic that should never see each other: guest Wi-Fi from production, security cameras and POS terminals from office computers, IoT devices from servers. Without segmentation, a compromised printer can give an attacker direct access to your domain controller. With segmentation, the same compromise is contained to one segment and goes nowhere.
 Q: Can you handle multi-site networks?
@@ -1124,7 +1125,7 @@ Ransomware that reaches an OT segment stops the shop floor, and the ERP outage t
 ### NIST SP 800-82 for ICS and SCADA security
 ## Common IT problems we see at manufacturers
 ### Legacy CNC controller hit by ransomware
-### CAD server failed before a customer release
+### Main office workstation drive started failing
 ### Shop-floor wifi dead spots killing handhelds
 ### Ex-engineer kept VPN access to the PLM system
 ## Sub-industries we serve in manufacturing
@@ -1169,7 +1170,7 @@ An EHR outage in the middle of a clinic day costs revenue and trust, and a lost 
 ### FTC Health Breach Notification Rule and online tracking
 ## Common IT problems we see at healthcare practices
 ### EHR offline mid-clinic-day
-### Ransomware attempt at a healthcare practice
+### Clinic server offline after a routine update
 ### Lost laptop with PHI
 ### Vendor breach with no BAA on file
 ## Sub-industries we serve in healthcare
@@ -1349,7 +1350,7 @@ Your project files are the business, and a BIM model that will not open over the
 ### Federal project flow-down (NIST 800-171 / CMMC)
 ## Common engineering IT problems we fix
 ### Five-minute file open over the VPN
-### Four-terabyte BIM vault, backup never tested
+### Update reboots kept out of the workday
 ### Engineer left, downloaded the project archive
 ### Remote-engineer device with no enforced encryption
 ## We also support other MSPs with engineering escalation
