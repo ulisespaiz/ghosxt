@@ -100,7 +100,7 @@
               },
               {
                 "@type": "Question",
-                "name": "What is immutable storage and why does it matter?",
+                "name": "What is \"immutable\" storage and why does it matter?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Immutable storage is storage that cannot be modified or deleted for a defined retention period, by anyone, including the account owner. The mechanism varies by platform (S3 Object Lock in compliance mode, Azure Blob immutable policies, Wasabi Object Lock, Veeam hardened repositories with one-way credentials) but the property is the same: once a backup is written, it cannot be encrypted, altered, or deleted until the immutability clock expires. This matters because the dominant attacker playbook in 2026 includes a deliberate step to delete or encrypt the victim's backups before deploying the main ransomware payload. Immutable storage breaks that step. It is the single most important backup-side control against modern ransomware."

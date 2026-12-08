@@ -625,8 +625,8 @@
               <p>A civil firm with two satellite offices was opening Revit and AutoCAD files over a single corporate VPN routed through the main office. Every project file had to fully stream across the link before it became editable. Engineers timed it: five minutes on average, sometimes ten. We deployed a PDM read replica at each satellite, set up a local cache layer for the active working set, and switched the firm to Autodesk Desktop Connector with a tuned cache. File-open times dropped to under thirty seconds for most working files. The VPN stopped being the bottleneck because most engineering traffic stopped touching it.</p>
             </li>
             <li class="workflow-step">
-              <h3>Four-terabyte BIM vault, backup never tested</h3>
-              <p>An A/E firm had a four-terabyte BIM and PDM vault that had been "backed up" to a single attached disk for years. Nobody had ever restored from it. When we ran a tabletop exercise, we discovered the most recent full backup had failed silently nine months earlier and only changed-block deltas were being captured against a snapshot that no longer existed. We rebuilt the chain around a backup held outside the firm's own account, with monitored health checks and an alert that fires when a job fails instead of nine months later, and we restored from it to prove it worked. <!-- [VERIFY] --></p>
+              <h3>Update reboots kept out of the workday</h3>
+              <p>An architecture firm asked for update restarts to stay out of working hours. Workstation updates now install after hours the Thursday after Patch Tuesday, reboots run at 4 a.m. Friday, a window the firm picked, and every month the team gets a plain-English note on what is being patched before it happens. Patching never gets skipped; it just stops competing with deadlines.</p>
             </li>
             <li class="workflow-step">
               <h3>Engineer left, downloaded the project archive</h3>
