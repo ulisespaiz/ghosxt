@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>December 2026 Patch Tuesday: 1,300+ Fixes, Exchange Flaw</title>
+    <meta name="description" content="December 2026 Patch Tuesday: 1,300+ fixes, an Exchange Server flaw under attack with no patch yet, and an Autodesk sync bug. What a small office checks." />
+    <link rel="canonical" href="https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb" />
+    <link rel="alternate" type="application/rss+xml" title="Ghosxt Blog" href="https://ghosxt.com/feed.xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb" />
+    <meta property="og:title" content="December 2026 Patch Tuesday: 1,300+ Fixes, Exchange Flaw" />
+    <meta property="og:description" content="Microsoft&#x27;s December 2026 Patch Tuesday fixed more than 1,300 flaws, the third month in a row above 1,000. Two Microsoft flaws are being exploited, and neither is on an office PC: one is in a cloud service Microsoft already fixed, the other is in on-premises Exchange Server and has a mitigation but no confirmed patch. Plus the one known issue, an Autodesk Desktop Connector sync bug, the Windows 10 trap, how we roll out patches, and what your staff should do." />
+    <meta property="og:image" content="https://ghosxt.com/assets/img/og/blog-december-2026-patch-tuesday-exchange-zero-day-smb.png" />
+    <meta property="og:site_name" content="Ghosxt" />
+    <meta property="article:published_time" content="2026-12-08" />
+    <meta property="article:author" content="Ulises Paiz" />
+    <meta name="robots" content="index, follow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="December 2026 Patch Tuesday: 1,300+ Fixes, Exchange Flaw" />
+    <meta name="twitter:description" content="A record-size release, an Exchange Server flaw under attack with no confirmed patch, and one known issue for Autodesk users. The plain-English plan for a small business." />
+    <meta name="twitter:image" content="https://ghosxt.com/assets/img/og/blog-december-2026-patch-tuesday-exchange-zero-day-smb.png" />
+    <link rel="icon" href="../assets/img/favicon.ico" sizes="any" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preload" href="/assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- ghosxt:roboto-preload -->
+    <link rel="preload" href="/assets/fonts/uicons-rs-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-03c" />
+    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-03c" />
+    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-03c" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": [ "LocalBusiness", "ProfessionalService" ], "@id": "https://ghosxt.com/#business", "name": "Ghosxt", "url": "https://ghosxt.com/", "image": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp", "telephone": "+18312040501", "email": "sales@ghosxt.com", "address": { "@type": "PostalAddress", "addressLocality": "Salinas", "addressRegion": "CA", "postalCode": "93901", "addressCountry": "US" }, "description": "Owner-run managed IT and cybersecurity for small businesses in Monterey County and surrounding areas, with remote support anywhere in the United States. Based in Salinas, CA.", "logo": { "@type": "ImageObject", "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp", "width": 160, "height": 160 }, "geo": { "@type": "GeoCoordinates", "latitude": 36.6777, "longitude": -121.6555 }, "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ], "opens": "08:00", "closes": "18:00" }, "priceRange": "$$", "foundingDate": "2022", "founder": { "@id": "https://ghosxt.com/#ulises-paiz" }, "contactPoint": { "@type": "ContactPoint", "contactType": "technical support", "telephone": "+18312040501", "areaServed": "US", "availableLanguage": "English" }, "sameAs": [ "https://share.google/88vsSuams5s62RdPJ", "https://www.linkedin.com/company/ghosxt/", "https://www.facebook.com/GhosxtTech", "https://www.instagram.com/ghosxttech/" ], "areaServed": [ { "@type": "City", "name": "Salinas" }, { "@type": "City", "name": "Monterey" }, { "@type": "City", "name": "Watsonville" }, { "@type": "City", "name": "Hollister" }, { "@type": "City", "name": "Santa Cruz" }, { "@type": "City", "name": "Gilroy" }, { "@type": "City", "name": "San Jose" }, { "@type": "City", "name": "Pacific Grove" }, { "@type": "City", "name": "Carmel" }, { "@type": "City", "name": "Seaside" }, { "@type": "City", "name": "Marina" } ], "hasMap": "https://www.google.com/maps/search/?api=1&query=Ghosxt&query_place_id=ChIJ7--3mvAHkoARlgqSLZ7Q45c" },
+          {
+            "@type": "BlogPosting",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb"
+            },
+            "headline": "December 2026 Patch Tuesday: A Record-Size Release, an Exchange Zero-Day Without a Patch, and What a Small Business Needs to Do",
+            "description": "Microsoft's December 2026 Patch Tuesday fixed more than 1,300 flaws, the third month in a row above 1,000. Two Microsoft flaws are being exploited, and neither is on an office PC: one is in a cloud service Microsoft already fixed, the other is in on-premises Exchange Server and has a mitigation but no confirmed patch. Plus the one known issue, an Autodesk Desktop Connector sync bug, the Windows 10 trap, how we roll out patches, and what your staff should do.",
+            "image": "https://ghosxt.com/assets/img/og/blog-december-2026-patch-tuesday-exchange-zero-day-smb.png",
+            "author": {
+              "@type": "Person",
+              "name": "Ulises Paiz",
+              "url": "https://ghosxt.com/about",
+              "@id": "https://ghosxt.com/#ulises-paiz"
+            },
+            "publisher": {
+              "@id": "https://ghosxt.com/#business"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "articleSection": "Cybersecurity",
+            "keywords": "December 2026 Patch Tuesday, Microsoft security updates, Exchange Server zero-day, CVE-2026-145693, Outlook on the web, Exchange Emergency Mitigation Service, Azure API Management CVE-2026-139934, Windows Narrator CVE-2026-135312, Entra Connect CVE-2026-20961, Syncjacking, KB5135566, KB5135564, KB5134642, Autodesk Desktop Connector known issue, Windows 10 Extended Security Updates, patch management small business, Monterey County, Central Coast managed IT"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://ghosxt.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://ghosxt.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "December 2026 Patch Tuesday",
+                "item": "https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How many vulnerabilities did the December 2026 Patch Tuesday fix?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on who is counting, which is why the headlines disagree. SecurityWeek counts 1,329 CVEs in Microsoft products, 811 of them in Windows and 220 in Office. Cyber Security News counts 1,326. BleepingComputer counts 1,541 and calls it the largest Patch Tuesday in Microsoft's history. The counts that break out severity put more than 100 at Critical. It is the third month in a row above 1,000. None of the newly fixed flaws is reported as exploited. The two exploited Microsoft flaws this month were disclosed before Patch Tuesday, and neither is fixed by the Windows update."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is anything in the December 2026 release being exploited, and does it affect a small office?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Two Microsoft flaws are being used in real attacks this month. CVE-2026-145693 is in Outlook on the web on Exchange Server, the email server some businesses still run on their own hardware. CVE-2026-139934 is in Azure API Management, a cloud service Microsoft fixed on its own side on November 19. An office that gets its email from Microsoft 365 and does not run Azure API Management is not exposed to either one. Microsoft says Exchange Online is not affected."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "We still run Exchange on our own server. What should we do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Confirm today that Microsoft's mitigation is applied on every Exchange server. Microsoft's Exchange team says Exchange Server Subscription Edition is affected at any update level, and that the mitigation is applied automatically by the Exchange Emergency Mitigation Service on servers updated to June 2026 or newer with that service turned on. Servers that cannot reach Microsoft need the mitigation applied with Microsoft's mitigation script. As of the team's December 7 update there is a mitigation and no security update, and reports on December 8 disagree about whether the December release includes the fix, so do not assume it is patched. Exchange 2016 and 2019 are out of support, and Microsoft describes them as permanently vulnerable, so the real fix there is to move the mail off that server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "We use Autodesk Revit. Should we install the December Windows update?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check first. Microsoft lists one known issue for the December update for Windows 11, KB5135566: on some PCs that use Autodesk Desktop Connector, a cloud file that is replaced by a larger version can sync as complete while parts of it are unreadable, and Revit or another application may report the file as corrupt. Microsoft says it is investigating, and that a mitigation is available to businesses through Microsoft Support. Notebookcheck tied the same problem to November's update, so a PC that is already up to date may already be affected. If your team does not use Desktop Connector, this issue does not apply to you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do Windows 10 computers get the December update?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only if they are enrolled in Extended Security Updates. Windows Report lists the December update for enrolled Windows 10 version 22H2 machines as KB5134642, build 19045.7940. A Windows 10 PC that was never enrolled has not received a security update since October 2025. It will still report that it is up to date, because Microsoft is no longer offering it anything, and that is the problem. The options are to enroll it, upgrade it to Windows 11 if the hardware allows, or replace it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When will our machines be patched, and will it interrupt work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For managed clients, workstations get the monthly update on the Thursday after Patch Tuesday, after hours, which is December 10 this month, with reboots scheduled for early the next morning before the first shift. Leave the computer on, or plugged in and asleep, Thursday night. Servers are patched in their normal after-hours maintenance window. Office updates ship on their own channel, so they go out as a separate pass and we verify the installed version on each machine afterward. Laptops that are off the network catch up the next time they connect, and we track the stragglers. The gap of about 48 hours between release and rollout is deliberate: it lets the first wave of installs surface any bad patch before it reaches your fleet."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- ghosxt:cf-web-analytics -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f3ce7e0e17f54050845d52d7f355cd98"}'></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="fi fi-rs-angle-up" aria-hidden="true"></i></button>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="navbar-container">
+        <div class="navbar-left">
+          <a href="/" class="navbar-logo">
+            <img fetchpriority="high" loading="eager" src="../assets/img/ghosxt-logo-160.webp" alt="Ghosxt logo" width="48" height="48" />
+            <span>GHOSXT</span>
+          </a>
+        </div>
+        <div class="navbar-right">
+          <div class="navbar-menu">
+            <div class="navbar-dropdown">
+              <a href="/about" class="navbar-link dropdown-trigger">About <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></a>
+              <div class="dropdown-menu">
+                <a href="/about" class="dropdown-item">About Ghosxt</a>
+                <a href="/support" class="dropdown-item">Get Support</a>
+              </div>
+            </div>
+            <div class="navbar-dropdown">
+              <a href="/services" class="navbar-link dropdown-trigger">Services <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></a>
+              <div class="dropdown-menu">
+                <a href="/services" class="dropdown-item">All Services</a>
+                <a href="/managed-it-services" class="dropdown-item">Managed IT Services</a>
+                <a href="/help-desk-it-support" class="dropdown-item">IT Help Desk &amp; Support</a>
+                <a href="/it-consulting-vcio" class="dropdown-item">IT Consulting &amp; vCIO</a>
+                <a href="/cybersecurity" class="dropdown-item">Cybersecurity</a>
+                <a href="/zero-trust-security" class="dropdown-item">Zero Trust Security</a>
+                <a href="/cloud-services" class="dropdown-item">Cloud Services</a>
+                <a href="/backup-disaster-recovery" class="dropdown-item">Backup &amp; Disaster Recovery</a>
+                <a href="/network-design" class="dropdown-item">Network Design</a>
+                <a href="/website-development" class="dropdown-item">Web Development</a>
+                <a href="/website-development#calculator" class="dropdown-item">Website Pricing</a>
+              </div>
+            </div>
+            <div class="navbar-dropdown">
+              <a href="/cybersecurity" class="navbar-link dropdown-trigger">Compliance <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></a>
+              <div class="dropdown-menu">
+                <a href="/cmmc-compliance" class="dropdown-item">CMMC &amp; NIST 800-171</a>
+                <a href="/hipaa-it-compliance" class="dropdown-item">HIPAA IT Compliance</a>
+                <a href="/pci-compliance" class="dropdown-item">PCI DSS Compliance</a>
+                <a href="/ctpat" class="dropdown-item">C-TPAT Compliance</a>
+                <a href="/cyber-insurance-compliance" class="dropdown-item">Cyber Insurance</a>
+              </div>
+            </div>
+            <div class="navbar-dropdown">
+              <a href="/services" class="navbar-link dropdown-trigger">Industries <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></a>
+              <div class="dropdown-menu">
+                <a href="/agriculture-it-services" class="dropdown-item">Agriculture</a>
+                <a href="/trucking-it-services" class="dropdown-item">Trucking &amp; Logistics</a>
+                <a href="/manufacturing-it-services" class="dropdown-item">Manufacturing</a>
+                <a href="/healthcare-it-services" class="dropdown-item">Healthcare &amp; Medical</a>
+                <a href="/hospitality-it-services" class="dropdown-item">Hospitality</a>
+                <a href="/professional-services-it" class="dropdown-item">Professional Services</a>
+                <a href="/property-management-it-services" class="dropdown-item">Property Management</a>
+                <a href="/engineering-it-services" class="dropdown-item">Engineering Firms</a>
+                <a href="/it-support-nonprofits-google-workspace" class="dropdown-item">Nonprofits</a>
+                <a href="/it-support-remote-mac-teams" class="dropdown-item">Remote Mac Teams</a>
+              </div>
+            </div>
+            <a href="/pricing" class="navbar-link">Pricing</a>
+            <a href="/blog/" class="navbar-link">Blog</a>
+            <a href="/contact" class="navbar-link">Contact</a>
+          </div>
+          <button class="navbar-mobile-toggle" id="mobileToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+            <i class="fi fi-rs-burger-menu" aria-hidden="true"></i>
+          </button>
+          <div class="navbar-buttons"><a class="navbar-btn navbar-phone" href="tel:+18312040501" aria-label="Call Ghosxt at (831) 204-0501"><i class="fi fi-rs-phone-call" aria-hidden="true"></i><span>(831)&nbsp;204-0501</span></a>
+            <a href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer" class="navbar-btn btn-demo">
+              <i class="fi fi-rs-calendar-day"></i>
+              <span>Book a Call</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-overlay" id="navbarOverlay"></div>
+      <div class="navbar-mobile-menu" id="mobileMenu">
+        <a href="/" class="mobile-link">Home</a>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-trigger" aria-expanded="false">About <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></button>
+          <div class="mobile-accordion-content">
+            <a href="/about" class="mobile-dropdown-item">About Ghosxt</a>
+          </div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-trigger" aria-expanded="false">Services <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></button>
+          <div class="mobile-accordion-content">
+            <a href="/services" class="mobile-dropdown-item">All Services</a>
+            <a href="/managed-it-services" class="mobile-dropdown-item">Managed IT Services</a>
+            <a href="/help-desk-it-support" class="mobile-dropdown-item">IT Help Desk &amp; Support</a>
+            <a href="/it-consulting-vcio" class="mobile-dropdown-item">IT Consulting &amp; vCIO</a>
+            <a href="/cybersecurity" class="mobile-dropdown-item">Cybersecurity</a>
+            <a href="/zero-trust-security" class="mobile-dropdown-item">Zero Trust Security</a>
+            <a href="/cloud-services" class="mobile-dropdown-item">Cloud Services</a>
+            <a href="/backup-disaster-recovery" class="mobile-dropdown-item">Backup &amp; Disaster Recovery</a>
+            <a href="/network-design" class="mobile-dropdown-item">Network Design</a>
+            <a href="/website-development" class="mobile-dropdown-item">Web Development</a>
+            <a href="/website-development#calculator" class="mobile-dropdown-item">Website Pricing</a>
+          </div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-trigger" aria-expanded="false">Compliance <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></button>
+          <div class="mobile-accordion-content">
+            <a href="/cmmc-compliance" class="mobile-dropdown-item">CMMC &amp; NIST 800-171</a>
+            <a href="/hipaa-it-compliance" class="mobile-dropdown-item">HIPAA IT Compliance</a>
+            <a href="/pci-compliance" class="mobile-dropdown-item">PCI DSS Compliance</a>
+            <a href="/ctpat" class="mobile-dropdown-item">C-TPAT Compliance</a>
+            <a href="/cyber-insurance-compliance" class="mobile-dropdown-item">Cyber Insurance</a>
+          </div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-trigger" aria-expanded="false">Industries <i class="fi fi-rs-angle-small-down" aria-hidden="true"></i></button>
+          <div class="mobile-accordion-content">
+            <a href="/agriculture-it-services" class="mobile-dropdown-item">Agriculture</a>
+            <a href="/trucking-it-services" class="mobile-dropdown-item">Trucking &amp; Logistics</a>
+            <a href="/manufacturing-it-services" class="mobile-dropdown-item">Manufacturing</a>
+            <a href="/healthcare-it-services" class="mobile-dropdown-item">Healthcare &amp; Medical</a>
+            <a href="/hospitality-it-services" class="mobile-dropdown-item">Hospitality</a>
+            <a href="/professional-services-it" class="mobile-dropdown-item">Professional Services</a>
+            <a href="/property-management-it-services" class="mobile-dropdown-item">Property Management</a>
+            <a href="/engineering-it-services" class="mobile-dropdown-item">Engineering Firms</a>
+            <a href="/it-support-nonprofits-google-workspace" class="mobile-dropdown-item">Nonprofits</a>
+            <a href="/it-support-remote-mac-teams" class="mobile-dropdown-item">Remote Mac Teams</a>
+          </div>
+        </div>
+        <a href="/pricing" class="mobile-link">Pricing</a>
+        <a href="/support" class="mobile-link">Support</a>
+        <a href="/blog/" class="mobile-link">Blog</a>
+        <a href="/contact" class="mobile-link">Contact</a>
+        <div class="mobile-actions">
+          <a href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer" class="mobile-btn btn-demo">
+            <i class="fi fi-rs-calendar-day"></i>
+            <span>Book a Call</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <main id="main-content" class="blog-post">
+      <header class="blog-post-header">
+        <div class="container">
+          <nav class="blog-post-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/blog/">Blog</a><span class="sep">&rsaquo;</span><span aria-current="page">December 2026 Patch Tuesday</span>
+          </nav>
+          <div class="blog-post-meta">
+            <time datetime="2026-12-08">December 8, 2026</time>
+            <span>&middot;</span>
+            <span>14 min read</span>
+            <span>&middot;</span>
+            <span class="blog-card-tag">Cybersecurity</span>
+          </div>
+          <h1>December 2026 Patch Tuesday: A Record-Size Release, an Exchange Zero-Day Without a Patch, and What a Small Business Needs to Do</h1>
+          <div class="blog-post-author">
+            <strong>Ulises Paiz</strong>, Owner, Ghosxt
+          </div>
+          <div class="author-bio-box">
+            <!-- ghosxt:author-bio -->
+            <img src="../assets/img/ulises.avif" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
+            <p>Ulises Paiz is the owner and sole engineer at Ghosxt, a Salinas, CA managed IT and cybersecurity provider. He holds an M.S. in Cybersecurity and Information Assurance (WGU, 2026) and nine industry certifications including CompTIA SecurityX, CySA+, and Microsoft AZ-104, with prior DoD and federal contractor infrastructure experience. <a href="/about">More about Ulises &rarr;</a></p>
+          </div>
+        </div>
+      </header>
+      <div class="blog-post-body">
+        <div class="container">
+          <aside class="blog-post-quickfix" aria-label="Summary and what to do now">
+            <span class="quickfix-label">TL;DR: a record-size release, and nothing in it is under attack on an office PC</span>
+            <h2>Microsoft's December security release fixed more than 1,300 flaws, the third month in a row above 1,000. Two Microsoft flaws are being used in real attacks this month, and neither one lives on an office PC. One is in a cloud service Microsoft already fixed on its side. The other is in Exchange Server, the email server some businesses still run in their own office, and it has a temporary mitigation but no confirmed patch.</h2>
+            <ul>
+              <li><strong>What dropped:</strong> <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" target="_blank" rel="noopener noreferrer">SecurityWeek</a> counts 1,329 Microsoft CVEs. <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener noreferrer">BleepingComputer</a> counts 1,541 and calls it the largest Patch Tuesday on record. More than 100 are rated Critical.</li>
+              <li><strong>What is being exploited:</strong> <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" target="_blank" rel="noopener noreferrer">CVE-2026-145693</a> in on-premises Exchange Server, and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank" rel="noopener noreferrer">CVE-2026-139934</a> in Azure API Management. Email hosted in Microsoft 365 is not affected by the Exchange flaw.</li>
+              <li><strong>The easy miss:</strong> the update has one known issue. Microsoft says files synced through Autodesk Desktop Connector can arrive unreadable. Offices that work in Revit should check before they install.</li>
+            </ul>
+            <p>Do this now:</p>
+            <ol>
+              <li>Restart when Windows asks. A fix is not live until the machine reboots.</li>
+              <li>If your email runs on a server in your own office, ask today whether Microsoft's Exchange mitigation is confirmed on it.</li>
+              <li>If your team syncs Autodesk project files with Desktop Connector, test one PC before the update goes to the rest.</li>
+            </ol>
+            <p>This continues the <a href="/blog/november-2026-patch-tuesday-outlook-zero-day-smb">November 2026 Patch Tuesday post</a>; the <a href="/managed-it-services">managed IT page</a> covers how we run patching so it is verified, not just hoped.</p>
+          </aside>
+
+          <p>Microsoft released its December security updates on Tuesday, December 8, the last Patch Tuesday of 2026. This post is for the owner or office manager of a small business who wants to know three things: what shipped, whether any of it is being used against offices like theirs, and what to do this week. The short version is that the release is enormous, the two flaws under attack sit in places most small offices do not run, and the real risks this month are the quiet ones: an old email server nobody has checked, an update that can damage Autodesk files, and Windows 10 PCs that say they are current when they are not.</p>
+
+          <h2>What this month means for a small business</h2>
+
+          <p>The first blind spot is the headline number. A count above 1,300 sounds like 1,300 emergencies. It is not. <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" target="_blank" rel="noopener noreferrer">SecurityWeek</a> reports that none of the flaws newly fixed in this release appears to have been exploited. The two exploited Microsoft flaws this month were both disclosed before Patch Tuesday, and the Windows update fixes neither of them, because neither is in Windows.</p>
+
+          <p>The second blind spot is the word "exploited" itself. Read past the headline to the product name. One exploited flaw is in Azure API Management, a cloud service developers use, and Microsoft fixed it on its own side. The other is in Exchange Server, and only the version a business runs on its own hardware. If your email comes from Microsoft 365, that one is not yours. If your email still lives on a server in a closet, it is the most urgent item in this post, and no Windows Update screen will tell you whether you are protected.</p>
+
+          <p>The third blind spot is assuming a security update can only help. This one has a known issue that can leave Autodesk project files unreadable, and it matters to exactly the kind of firm that cannot afford a corrupt drawing set the week before a deadline. Installing patches fast is right. Installing them blind is not.</p>
+
+          <h2>The two flaws being exploited, and who they touch</h2>
+
+          <p><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" target="_blank" rel="noopener noreferrer">CVE-2026-145693</a> is a flaw in Outlook on the web, the browser version of Outlook that an on-premises Exchange server provides. Microsoft's Exchange team disclosed it on December 6 and says exploitation has been detected. An attacker sends a specially crafted email. When the person reads it in Outlook on the web, the attacker's script runs inside that person's signed-in session, and, in the wording <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener noreferrer">BleepingComputer</a> quotes from Microsoft, can "read or send mail as that user." Reports rate it Critical, CVSS 9.3.</p>
+
+          <p>Who is affected, per <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" target="_blank" rel="noopener noreferrer">Microsoft's Exchange team</a>: Exchange Server Subscription Edition at any update level. Exchange 2016 and 2019 are out of support, and Microsoft describes them as permanently vulnerable. Exchange Online, the email service inside Microsoft 365, is not affected.</p>
+
+          <p>There is a mitigation, and as of the Exchange team's December 7 update there is no security update. The mitigation is the same one Microsoft used for <a href="/blog/exchange-server-zero-day-cve-2026-42897-may-2026-smb">May's Exchange flaw</a>. On servers updated to June 2026 or newer, with the Exchange Emergency Mitigation Service turned on, it is applied automatically. Servers that cannot reach Microsoft need it applied with Microsoft's mitigation script. It comes with side effects the Exchange team lists openly: printing a calendar from Outlook on the web stops working, inline images may not display in the reading pane, and published calendars may return an error. It also does not protect anyone using Internet Explorer or Edge in Internet Explorer mode.</p>
+
+          <p>One thing we cannot confirm for you: whether the December release contains the permanent fix. <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" target="_blank" rel="noopener noreferrer">SecurityWeek</a> reports that the Exchange zero-day was not fixed this month. <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener noreferrer">BleepingComputer's roundup</a> describes it as patched. Microsoft's own Exchange post still says a security update will be released in the future. Until Microsoft's advisory names an update, treat the server as unpatched and rely on a mitigation you have verified. <a href="https://www.cert.europa.eu/publications/security-advisories/2026-023/" target="_blank" rel="noopener noreferrer">CERT-EU's advisory</a> gives the checklist: confirm the mitigation is applied on every Exchange server that hosts Outlook on the web, make sure it is not on the server's blocked list, and check status with Microsoft's Exchange Health Checker.</p>
+
+          <p><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank" rel="noopener noreferrer">CVE-2026-139934</a> is the other exploited flaw, in Azure API Management, rated Critical. <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener noreferrer">BleepingComputer</a> reports it was used to steal customers' API credentials and secrets, and that Microsoft fixed the service on November 19. The part that needs a human is what the fix cannot do: it does not cancel credentials that were already exposed. Microsoft's advice is to rotate the credentials and secrets stored in the service. Most small offices do not run Azure API Management. If you pay a developer or a software vendor who built something for you in Azure, it is a fair question to ask them this week.</p>
+
+          <h2>Two more that were public before the fix</h2>
+
+          <p>Two flaws in this release were publicly known before Microsoft patched them. Neither is reported as exploited, and <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" target="_blank" rel="noopener noreferrer">SecurityWeek</a> notes Microsoft rates exploitation less likely for both.</p>
+
+          <p><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135312" target="_blank" rel="noopener noreferrer">CVE-2026-135312</a> is in Windows Narrator, the screen reader built into Windows. Someone with physical access to a locked PC can use Narrator from the lock screen to get past sign-in and run code. Microsoft says the device must offer a Microsoft-account sign-in option. The Windows update fixes it. The habit it argues for is older than this bug: a laptop left alone in a truck, a lobby or a hotel room is a risk that a locked screen only partly covers. The <a href="/blog/tailgating-physical-security-small-business-2026">physical security post</a> covers the rest.</p>
+
+          <p><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" target="_blank" rel="noopener noreferrer">CVE-2026-20961</a> is in Microsoft Entra Connect, the tool that copies user accounts from an office server up to Microsoft 365. In an attack researchers call Syncjacking, someone who already controls a synced account on the office server can take over an administrator account in the cloud. Only offices that sync an on-site server to Microsoft 365 are affected. Whoever manages that server should read Microsoft's advisory for the update it requires, then watch for the sync error Microsoft says to look for afterward, named InvalidHardMatch.</p>
+
+          <h2>The fixes that matter, at a glance</h2>
+
+          <p>Out of more than 1,300 items, this is the short list we are working from. "Exploited" means Microsoft confirms real-world attacks.</p>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <caption>Key December 2026 items for a small business, from Microsoft's advisories as reported by the sources listed below.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">CVE</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Why it matters</th>
+                  <th scope="col">Exploited?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" target="_blank" rel="noopener noreferrer">CVE-2026-145693</a></th>
+                  <td>Exchange Server on your own hardware (Outlook on the web)</td>
+                  <td>A crafted email lets an attacker read or send mail as the person who opens it in the browser. Critical, CVSS 9.3. Mitigation available; no security update as of Microsoft's December 7 post.</td>
+                  <td><strong>Yes.</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank" rel="noopener noreferrer">CVE-2026-139934</a></th>
+                  <td>Azure API Management (cloud service)</td>
+                  <td>Used to steal API credentials and secrets. Microsoft fixed the service on November 19. Anything stored there should be rotated, because the fix does not cancel what was already exposed.</td>
+                  <td><strong>Yes.</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135312" target="_blank" rel="noopener noreferrer">CVE-2026-135312</a></th>
+                  <td>Windows Narrator</td>
+                  <td>Someone with physical access can get past the lock screen on a PC that offers Microsoft-account sign-in. Fixed in the Windows update.</td>
+                  <td>No. Public before the fix.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" target="_blank" rel="noopener noreferrer">CVE-2026-20961</a></th>
+                  <td>Microsoft Entra Connect</td>
+                  <td>Control of a synced office account can become administrator rights in Microsoft 365. Matters only if you sync an office server to the cloud.</td>
+                  <td>No. Public before the fix.</td>
+                </tr>
+                <tr>
+                  <th scope="row">About 220 fixes</th>
+                  <td>Microsoft Office</td>
+                  <td>SecurityWeek counts 220 Office flaws in this release. Office updates through its own channel, so a PC can be current on Windows and behind on Office.</td>
+                  <td>No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>The one known issue: Autodesk files that sync but will not open</h2>
+
+          <p><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update" target="_blank" rel="noopener noreferrer">Microsoft's release notes for KB5135566</a>, the December update for Windows 11 versions 24H2, 25H2 and 26H2, list one known issue. After the update, some PCs that use Autodesk Desktop Connector can have trouble syncing updated files from the cloud. It happens when an existing cloud file is replaced by a newer, larger version. Desktop Connector may report that the file synced, while parts of the downloaded copy are unreadable. Microsoft says people may then see a file-opening or corruption error in Revit or other applications.</p>
+
+          <p>Microsoft says it is investigating, and that a mitigation is available for business devices by opening a case with Microsoft Support. Two cautions before anyone decides to simply skip the update. First, the problem did not start this month: <a href="https://www.notebookcheck.net/Microsoft-ships-final-2026-Windows-11-update-KB5135566.1471999.0.html" target="_blank" rel="noopener noreferrer">Notebookcheck</a> tied the same sync trouble to November's update, so a PC that is already current may already be affected. Second, skipping a security update trades a known file problem for more than a thousand unpatched flaws. The better order is to find out who uses Desktop Connector, test one PC, confirm a large file opens after it syncs, and only then roll out to the rest. If you run an architecture or engineering office, the <a href="/engineering-it-services">engineering firms page</a> covers how we handle design software and patching together.</p>
+
+          <h2>How many fixes, and why the number keeps changing</h2>
+
+          <p><a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" target="_blank" rel="noopener noreferrer">SecurityWeek</a> counts 1,329 CVEs in Microsoft products: 811 in Windows, 220 in Office, more than 100 in SQL Server. <a href="https://cybersecuritynews.com/microsoft-december-2026-patch-tuesday/" target="_blank" rel="noopener noreferrer">Cyber Security News</a> counts 1,326. <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener noreferrer">BleepingComputer</a> counts 1,541 and calls it the largest Patch Tuesday in Microsoft's history. Outlets include and exclude different things, so the headlines do not match. We lean on the lower figure and say "more than 1,300," because the exact count does not change what anyone should do. The counts that break out severity put more than 100 at Critical.</p>
+
+          <p>The volume keeps climbing for the reason we covered when <a href="/blog/claude-mythos-firefox-271-vulnerabilities-patch-cadence-smb">an AI model found 271 vulnerabilities in Firefox</a>: automated bug-hunting finds flaws in bulk, mostly in deep, rarely used code. BleepingComputer notes Microsoft is using AI to find and patch flaws in its own products. <a href="/blog/september-2026-patch-tuesday-966-fixes-2-zero-days-smb">September hit 966</a>, <a href="/blog/october-2026-patch-tuesday-record-1400-fixes-smb">October cleared 1,400</a>, and <a href="/blog/november-2026-patch-tuesday-outlook-zero-day-smb">November passed 1,000</a>. The number that matters is how many flaws are being used in attacks against the software you run. For a typical small office on Microsoft 365, that number is zero this month.</p>
+
+          <p>Our own filter has not changed. Exploited first. Then anything Microsoft rates more likely to be exploited. Then anything reachable from the internet with no login. Then anything that fires without a click. Everything else gets installed on schedule and verified, which is what a <a href="/blog/patch-management-small-business-2026">patch management process</a> is for.</p>
+
+          <h2>Housekeeping that changed this month</h2>
+
+          <ul>
+            <li><strong>Windows build numbers now run to five digits.</strong> The December update moves Windows 11 to builds such as 26200.10248. Microsoft's release notes warn that compliance policies, filters and scripts written with 9999 as the highest possible revision might not work as expected. If your office uses device compliance rules, for example in Microsoft Intune, they are worth a look before a patched PC gets flagged as non-compliant.</li>
+            <li><strong>Two older problems are fixed.</strong> The same release notes say the update fixes PCs that failed to start because of an old disc-burning driver, and fixes SQL Server linked server connections that stayed open and slowed servers down. It also fixes printing that could fail on documents containing zero-size images.</li>
+            <li><strong>No preview update in late December.</strong> Microsoft says there will be no optional preview release this month because of the holidays. Normal servicing resumes in January 2027.</li>
+            <li><strong>The next Patch Tuesday is January 12, 2027.</strong></li>
+          </ul>
+
+          <p>For machines still on Windows 10, the trap is the same one as every month since October 2025, and it is easy to miss. <a href="https://windowsreport.com/microsoft-releases-windows-10-kb5134642-december-2026-patch-tuesday-update/" target="_blank" rel="noopener noreferrer">Windows Report</a> lists this month's Windows 10 update as KB5134642, build 19045.7940, and it only reaches PCs enrolled in Extended Security Updates. A Windows 10 PC that was never enrolled is not offered anything, so it reports that it is up to date. It has not had a security fix in more than a year. The <a href="/blog/windows-10-esu-deadline-october-2026-small-business">Windows 10 ESU post</a> lays out the options.</p>
+
+          <h2>How we roll out patches</h2>
+
+          <p>We do not push a monthly release to production the day it ships. Patches occasionally break things, and when they do, the industry finds out within a day or two as millions of machines install them. This month's Autodesk issue is the example: it is on Microsoft's own known-issues list. A short soak period before rollout is the reason you hear about a problem from the news and not from your own office.</p>
+
+          <p><strong>Workstations: Thursday, December 10, after hours.</strong> The cumulative update goes to every managed PC once the first wave of installs looks clean. Reboots are scheduled for early the next morning, before the first shift, so nobody loses work to an "installing updates" screen. Machines need to be on, or plugged in and asleep, Thursday night. Laptops that are off the network pick up the update the next time they connect, and we track the stragglers by name.</p>
+
+          <p><strong>Servers: the normal after-hours maintenance window.</strong> Servers reboot one at a time, so a file share or a line-of-business application is not down in the middle of an invoice run or a shift change. A release this size takes longer to install, so a window can run long. That is expected.</p>
+
+          <p><strong>Office: its own pass.</strong> Office updates ship on their own channel, so a machine can be fully current on Windows and still be behind on Office. After the pass we verify the installed Office version on each machine instead of trusting the Windows Update checkmark.</p>
+
+          <p><strong>Verification, not assumption.</strong> After the reboot, our management tools confirm per machine that the update applied, the build number moved, and the machine came back healthy. For the person who looks after your systems, these are the December builds, from <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update" target="_blank" rel="noopener noreferrer">Microsoft's release notes</a> and <a href="https://windowsreport.com/microsoft-releases-windows-10-kb5134642-december-2026-patch-tuesday-update/" target="_blank" rel="noopener noreferrer">Windows Report</a>:</p>
+
+          <ul>
+            <li>Windows 11 versions 24H2, 25H2 and 26H2: KB5135566, builds 26100.10248, 26200.10248 and 26300.10248. For 24H2, Microsoft lists Enterprise and Education editions only.</li>
+            <li>Windows 11 version 26H1: KB5135564, build 28000.3779.</li>
+            <li>Windows 10 version 22H2 with Extended Security Updates: KB5134642, build 19045.7940.</li>
+          </ul>
+
+          <h2>What your staff should do now</h2>
+
+          <ol>
+            <li><strong>Leave your computer on Thursday night.</strong> On, or plugged in and asleep. Save your work before you leave.</li>
+            <li><strong>Restart when prompted.</strong> A Windows fix is not live until the machine reboots.</li>
+            <li><strong>Close Word, Excel and Outlook at the end of the day.</strong> Office cannot finish updating a program that is still open.</li>
+            <li><strong>Lock your screen, and do not leave a laptop unattended.</strong> One of this month's fixes exists because a locked screen was not enough.</li>
+            <li><strong>If a project file will not open after it syncs, stop and say so.</strong> Do not save over it and do not keep retrying. Tell whoever handles your IT which file and when.</li>
+            <li><strong>If a printer drops off or an application misbehaves after the update, report it.</strong> One clear report on Friday morning is worth more than a week of workarounds.</li>
+          </ol>
+
+          <h2>For whoever manages your IT</h2>
+
+          <p>Five checks this month. First, find every Exchange server still running on site, including a leftover one kept only for management after a move to Microsoft 365, and confirm the mitigation with Microsoft's Health Checker. An Exchange 2016 or 2019 server has no fix coming and should be retired.</p>
+
+          <p>Second, if the office syncs accounts with Entra Connect, read Microsoft's advisory for CVE-2026-20961 and watch the sync log for InvalidHardMatch errors afterward. Third, review any compliance policy or script that compares Windows build revisions, now that they pass 9999. Fourth, if anything of yours runs behind Azure API Management, rotate the credentials and secrets stored there. Fifth, count the Windows 10 machines and check each one's build number against this month's. A build that has not moved since October 2025 is a PC that has not been patched since then, whatever its update screen says.</p>
+
+          <h2>Where this fits</h2>
+
+          <ul>
+            <li>The <a href="/blog/november-2026-patch-tuesday-outlook-zero-day-smb">November 2026 Patch Tuesday post</a>, the <a href="/blog/october-2026-patch-tuesday-record-1400-fixes-smb">October post</a>, and the <a href="/blog/september-2026-patch-tuesday-966-fixes-2-zero-days-smb">September post</a>, for the three previous releases and the patch-cadence habit.</li>
+            <li>The <a href="/blog/exchange-server-zero-day-cve-2026-42897-may-2026-smb">May Exchange zero-day post</a>, for the earlier flaw whose mitigation Microsoft is reusing now.</li>
+            <li>The <a href="/blog/business-email-compromise-bec-prevention-small-business-2026">business email compromise post</a>, for what an attacker does once they can send mail as one of your people.</li>
+            <li>The <a href="/blog/windows-10-esu-deadline-october-2026-small-business">Windows 10 ESU post</a>, for the PCs that look current and are not.</li>
+            <li>The <a href="/blog/patch-management-small-business-2026">patch management post</a>, for the ownership and verification structure that makes a 1,300-fix month routine.</li>
+            <li>The <a href="/managed-it-services">managed IT page</a> and the <a href="/pricing">pricing page</a>, for patch management that is verified across every device and what it costs.</li>
+          </ul>
+
+          <p>We run monthly patch management for small businesses in Monterey County and surrounding areas. This is the kind of thing we watch so you do not have to.</p>
+
+          <h2>FAQs about the December 2026 Patch Tuesday</h2>
+
+          <h3>How many vulnerabilities did the December 2026 Patch Tuesday fix?</h3>
+          <p>It depends on who is counting, which is why the headlines disagree. SecurityWeek counts 1,329 CVEs in Microsoft products, 811 of them in Windows and 220 in Office. Cyber Security News counts 1,326. BleepingComputer counts 1,541 and calls it the largest Patch Tuesday in Microsoft's history. The counts that break out severity put more than 100 at Critical. It is the third month in a row above 1,000. None of the newly fixed flaws is reported as exploited. The two exploited Microsoft flaws this month were disclosed before Patch Tuesday, and neither is fixed by the Windows update.</p>
+
+          <h3>Is anything in the December 2026 release being exploited, and does it affect a small office?</h3>
+          <p>Two Microsoft flaws are being used in real attacks this month. CVE-2026-145693 is in Outlook on the web on Exchange Server, the email server some businesses still run on their own hardware. CVE-2026-139934 is in Azure API Management, a cloud service Microsoft fixed on its own side on November 19. An office that gets its email from Microsoft 365 and does not run Azure API Management is not exposed to either one. Microsoft says Exchange Online is not affected.</p>
+
+          <h3>We still run Exchange on our own server. What should we do?</h3>
+          <p>Confirm today that Microsoft's mitigation is applied on every Exchange server. Microsoft's Exchange team says Exchange Server Subscription Edition is affected at any update level, and that the mitigation is applied automatically by the Exchange Emergency Mitigation Service on servers updated to June 2026 or newer with that service turned on. Servers that cannot reach Microsoft need the mitigation applied with Microsoft's mitigation script. As of the team's December 7 update there is a mitigation and no security update, and reports on December 8 disagree about whether the December release includes the fix, so do not assume it is patched. Exchange 2016 and 2019 are out of support, and Microsoft describes them as permanently vulnerable, so the real fix there is to move the mail off that server.</p>
+
+          <h3>We use Autodesk Revit. Should we install the December Windows update?</h3>
+          <p>Check first. Microsoft lists one known issue for the December update for Windows 11, KB5135566: on some PCs that use Autodesk Desktop Connector, a cloud file that is replaced by a larger version can sync as complete while parts of it are unreadable, and Revit or another application may report the file as corrupt. Microsoft says it is investigating, and that a mitigation is available to businesses through Microsoft Support. Notebookcheck tied the same problem to November's update, so a PC that is already up to date may already be affected. If your team does not use Desktop Connector, this issue does not apply to you.</p>
+
+          <h3>Do Windows 10 computers get the December update?</h3>
+          <p>Only if they are enrolled in Extended Security Updates. Windows Report lists the December update for enrolled Windows 10 version 22H2 machines as KB5134642, build 19045.7940. A Windows 10 PC that was never enrolled has not received a security update since October 2025. It will still report that it is up to date, because Microsoft is no longer offering it anything, and that is the problem. The options are to enroll it, upgrade it to Windows 11 if the hardware allows, or replace it.</p>
+
+          <h3>When will our machines be patched, and will it interrupt work?</h3>
+          <p>For managed clients, workstations get the monthly update on the Thursday after Patch Tuesday, after hours, which is December 10 this month, with reboots scheduled for early the next morning before the first shift. Leave the computer on, or plugged in and asleep, Thursday night. Servers are patched in their normal after-hours maintenance window. Office updates ship on their own channel, so they go out as a separate pass and we verify the installed version on each machine afterward. Laptops that are off the network catch up the next time they connect, and we track the stragglers. The gap of about 48 hours between release and rollout is deliberate: it lets the first wave of installs surface any bad patch before it reaches your fleet.</p>
+
+
+          <p style="margin-top: 2rem; font-size: 0.9rem; color: rgba(0,0,0,0.7); overflow-wrap: anywhere;">
+            <strong>Sources:</strong>
+            <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update" target="_blank" rel="noopener noreferrer">Microsoft Support, KB5135566 release notes</a> &middot;
+            <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" target="_blank" rel="noopener noreferrer">Microsoft Exchange Team Blog</a> &middot;
+            <a href="https://www.cert.europa.eu/publications/security-advisories/2026-023/" target="_blank" rel="noopener noreferrer">CERT-EU Security Advisory 2026-023</a> &middot;
+            <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/" target="_blank" rel="noopener noreferrer">SecurityWeek</a> &middot;
+            <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener noreferrer">BleepingComputer</a> &middot;
+            <a href="https://cybersecuritynews.com/microsoft-december-2026-patch-tuesday/" target="_blank" rel="noopener noreferrer">Cyber Security News</a> &middot;
+            <a href="https://windowsreport.com/microsoft-releases-windows-10-kb5134642-december-2026-patch-tuesday-update/" target="_blank" rel="noopener noreferrer">Windows Report</a> &middot;
+            <a href="https://www.notebookcheck.net/Microsoft-ships-final-2026-Windows-11-update-KB5135566.1471999.0.html" target="_blank" rel="noopener noreferrer">Notebookcheck</a>
+          </p>
+
+          <div class="blog-post-cta">
+            <h3>More than 1,300 fixes this month. Do you know which of your machines actually got them?</h3>
+            <p>30 minutes with the engineer who runs patching for small businesses in Monterey County and surrounding areas. We'll check whether this month's release has truly applied across your machines, find any Windows 10 PC that stopped getting updates, look at any email server still running on site, and set up patch management you can prove. No jargon, no obligation.</p>
+            <a href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer">
+              <i class="fi fi-rs-calendar-day" aria-hidden="true"></i>
+              Book your free assessment
+            </a>
+          </div>
+
+          <p style="margin-top: 1.5rem; font-size: 0.95rem; color: rgba(0,0,0,0.7);">
+            Prefer to talk first? Email <a href="mailto:sales@ghosxt.com">sales@ghosxt.com</a> or call <a href="tel:+18312040501">(831) 204-0501</a>.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer" id="footerSection">
+      <div class="footer-container">
+        <div class="footer-brand-row">
+          <div class="footer-brand">
+            <img
+              src="../assets/img/ghosxt-logo-160.webp"
+              alt="Ghosxt logo"
+              width="80"
+              height="80"
+              loading="lazy"
+            />
+            <div class="footer-brand-text">
+              <span class="footer-brand-name">GHOSXT</span>
+              <span class="footer-brand-tagline"
+                >Government-grade IT for small business.</span
+              >
+            </div>
+          </div>
+          <div class="footer-cta-block">
+            <a
+              href="https://calendly.com/ulises-ghosxt"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-cta-btn"
+            >
+              <i class="fi fi-rs-calendar-day" aria-hidden="true"></i>
+              Schedule Free Assessment
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-column">
+            <h3 class="footer-column-title">Company</h3>
+            <ul class="footer-links">
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/pricing">Pricing</a></li>
+              <li>
+                <a href="/website-development">Website Development</a>
+              </li>
+              <li><a href="/msp-partners">MSP Partners</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3 class="footer-column-title">Services</h3>
+            <ul class="footer-links">
+              <li><a href="/managed-it-services">Managed IT Services</a></li>
+              <li><a href="/help-desk-it-support">IT Help Desk &amp; Support</a></li>
+              <li><a href="/it-consulting-vcio">IT Consulting &amp; vCIO</a></li>
+              <li><a href="/cybersecurity">Cybersecurity</a></li>
+              <li><a href="/cloud-services">Cloud Services</a></li>
+              <li><a href="/backup-disaster-recovery">Backup &amp; Disaster Recovery</a></li>
+              <li><a href="/network-design">Network Design</a></li>
+              <li><a href="/website-development">Web Development</a></li>
+            </ul>
+            <h3 class="footer-column-title">Compliance</h3>
+            <ul class="footer-links">
+              <li><a href="/cmmc-compliance">CMMC &amp; NIST 800-171</a></li>
+              <li><a href="/hipaa-it-compliance">HIPAA IT Compliance</a></li>
+              <li><a href="/pci-compliance">PCI DSS Compliance</a></li>
+              <li><a href="/ctpat">C-TPAT Compliance</a></li>
+              <li><a href="/cyber-insurance-compliance">Cyber Insurance</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3 class="footer-column-title">Industries</h3>
+            <ul class="footer-links">
+              <li><a href="/trucking-it-services">Trucking &amp; Logistics IT</a></li>
+              <li><a href="/agriculture-it-services">Agriculture &amp; Agribusiness IT</a></li>
+              <li><a href="/manufacturing-it-services">Manufacturing &amp; Industrial IT</a></li>
+              <li><a href="/professional-services-it">SMB Office &amp; Professional Services IT</a></li>
+              <li><a href="/healthcare-it-services">Healthcare &amp; Medical IT</a></li>
+              <li><a href="/property-management-it-services">Property Management IT</a></li>
+              <li><a href="/engineering-it-services">Engineering &amp; Architecture IT</a></li>
+              <li><a href="/hospitality-it-services">Hospitality &amp; Restaurants IT</a></li>
+              <li><a href="/it-support-nonprofits-google-workspace">Nonprofits (Google Workspace)</a></li>
+              <li><a href="/it-support-remote-mac-teams">Remote Mac Teams</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3 class="footer-column-title">Connect</h3>
+            <ul class="footer-links footer-social-links">
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/ghosxt/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  LinkedIn</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/GhosxtTech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+                  Facebook</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/ghosxttech/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                  Instagram</a
+                >
+              </li>
+              <li>
+                <a href="mailto:sales@ghosxt.com"
+                  ><i class="fi fi-rs-envelope" aria-hidden="true"></i>
+                  sales@ghosxt.com</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://ticket.ghosxt.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Client Portal</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://calendly.com/ulises-ghosxt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Free IT Assessment</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 Ghosxt. All rights reserved. Built by an engineer from the federal contracting world.
+          </p>
+          <div class="footer-bottom-links">
+            <a href="/privacy-policy">Privacy Policy</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/support">Support</a>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="https://ticket.ghosxt.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Client Portal</a
+            >
+          </div>
+        </div>
+
+        <div class="service-areas-footer">
+          <h3>Service Areas</h3>
+          <ul>
+            <li><a href="/salinas">Salinas</a></li>
+            <li><a href="/monterey">Monterey</a></li>
+            <li><a href="/watsonville">Watsonville</a></li>
+            <li><a href="/hollister">Hollister</a></li>
+            <li><a href="/santa-cruz">Santa Cruz</a></li>
+            <li><a href="/gilroy">Gilroy</a></li>
+            <li><a href="/san-jose">San Jose</a></li>
+            <li><a href="/pacific-grove">Pacific Grove</a></li>
+            <li><a href="/carmel">Carmel</a></li>
+            <li><a href="/seaside">Seaside</a></li>
+            <li><a href="/marina">Marina</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/js/main.min.js?v=2026-12-03c" defer></script>
+    <!-- ghosxt:mobile-cta-bar -->
+    <div class="mobile-cta-bar" aria-label="Quick contact">
+      <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>
+      <a class="mcta-secondary" href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer">Book free assessment</a>
+    </div>
+  </body>
+</html>
