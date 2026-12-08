@@ -7,9 +7,18 @@
     <description>Practical IT, cybersecurity, and compliance guidance for small businesses on California's Central Coast, from an engineer with DoD infrastructure experience.</description>
     <language>en-us</language>
     <copyright>Ghosxt</copyright>
-    <lastBuildDate>Thu, 03 Dec 2026 15:27:01 +0000</lastBuildDate>
-    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:09:11 +0000</lastBuildDate>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
     <ttl>1440</ttl>
+    <item>
+      <title>Fake One-Star Review Extortion Scam: What to Do</title>
+      <link>https://ghosxt.com/blog/fake-one-star-review-extortion-scam-small-business</link>
+      <guid isPermaLink="true">https://ghosxt.com/blog/fake-one-star-review-extortion-scam-small-business</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ulises Paiz</dc:creator>
+      <category>Cybersecurity</category>
+      <description>Threatened with fake one-star reviews unless you pay? Do not pay. Save the evidence, file Google&amp;#x27;s extortion report, lock down your profile.</description>
+    </item>
     <item>
       <title>Tech Round-Up: AI Hacking, WP Rocket, Old iPhones</title>
       <link>https://ghosxt.com/blog/tech-roundup-ai-hacking-wordpress-iphone-small-business-december-2026</link>
@@ -270,15 +279,6 @@
       <dc:creator>Ulises Paiz</dc:creator>
       <category>Security</category>
       <description>Secure Zoom, Microsoft Teams, and Google Meet meetings. Lobby, passcodes, screen-share limits, recordings, and guest rules a small business can set in 3 steps.</description>
-    </item>
-    <item>
-      <title>Microsoft 365 Backup for Small Business</title>
-      <link>https://ghosxt.com/blog/microsoft-365-backup-small-business-2026</link>
-      <guid isPermaLink="true">https://ghosxt.com/blog/microsoft-365-backup-small-business-2026</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Ulises Paiz</dc:creator>
-      <category>Microsoft 365</category>
-      <description>Microsoft 365 is not a backup. Learn what Microsoft does and does not protect, and how to back up email, OneDrive, SharePoint, and Teams in 3 steps.</description>
     </item>
   </channel>
 </rss>
