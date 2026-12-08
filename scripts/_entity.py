@@ -7,6 +7,10 @@ Source of truth (no second copy of these facts exists anywhere):
   CLAUDE.md rule 10). image is written on inserted nodes and kept in sync on existing
   nodes that already carry one; telephone and email are also kept in sync on every
   ContactPoint node that already carries them.
+* @type, description, logo, geo, openingHoursSpecification, priceRange, foundingDate,
+  founder, contactPoint, hasMap, sameAs: copied from the same contact.html node when present
+  there, so every page carries one identical business node (AI answer engines and
+  Google read each page on its own).
 * areaServed: the visible footer "Service Areas" list
   (<div class="service-areas-footer"><ul>...) in scripts/_chrome_source.html, one
   City per list item, in footer order.
@@ -36,6 +40,8 @@ from json.decoder import scanstring
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BID = "https://ghosxt.com/#business"
 HOME = "https://ghosxt.com/"
+PERSON_ID = "https://ghosxt.com/#ulises-paiz"
+PERSON_NAME = "Ulises Paiz"
 
 BLOCK_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 MARKER = "<!-- ghosxt:cf-web-analytics -->"
@@ -44,6 +50,9 @@ MANAGED = ["@id", "name", "url", "telephone", "email", "address", "areaServed"]
 # LocalBusiness image, and telephone/email on any ContactPoint.
 SYNC_IF_PRESENT_LB = ["image"]
 SYNC_IF_PRESENT_CONTACT = ["telephone", "email"]
+# Copied from the contact.html node onto every business node when the source has them.
+SYNC_FROM_SOURCE = ["@type", "description", "logo", "geo", "openingHoursSpecification",
+                    "priceRange", "foundingDate", "founder", "contactPoint", "hasMap", "sameAs"]
 
 # Pages with no BreadcrumbList of their own. Names are copied from the visible navbar
 # or dropdown label (Home, Services dropdown), nothing else is claimed.
@@ -451,7 +460,7 @@ def load_canonical(root=ROOT):
     chrome = open(os.path.join(root, "scripts", "_chrome_source.html"), encoding="utf-8").read()
     cities = footer_cities(chrome)
     canon = {
-        "@type": "LocalBusiness",
+        "@type": src.get("@type", "LocalBusiness"),
         "@id": BID,
         "name": src["name"],
         "url": src["url"],
@@ -459,10 +468,21 @@ def load_canonical(root=ROOT):
         "telephone": src["telephone"],
         "email": src["email"],
         "address": src["address"],
-        "areaServed": [{"@type": "City", "name": c} for c in cities],
     }
+    if "LocalBusiness" not in (canon["@type"] if isinstance(canon["@type"], list) else [canon["@type"]]):
+        raise EntityError("contact.html #business node @type must include LocalBusiness")
+    for key in SYNC_FROM_SOURCE:
+        if key != "@type" and key in src:
+            canon[key] = src[key]
+    canon["areaServed"] = [{"@type": "City", "name": c} for c in cities]
     _cache[root] = canon
     return canon
+
+
+def managed_keys(canon):
+    """Keys written onto every business node: the NAP set plus every SYNC_FROM_SOURCE
+    key the contact.html node carries."""
+    return MANAGED + [k for k in SYNC_FROM_SOURCE if k in canon]
 
 
 def business_line(indent=10, root=None):

@@ -35,6 +35,114 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": [
+        "LocalBusiness",
+        "ProfessionalService"
+      ],
+      "@id": "https://ghosxt.com/#business",
+      "name": "Ghosxt",
+      "url": "https://ghosxt.com/",
+      "image": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp",
+      "telephone": "+18312040501",
+      "email": "sales@ghosxt.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Salinas",
+        "addressRegion": "CA",
+        "postalCode": "93901",
+        "addressCountry": "US"
+      },
+      "description": "Owner-run managed IT and cybersecurity for small businesses in Monterey County and surrounding areas, with remote support anywhere in the United States. Based in Salinas, CA.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp",
+        "width": 160,
+        "height": 160
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.6777,
+        "longitude": -121.6555
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      "priceRange": "$$",
+      "foundingDate": "2022",
+      "founder": {
+        "@id": "https://ghosxt.com/#ulises-paiz"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "technical support",
+        "telephone": "+18312040501",
+        "areaServed": "US",
+        "availableLanguage": "English"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Ghosxt&query_place_id=ChIJ7--3mvAHkoARlgqSLZ7Q45c",
+      "sameAs": [
+        "https://share.google/88vsSuams5s62RdPJ",
+        "https://www.linkedin.com/company/ghosxt/",
+        "https://www.facebook.com/GhosxtTech",
+        "https://www.instagram.com/ghosxttech/"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Salinas"
+        },
+        {
+          "@type": "City",
+          "name": "Monterey"
+        },
+        {
+          "@type": "City",
+          "name": "Watsonville"
+        },
+        {
+          "@type": "City",
+          "name": "Hollister"
+        },
+        {
+          "@type": "City",
+          "name": "Santa Cruz"
+        },
+        {
+          "@type": "City",
+          "name": "Gilroy"
+        },
+        {
+          "@type": "City",
+          "name": "San Jose"
+        },
+        {
+          "@type": "City",
+          "name": "Pacific Grove"
+        },
+        {
+          "@type": "City",
+          "name": "Carmel"
+        },
+        {
+          "@type": "City",
+          "name": "Seaside"
+        },
+        {
+          "@type": "City",
+          "name": "Marina"
+        }
+      ]
+    },
+    {
       "@type": "BlogPosting",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -46,15 +154,11 @@
       "author": {
         "@type": "Person",
         "name": "Ulises Paiz",
-        "url": "https://ghosxt.com/about"
+        "url": "https://ghosxt.com/about",
+        "@id": "https://ghosxt.com/#ulises-paiz"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "Ghosxt",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp"
-        }
+        "@id": "https://ghosxt.com/#business"
       },
       "datePublished": "2026-07-01",
       "dateModified": "2026-11-06",
@@ -120,10 +224,39 @@
           "text": "Check your password manager and any SaaS admin console for standalone logins that were never connected to the main directory account: the accounts that get missed most often because they live outside the systems IT normally watches."
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How fast should IT access be revoked after an employee leaves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Same day, and ideally before the termination conversation happens for involuntary departures. Access to email, cloud file storage, VPN, and business applications should be disabled the moment employment ends, not at the end of the pay period or whenever IT gets around to it. Voluntary departures with a notice period still warrant disabling access the day they physically leave, since a two-week notice period is exactly when a departing employee has both motive and opportunity to copy files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to a former employee's email and files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The account should be converted to a shared mailbox or have its email forwarded to a manager, then licensed, disabled, or deleted according to your retention policy, not left active. Files owned by that employee in cloud storage need their ownership transferred to a manager or a team library before the account is removed, or the files can become orphaned or automatically deleted depending on the platform's account-closure rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to worry about offboarding if the employee left on good terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most offboarding gaps are not caused by malicious former employees; they are caused by an account nobody remembered to disable. An amicable departure with a lingering active account is still a live credential an attacker can phish, buy on the dark web if reused elsewhere, or simply find still working six months later. The checklist should be run the same way regardless of how the employee left."
+          }
+        }
+      ]
     }
   ]
 }
-      </script>
+</script>
     <!-- ghosxt:cf-web-analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f3ce7e0e17f54050845d52d7f355cd98"}'></script>
   </head>
