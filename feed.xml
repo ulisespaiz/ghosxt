@@ -7,9 +7,18 @@
     <description>Practical IT, cybersecurity, and compliance guidance for small businesses on California's Central Coast, from an engineer with DoD infrastructure experience.</description>
     <language>en-us</language>
     <copyright>Ghosxt</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 06:44:49 +0000</lastBuildDate>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Tue, 08 Dec 2026 19:49:40 +0000</lastBuildDate>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     <ttl>1440</ttl>
+    <item>
+      <title>December 2026 Patch Tuesday: 1,300+ Fixes, Exchange Flaw</title>
+      <link>https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb</link>
+      <guid isPermaLink="true">https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ulises Paiz</dc:creator>
+      <category>Cybersecurity</category>
+      <description>December 2026 Patch Tuesday: 1,300+ fixes, an Exchange Server flaw under attack with no patch yet, and an Autodesk sync bug. What a small office checks.</description>
+    </item>
     <item>
       <title>Fake One-Star Review Extortion Scam: What to Do</title>
       <link>https://ghosxt.com/blog/fake-one-star-review-extortion-scam-small-business</link>
@@ -270,15 +279,6 @@
       <dc:creator>Ulises Paiz</dc:creator>
       <category>Security</category>
       <description>Forced 90-day password changes weaken security. A modern NIST-based small business password policy: length, MFA, a password manager, breach checks.</description>
-    </item>
-    <item>
-      <title>Video Conference Security for Small Business</title>
-      <link>https://ghosxt.com/blog/video-conference-security-zoom-teams-meet-small-business-2026</link>
-      <guid isPermaLink="true">https://ghosxt.com/blog/video-conference-security-zoom-teams-meet-small-business-2026</guid>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Ulises Paiz</dc:creator>
-      <category>Security</category>
-      <description>Secure Zoom, Teams, and Google Meet meetings: lobby, passcodes, screen-share limits, recordings, and guest rules a small business can set in 3 steps.</description>
     </item>
   </channel>
 </rss>
