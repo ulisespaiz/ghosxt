@@ -523,8 +523,8 @@ The same five problems show up over and over when we open up a new client's netw
 ### 4. Deploy
 ### 5. Document
 ### 6. Hand-off & Monitor
+Either you take it from here, or we keep the network under managed IT with continuous monitoring, alerting, and patching. Either way, you are not stuck.
 ## How we choose network equipment
-- 10GbE / SFP+ uplinks and fiber. Where coolers, warehouses, and multi-floor offices need actual backbone, not consumer-grade trunks.
 ## Free network architecture assessment
 ## Wireless that actually works in the building you have
 ## Multi-site, VPN, and SD-WAN
