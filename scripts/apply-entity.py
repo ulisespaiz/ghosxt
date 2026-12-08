@@ -183,13 +183,18 @@ def transform(rel, text, canon, steps, verify=True):
 
     # authorship before entity: an inline publisher Organization becomes a reference to
     # the business node and must not count as one.
+    # A page can point at the business node only when it holds one, or has an @graph
+    # that the entity step can insert it into (blog/index.html, a bare Blog object, has
+    # neither and keeps its inline publisher).
+    can_hold_biz = any("LocalBusiness" in E.types(text, n) for n in all_nodes) or any(
+        t["k"] == "obj" and E.member(t, "@graph")[1] is not None for t in trees)
     if "authorship" in steps:
         ed.step = "authorship"
         for n in all_nodes:
             if is_dead(n) or not any(x in E.types(text, n) for x in POST_TYPES):
                 continue
             ks, pub = E.member(n, "publisher")
-            if pub is not None and E.value(text, pub) != {"@id": E.BID}:
+            if can_hold_biz and pub is not None and E.value(text, pub) != {"@id": E.BID}:
                 pv = E.value(text, pub)
                 if isinstance(pv, dict) and pv.get("name") == canon["name"]:
                     ed.replace(pub, {"@id": E.BID}, E.line_indent(text, ks))

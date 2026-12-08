@@ -8,7 +8,7 @@ Source of truth (no second copy of these facts exists anywhere):
   nodes that already carry one; telephone and email are also kept in sync on every
   ContactPoint node that already carries them.
 * @type, description, logo, geo, openingHoursSpecification, priceRange, foundingDate,
-  founder, contactPoint, sameAs: copied from the same contact.html node when present
+  founder, contactPoint, hasMap, sameAs: copied from the same contact.html node when present
   there, so every page carries one identical business node (AI answer engines and
   Google read each page on its own).
 * areaServed: the visible footer "Service Areas" list
@@ -52,7 +52,7 @@ SYNC_IF_PRESENT_LB = ["image"]
 SYNC_IF_PRESENT_CONTACT = ["telephone", "email"]
 # Copied from the contact.html node onto every business node when the source has them.
 SYNC_FROM_SOURCE = ["@type", "description", "logo", "geo", "openingHoursSpecification",
-                    "priceRange", "foundingDate", "founder", "contactPoint", "sameAs"]
+                    "priceRange", "foundingDate", "founder", "contactPoint", "hasMap", "sameAs"]
 
 # Pages with no BreadcrumbList of their own. Names are copied from the visible navbar
 # or dropdown label (Home, Services dropdown), nothing else is claimed.
