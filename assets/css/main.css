@@ -1,7 +1,38 @@
+/* Roboto, self-hosted. The variable latin subset (weights 100 to 900, one
+   43 KB file from npm @fontsource-variable/roboto, SIL OFL 1.1, licence in
+   assets/fonts/roboto-LICENSE.txt) replaces the Google Fonts stylesheet,
+   which arrived after first paint and reflowed text: part of the layout
+   shift Lighthouse kept flagging. Preloaded in every page head. */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-latin-wght.woff2") format("woff2-variations"),
+    url("../fonts/roboto-latin-wght.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+}
+
+/* Body links with no class of their own fell back to the browser's default
+   blue on 86 pages (so did two classes with no rules of their own). Give
+   them the brand red. :where() keeps the specificity
+   at a bare `a`, so every link that already has a styled class or a
+   page-level rule keeps its own colour. red-dark (#8b0000) rather than
+   red-0 because several leads and hero subtitles sit at 0.7 opacity, where
+   red-0 would drop below 4.5:1 contrast. */
+:where(main) a:not([class]),
+:where(main) a.pricing-link,
+:where(main) a.blog-see-more-link {
+  color: var(--ghosxt-red-dark);
+  text-underline-offset: 2px;
 }
 
 /* Visually hidden but accessible to screen readers and crawlers. */
@@ -293,9 +324,10 @@ html {
 /* Metric-matched stand-in for Roboto while the web font loads. The
    overrides size a local Arial-metric face (Arial, Liberation Sans or
    Arimo) to Roboto's advance widths and line box, so text does not
-   reflow when Roboto swaps in. Values are computed from the Roboto v51
-   and Liberation Sans font tables; once Roboto has loaded these faces
-   are never used, so the rendered page is unchanged. */
+   reflow if the preloaded Roboto file arrives after first paint. Values
+   are computed from the font tables of roboto-latin-wght.woff2 (at
+   weights 400 and 700) and Liberation Sans; once Roboto has loaded these
+   faces are never used, so the rendered page is unchanged. */
 @font-face {
   font-family: "Roboto Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo");
