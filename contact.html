@@ -75,16 +75,18 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": "https://ghosxt.com/#business",
       "name": "Ghosxt",
-      "description": "Enterprise-grade managed IT services and cybersecurity for small businesses in California and beyond.",
-      "url": "https://ghosxt.com",
+      "description": "Owner-run managed IT and cybersecurity for small businesses in Monterey County and surrounding areas, with remote support anywhere in the United States. Based in Salinas, CA.",
+      "url": "https://ghosxt.com/",
+      "logo": {"@type": "ImageObject", "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp", "width": 160, "height": 160},
       "image": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp",
       "telephone": "+18312040501",
       "email": "sales@ghosxt.com",
       "priceRange": "$$",
       "foundingDate": "2022",
+      "founder": {"@id": "https://ghosxt.com/#ulises-paiz"},
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Salinas",
@@ -92,6 +94,7 @@
         "postalCode": "93901",
         "addressCountry": "US"
       },
+      "geo": {"@type": "GeoCoordinates", "latitude": 36.6777, "longitude": -121.6555},
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

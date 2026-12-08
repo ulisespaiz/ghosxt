@@ -51,10 +51,10 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "LocalBusiness",
+            "@type": [ "LocalBusiness", "ProfessionalService" ],
             "@id": "https://ghosxt.com/#business",
             "name": "Ghosxt",
-            "url": "https://ghosxt.com",
+            "url": "https://ghosxt.com/",
             "image": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp",
             "telephone": "+18312040501",
             "email": "sales@ghosxt.com",
@@ -84,7 +84,13 @@
               { "@type": "City", "name": "Seaside" },
               { "@type": "City", "name": "Marina" }
             ],
-            "description": "Managed IT services and cybersecurity for California businesses whose enterprise customers require vendor security questionnaires, audits, or Data Processing Agreements, including agencies, professional services firms, SaaS vendors, and contractors."
+            "description": "Owner-run managed IT and cybersecurity for small businesses in Monterey County and surrounding areas, with remote support anywhere in the United States. Based in Salinas, CA.",
+            "logo": { "@type": "ImageObject", "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp", "width": 160, "height": 160 },
+            "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ], "opens": "08:00", "closes": "18:00" },
+            "foundingDate": "2022",
+            "founder": { "@id": "https://ghosxt.com/#ulises-paiz" },
+            "contactPoint": { "@type": "ContactPoint", "contactType": "technical support", "telephone": "+18312040501", "areaServed": "US", "availableLanguage": "English" },
+            "sameAs": [ "https://share.google/88vsSuams5s62RdPJ", "https://www.linkedin.com/company/ghosxt/", "https://www.facebook.com/GhosxtTech", "https://www.instagram.com/ghosxttech/" ]
           },
           {
             "@type": "Service",
@@ -105,7 +111,8 @@
             "audience": {
               "@type": "BusinessAudience",
               "audienceType": "California agencies, accounting and professional services firms, SaaS vendors, and contractors whose enterprise customers send vendor security questionnaires or audits"
-            }
+            },
+            "description": "Managed IT services and cybersecurity for California businesses whose enterprise customers require vendor security questionnaires, audits, or Data Processing Agreements, including agencies, professional services firms, SaaS vendors, and contractors."
           },
           {
             "@type": "BreadcrumbList",

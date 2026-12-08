@@ -49,8 +49,9 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _entity as E  # noqa: E402
 
-ALL_STEPS = ["entity", "provider", "search-action", "breadcrumbs", "faq"]
-DEFAULT_STEPS = ["entity", "provider", "search-action", "breadcrumbs"]
+ALL_STEPS = ["entity", "provider", "authorship", "search-action", "breadcrumbs", "faq"]
+DEFAULT_STEPS = ["entity", "provider", "authorship", "search-action", "breadcrumbs"]
+POST_TYPES = ("BlogPosting", "Blog", "Article", "NewsArticle")
 
 
 def pages(root):
@@ -180,15 +181,48 @@ def transform(rel, text, canon, steps, verify=True):
                         dead.append((v["s"], v["e"]))
                         note("provider")
 
+    # authorship before entity: an inline publisher Organization becomes a reference to
+    # the business node and must not count as one.
+    if "authorship" in steps:
+        ed.step = "authorship"
+        for n in all_nodes:
+            if is_dead(n) or not any(x in E.types(text, n) for x in POST_TYPES):
+                continue
+            ks, pub = E.member(n, "publisher")
+            if pub is not None and E.value(text, pub) != {"@id": E.BID}:
+                pv = E.value(text, pub)
+                if isinstance(pv, dict) and pv.get("name") == canon["name"]:
+                    ed.replace(pub, {"@id": E.BID}, E.line_indent(text, ks))
+                    dead.append((pub["s"], pub["e"]))
+                    note("authorship")
+            _, au = E.member(n, "author")
+            authors = [au] if au is not None and au["k"] == "obj" else (
+                [x for x in au["items"] if x["k"] == "obj"] if au is not None and au["k"] == "arr" else [])
+            for a in authors:
+                av = E.value(text, a)
+                if av.get("name") == E.PERSON_NAME and av.get("@id") != E.PERSON_ID:
+                    ed.set(a, "@id", E.PERSON_ID)
+                    note("authorship")
+
     if "entity" in steps:
         ed.step = "entity"
         has_biz = False
+        # A page that wrote its own text into the business description keeps it: the text
+        # moves to the page's one Service node that has no description of its own.
+        bare_services = [n for n in all_nodes if "Service" in E.types(text, n)
+                         and not is_dead(n) and E.member(n, "description")[1] is None]
         for n in all_nodes:
             ty = E.types(text, n)
             if "LocalBusiness" in ty and not is_dead(n):
                 has_biz = True
                 changed = False
-                for key in E.MANAGED:
+                _, dv = E.member(n, "description")
+                if ("description" in canon and dv is not None and len(bare_services) == 1
+                        and E.value(text, dv) != canon["description"]):
+                    ed.add(bare_services[0], "description", E.value(text, dv))
+                    bare_services = []
+                    note("description-moved")
+                for key in E.managed_keys(canon):
                     changed = ed.set(n, key, canon[key]) or changed
                 for key in E.SYNC_IF_PRESENT_LB:
                     if E.member(n, key)[1] is not None:
@@ -208,7 +242,8 @@ def transform(rel, text, canon, steps, verify=True):
         # A noindex root page still gets the node when it already points at it, so no
         # "#business" reference is left dangling.
         refs_biz = any(E.BID in m.group(2) for m in matches)
-        if "/" not in rel and (is_indexable(text) or refs_biz) and not has_biz and trees:
+        top = "/" not in rel or rel.startswith("blog/")
+        if top and (is_indexable(text) or refs_biz) and not has_biz and trees:
             for t in trees:
                 g = E.member(t, "@graph")[1] if t["k"] == "obj" else None
                 if g is not None and g["k"] == "arr" and g["items"]:

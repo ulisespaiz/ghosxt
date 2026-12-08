@@ -112,14 +112,14 @@
           ]
         },
         {
-          "@type": "LocalBusiness",
+          "@type": [ "LocalBusiness", "ProfessionalService" ],
           "@id": "https://ghosxt.com/#business",
           "name": "Ghosxt",
-          "url": "https://ghosxt.com",
-          "logo": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp",
+          "url": "https://ghosxt.com/",
+          "logo": { "@type": "ImageObject", "url": "https://ghosxt.com/assets/img/ghosxt-logo-160.webp", "width": 160, "height": 160 },
           "telephone": "+18312040501",
           "email": "sales@ghosxt.com",
-          "description": "Ghosxt provides managed IT services, cybersecurity, and Microsoft 365 management for small businesses across California.",
+          "description": "Owner-run managed IT and cybersecurity for small businesses in Monterey County and surrounding areas, with remote support anywhere in the United States. Based in Salinas, CA.",
           "founder": {"@id": "https://ghosxt.com/#ulises-paiz"},
           "employee": {"@id": "https://ghosxt.com/#ulises-paiz"},
           "areaServed": [
@@ -143,12 +143,16 @@
           ],
           "contactPoint": {
             "@type": "ContactPoint",
+            "contactType": "technical support",
             "telephone": "+18312040501",
-            "email": "sales@ghosxt.com",
-            "contactType": "Customer Support",
-            "url": "https://calendly.com/ulises-ghosxt"
+            "areaServed": "US",
+            "availableLanguage": "English"
           },
-          "address": { "@type": "PostalAddress", "addressLocality": "Salinas", "addressRegion": "CA", "postalCode": "93901", "addressCountry": "US" }
+          "address": { "@type": "PostalAddress", "addressLocality": "Salinas", "addressRegion": "CA", "postalCode": "93901", "addressCountry": "US" },
+          "geo": { "@type": "GeoCoordinates", "latitude": 36.6777, "longitude": -121.6555 },
+          "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ], "opens": "08:00", "closes": "18:00" },
+          "priceRange": "$$",
+          "foundingDate": "2022"
         },
         {
           "@type": "BreadcrumbList",
