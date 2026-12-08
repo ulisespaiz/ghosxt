@@ -68,12 +68,12 @@
                 "name": "What's the difference between IT support and managed IT services?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "IT support is the umbrella term for any help you get with technology problems. Managed IT services (also called 'managed services' or 'MSP services') is a specific kind of IT support: a recurring monthly relationship where the provider proactively monitors, patches, secures, and maintains your environment for a flat fee, instead of waiting for things to break and billing hourly when they do. Every managed IT service includes IT support; not every IT support arrangement is managed IT services."
+                  "text": "IT support is the umbrella term for any help you get with technology problems. Managed IT services (also called \"managed services\" or \"MSP services\") is a specific kind of IT support: a recurring monthly relationship where the provider proactively monitors, patches, secures, and maintains your environment for a flat fee, instead of waiting for things to break and billing hourly when they do. Every managed IT service includes IT support; not every IT support arrangement is managed IT services."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What does 'MSP' mean and what's the difference from an MSSP?",
+                "name": "What does \"MSP\" mean and what's the difference from an MSSP?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "MSP stands for Managed Services Provider. It is a company that delivers managed IT services on a recurring monthly contract. MSSP stands for Managed Security Services Provider: same model, but specifically focused on cybersecurity (EDR, SIEM, security operations, incident response). Many modern MSPs include MSSP-level security as part of their offering. The distinction matters when the business has compliance requirements (HIPAA, PCI, CMMC) that demand dedicated security expertise."
@@ -100,7 +100,23 @@
                 "name": "Which one does my small business actually need?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Below 5 users with no customer data: break-fix is usually fine. 5 to 50 users, or any business with customer data, compliance scope, or downtime sensitivity: managed IT services from an MSP. 50 to 100 users with industry complexity: co-managed (in-house tech + MSP). 100+ users: in-house IT lead plus an MSP for depth. The 'I just need to fix a printer' phase of the business gives way to 'I need someone who keeps the whole thing running' surprisingly fast, usually around 10 users."
+                  "text": "Below 5 users with no customer data: break-fix is usually fine. 5 to 50 users, or any business with customer data, compliance scope, or downtime sensitivity: managed IT services from an MSP. 50 to 100 users with industry complexity: co-managed (in-house tech + MSP). 100+ users: in-house IT lead plus an MSP for depth. The \"I just need to fix a printer\" phase of the business gives way to \"I need someone who keeps the whole thing running\" surprisingly fast, usually around 10 users."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I really need MFA, EDR, and all that security stuff?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, in 2026, for any business with customer data, employees, or cyber-insurance. Cyber-insurance carriers have shifted from asking \"do you have antivirus\" to asking \"do you have phishing-resistant MFA, EDR, and 24/7 threat monitoring.\" If you cannot answer those questions affirmatively, your premium goes up, your retention goes up, or your renewal is denied. We covered the identity controls specifically in the identity hardening post."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can an MSP handle both IT and cybersecurity?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The good ones do. The structural argument for combining them is that 90 percent of small business cybersecurity is operational hygiene (patch management, MFA, backups, identity hygiene), which is also 90 percent of managed IT. Splitting the work between two vendors usually results in gaps at the boundary: the MSP assumes the MSSP is patching the firewall and vice versa. A single provider with both responsibilities is usually cleaner for SMBs."
                 }
               }
             ]

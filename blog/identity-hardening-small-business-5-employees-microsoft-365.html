@@ -77,7 +77,7 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What does 'identity hardening' actually mean?",
+                "name": "What does \"identity hardening\" actually mean?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Identity hardening is the practice of making it harder for an attacker to sign in as your users, and less rewarding when they do. In practical terms for a small business that means phishing-resistant multi-factor authentication, Conditional Access policies that gate sign-ins, separation between everyday accounts and admin accounts, no persistent local administrators on workstations, and legacy authentication protocols disabled across the tenant."
@@ -96,12 +96,12 @@
                 "name": "What does this cost for a 5-person business?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The realistic floor is Microsoft 365 Business Premium at approximately 22 dollars per user per month, which bundles Entra ID Plan 1, Conditional Access, Defender for Business, and Intune. For 5 users that is about 1,320 dollars per year of licensing. Add 100 to 200 dollars one-time for FIDO2 keys on admin accounts. The labor to configure it well is the larger cost and is usually the reason it does not get done."
+                  "text": "The realistic floor is Microsoft 365 Business Premium at approximately $22 per user per month, which bundles Entra ID Plan 1, Conditional Access, Defender for Business, and Intune. For 5 users that is about $1,320 per year of licensing. Add $100 to $200 one-time for FIDO2 keys on admin accounts. The labor to configure it well is the larger cost and is usually the reason it does not get done."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Why do you keep talking about 'no persistent local admins'?",
+                "name": "Why do you keep talking about \"no persistent local admins\"?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Because almost every ransomware case study has the same step in it: an attacker lands code as a regular user, finds that user is also a local administrator on their workstation, and uses that local admin to dump credentials and move laterally. Removing standing local admin rights on user laptops is one of the highest-leverage controls a small business can put in place. Microsoft LAPS for Entra makes it manageable without breaking IT troubleshooting."
@@ -113,6 +113,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Yes. The owner who uses one account for daily email and also for Microsoft 365 tenant administration is one phishing click away from handing the keys to the attacker. The fix is to make a dedicated admin account that is used only for admin work, ideally with phishing-resistant MFA and Conditional Access scoped to compliant devices. The everyday account does not have admin rights and therefore cannot be tricked into using them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if a user loses their FIDO2 key?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "That is why you buy two and enroll both, and why you have a break-glass account. The user falls back to their second key, or to a strong MFA method while a replacement is ordered. The break-glass account is for the worst case where every admin is locked out. Plan for the lost key on day one; the cost is small and the alternative is a stuck tenant."
                 }
               }
             ]

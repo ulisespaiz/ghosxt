@@ -377,7 +377,7 @@
             <div class="contact-right">
                 <div class="form-header">
                     <h2 class="form-title">Talk to the engineer, or try for free</h2>
-                    <p class="form-subtitle">Fill out the form and we'll get back to you as soon as possible<!-- [VERIFY] -->. You'll hear directly from the owner.</p>
+                    <p class="form-subtitle">Fill out the form and we'll get back to you as soon as possible. You'll hear directly from the owner.</p>
                 </div>
 
                 <form class="contact-form" id="contactForm" action="/api/contact" method="POST" novalidate>
@@ -445,7 +445,7 @@
 
                     <p class="form-response-promise">
                         <i class="fi fi-rs-clock" aria-hidden="true"></i>
-                        We reply as soon as possible<!-- [VERIFY] -->. No sales scripts, just straight answers from an engineer.
+                        We reply as soon as possible. No sales scripts, just straight answers from an engineer.
                     </p>
 
                     <button type="submit" class="form-submit" id="form-submit">Send Message</button>
@@ -463,7 +463,7 @@
                     </div>
                     <div class="info-content">
                         <div class="info-value"><a href="mailto:sales@ghosxt.com"><span>sales@ghosxt.com</span></a></div>
-                        <div class="info-label">Reply as soon as possible<!-- [VERIFY] -->, straight from the owner</div>
+                        <div class="info-label">Reply as soon as possible, straight from the owner</div>
                         
                     </div>
                 </div>
@@ -950,7 +950,7 @@
                     if (res.ok) {
                         form.reset();
                         if (window.turnstile) window.turnstile.reset();
-                        setStatus('Thanks, we received your message. We reply as soon as possible, straight from the owner.', 'success'); // [VERIFY] response-time wording
+                        setStatus('Thanks, we received your message. We reply as soon as possible, straight from the owner.', 'success');
                         document.dispatchEvent(new CustomEvent('contact:success'));
                     } else {
                         let msg = 'Something went wrong. Please try again or email sales@ghosxt.com.';
