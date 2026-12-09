@@ -168,6 +168,8 @@ pages and three cloud-services spokes are; trim per T-02).
 | C-11 | no unconfirmed capability stated; no [VERIFY] on the five pages |
 | C-12 | repository private, or audit/*.md out of the public tree |
 | C-13 | `node audit/tools/check-seo-meta.mjs --only post-inbound` reports PASS; the dormant-accounts post has 3 or more in-body inbound links |
+| C-14 | the review-count grep in AUDIT.md C-14 prints exactly one line, `30+ Google reviews`; `python3 scripts/update-review-count.py --root . --dry-run` reports `files changed: 0`; `llms-full.txt` regenerated with `--apply` shows no `git diff`; text-only visual change: label required |
+| C-15 | `grep -rliE "(federal\|government)[- ]grade" --exclude-dir=audit --exclude-dir=archive --exclude-dir=.git --exclude-dir=node_modules --exclude=AUDIT.md --exclude=HANDOFF.md . \| wc -l` prints 0; `check-title-meta-length.py` exits 0; `check-chrome-drift.py`, `apply-entity.py --check` and `compute-csp-hashes.py --check` pass; footer tagline text change on every page: label required |
 | L-01 | all owner-controlled listings show the contact.html NAP; 0 nodes without address or phone |
 | L-03 | each county page over 1,200 words with 3 unique facts; family similarity under 0.4; no new location URL |
 | X-01 | Lighthouse color-contrast passes on `/`; axe 0 color-contrast nodes |
