@@ -45,6 +45,9 @@ AI-citation, or Core Web Vitals impact. P2 is polish.
 - 2026-12-08: two owner decisions opened C-14 (the Google review count shows as "30+"
   everywhere, rating 5.0) and C-15 (retire "federal-grade" and "government-grade"
   wording site-wide; answers D8, the tagline becomes "IT that sees it coming.").
+- 2026-12-08: owner decision opened C-16 (rewrite the "Top 5" providers post, which ranks
+  Ghosxt first on its own domain, as a neutral buyer's comparison guide; URL, the five
+  providers and the FAQ question kept).
 
 ## Assumptions made because the owner was not available to answer
 
@@ -978,6 +981,84 @@ wc -l` prints `0`; (2) `python3 scripts/check-title-meta-length.py` exits 0; (3)
 scripts/check-chrome-drift.py` and `python3 scripts/apply-entity.py --check` pass; (4)
 `python3 scripts/compute-csp-hashes.py --check` passes; (5) visual impact: text only, on
 every page (footer tagline); the PR needs the owner's `visual-change-approved` label.
+
+### C-16 P1: the "Top 5" providers post ranks Ghosxt first on Ghosxt's own domain
+
+Pages: `/blog/top-managed-it-providers-salinas-monterey-bay`. Evidence (measured on the
+committed post at b492246, 2026-12-08): title "Top 5 Managed IT Providers in Salinas &amp;
+Monterey Bay" (52 characters), h1 "Top 5 Managed IT Services Providers in Salinas &amp;
+Monterey Bay (2026): An Honest Comparison", meta description 150 characters. The body is a
+numbered ranking: an opening summary list "1. Ghosxt" to "5. Adaptive Information
+Systems", then five numbered h2s, "1. Ghosxt: Engineering-first managed IT for small
+business, backed by DoD infrastructure experience", "2. SRS Networks", "3. Alvarez
+Technology Group (ATG)", "4. Pinnacle Technology Services" and "5. Adaptive Information
+Systems", each with a "Best for ..." line. The first h2 says "Ranked by best fit", and
+"The honest disclosure" states "Ghosxt is at number one on this list". The bias is
+disclosed, but a ranking published by the provider it ranks first still reads as
+self-promotion to a buyer and to an answer engine choosing an independent source.
+`audit/SEO-AI-PLAN.md` records that the post ranks for "best managed IT provider Salinas",
+and the owner reports AI assistants reach it, so the URL and the query match are worth
+keeping. Federal framing the owner has retired as a position remains after C-15: "a
+security posture borrowed from federal IT operations", "This is the operating philosophy
+of federal IT. Federal environments do not get to be reactive.", "an incident-response
+playbook borrowed from federal practice", "the stack senior engineers run on government
+networks", and "post-incident playbooks borrowed from federal IT operations" in the
+decision guide; "DoD infrastructure experience" appears in an h2, an h3, the Ghosxt
+section and the decision guide. Three claims about what the other providers lack cannot be
+kept current: "None of the other providers on this list publicly cite DoD infrastructure
+experience", "None of the other providers on this list publish per-user pricing publicly"
+and "None of the other providers on this list publish dedicated content on these"
+(trucking and C-TPAT). Six FAQ questions are visible and five are in the FAQPage ("Where
+can I see another perspective on this comparison?" is visible only). JSON-LD: one `@graph`
+with LocalBusiness, WebPage, BlogPosting, Person, BreadcrumbList and FAQPage;
+`datePublished` and `dateModified` are both 2026-05-16. Twelve served pages link to the
+post (ten besides `blog/index.html` and `blog/all.html`); `git grep -l
+"top-managed-it-providers-salinas-monterey-bay" HEAD -- '*.html' | wc -l` prints 39
+because it also counts 26 `audit/baseline/` copies and the post itself.
+`assets/css/blog.css` already styles `.compare-table` (lines 435 to 475), used by 7 posts.
+Out of scope here, because they are shared across pages: the author bio from
+`scripts/insert-author-bio.py` ("prior DoD and federal contractor infrastructure
+experience", 191 posts) and the footer line "Built by an engineer from the federal
+contracting world." in `scripts/_chrome_source.html`; the owner decides those separately.
+Owner decision, 2026-12-08: rewrite the post as a neutral buyer's comparison guide; the
+URL, the five named providers and the question it answers stay. Fix: keep the URL. Replace
+the ranking (the numbered summary list and the five numbered h2s) with: the criteria a
+buyer should compare first; one comparison table of the five providers in alphabetical
+order, public information only, Ghosxt given the same space as the others (the existing
+`.compare-table` markup, no CSS change); a "best fit by situation" section built from the
+"Best for ..." lines the post already gives each provider; the existing decision guide,
+"before signing anything" section and FAQ kept. No number-one claim (including the
+sentences about other listicles putting their publisher at number one), no "top" ranking
+language in headings, no claim about what competitors lack. The federal
+operating-philosophy framing is removed; "DoD infrastructure experience", which is on the
+live site, may appear once as a plain fact in the Ghosxt entry. Only facts about the other
+providers already in the post at b492246 may be used: no new claim about any competitor
+(CLAUDE.md "Verified facts live elsewhere"). The title keeps "Managed IT Providers",
+"Salinas" and "Monterey Bay", stays unique and at or under 60 characters; the meta stays
+at or under 155. "Who are the top managed IT services providers in Salinas in 2026?" stays
+word for word in the visible FAQ and the FAQPage, answered with the five listed
+alphabetically; "Is this list biased toward Ghosxt?" stays, answered for the new format
+(published by Ghosxt, listed alphabetically, no ranking); every FAQPage question stays
+visible word for word (hard rule 8). `dateModified` is updated, `datePublished` is not.
+`feed.xml`, `blog/all.html`, `llms-full.txt`, `sitemap.xml` and the post's OG image (if
+the title changes) are regenerated by their scripts. Acceptance: (1) `grep -ciE "federal
+IT|operating philosophy of federal|borrowed from federal|at number one|#1|number one on
+this list" blog/top-managed-it-providers-salinas-monterey-bay.html` prints `0` (9 at
+b492246); (2) `grep -oE "<h2[^>]*>[^<]*</h2>"
+blog/top-managed-it-providers-salinas-monterey-bay.html | grep -cE ">[0-9]+\. "` prints
+`0` (5 at b492246); (3) `for n in "Ghosxt" "SRS Networks" "Alvarez Technology Group"
+"Pinnacle Technology Services" "Adaptive Information Systems"; do grep -c "$n"
+blog/top-managed-it-providers-salinas-monterey-bay.html; done` prints five numbers, all
+greater than 0; (4) `grep -c "Who are the top managed IT services providers in Salinas in
+2026?" blog/top-managed-it-providers-salinas-monterey-bay.html` prints `2` (visible FAQ
+and JSON-LD); (5) `python3 scripts/check-title-meta-length.py` exits 0, and `python3
+scripts/compute-csp-hashes.py --check` and `python3 scripts/apply-entity.py --check` pass;
+(6) no new competitor fact: every sentence about SRS Networks, Alvarez Technology Group,
+Pinnacle Technology Services or Adaptive Information Systems traces to a sentence in the
+post at b492246 (the reviewer reads both versions); (7) visual impact: the content and
+section structure of one post change inside the existing blog template, with no CSS
+change; the screenshot-diff job will flag it, so the PR needs the owner's
+`visual-change-approved` label (requested by the owner).
 
 ## Local findings
 
