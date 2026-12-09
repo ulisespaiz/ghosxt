@@ -56,7 +56,7 @@ Notes
     feed.xml) or to a blog post other than the blog index (/blog/).
   * Idempotent: re-running with unchanged source pages and an unchanged
     llms.txt reproduces the same output.
-  * Dependency on update-review-count.py: the "NN Google reviews" trust
+  * Dependency on update-review-count.py: the "NN+ Google reviews" trust
     line is materialized once per page across the site (53 times as of
     this writing) and is pulled in verbatim by this script. Whenever
     update-review-count.py changes the review count or rating, re-run

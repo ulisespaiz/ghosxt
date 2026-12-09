@@ -3,19 +3,19 @@
 update-review-count.py: one-command sync of the site's Google review
 count and rating.
 
-Every page that shows the "★★★★★ Rated 5.0 across 25+ Google reviews"
+Every page that shows the "★★★★★ Rated 5.0 across 30+ Google reviews"
 trust callout wraps that block in an HTML comment marker:
 
     <!-- ghosxt:trust-reviews -->
 
 This script finds every such marked block across the site, and rewrites:
   - the rating number (e.g. "5.0") inside the block's <strong>...</strong>
-  - the review-count text (e.g. "25+ Google reviews" -> "26 Google reviews")
+  - the review-count text (e.g. "25+ Google reviews" -> "30+ Google reviews")
 
 from a single source of truth, site-config.json:
 
     {
-      "google_review_count": 26,
+      "google_review_count": "30+",
       "google_rating": "5.0"
     }
 
@@ -32,7 +32,7 @@ USAGE
 Notes
 -----
   * Default behavior (no --apply) is ALWAYS a dry run.
-  * The scan is marker-driven: it walks the repo (skipping .git, assets,
+  * The scan is marker-driven: it walks the repo (skipping .git, assets, audit, archive,
     node_modules, and any *.min.css / *.min.js) looking for
     "<!-- ghosxt:trust-reviews -->" in any *.html file, so it stays
     correct even if the marker is added to new pages later.
@@ -62,11 +62,11 @@ from typing import List, Tuple
 
 MARKER = "<!-- ghosxt:trust-reviews -->"
 
-EXCLUDE_DIR_NAMES = {".git", "assets", "node_modules"}
+EXCLUDE_DIR_NAMES = {".git", "assets", "node_modules", "audit", "archive"}
 EXCLUDE_SUFFIXES = (".min.css", ".min.js")
 
 RATING_RE = re.compile(r"<strong>\s*(\d+(?:\.\d+)?)\s*</strong>")
-REVIEW_COUNT_RE = re.compile(r"(\d+)\+?(&nbsp;|\s+)Google reviews")
+REVIEW_COUNT_RE = re.compile(r"(\d+\+?)(&nbsp;|\s+)Google reviews")
 
 # A second, non-marker-scoped occurrence of the same rating/review-count
 # pair: the "<dt>Rated</dt><dd>...</dd>" key-facts block used on 54 pages.
@@ -75,13 +75,13 @@ REVIEW_COUNT_RE = re.compile(r"(\d+)\+?(&nbsp;|\s+)Google reviews")
 # A bare review-count figure (the home page "Trusted by Teams" stat card)
 # is marked with <!-- ghosxt:trust-count --> directly before the element
 # that holds the number, so it follows site-config.json too.
-COUNT_MARKER_RE = re.compile(r"(<!-- ghosxt:trust-count -->\s*<[a-z][^>]*>)(\d+)\+?(</)")
+COUNT_MARKER_RE = re.compile(r"(<!-- ghosxt:trust-count -->\s*<[a-z][^>]*>)(\d+\+?)(</)")
 
 KEY_FACTS_RE = re.compile(
     r'(<dt>Rated</dt><dd><span class="key-facts__stars"[^>]*>[^<]*</span>\s*)'
     r"(\d+(?:\.\d+)?)"
     r"(\s*on\s*<a[^>]*>)"
-    r"(\d+)\+?"
+    r"(\d+\+?)"
     r"(&nbsp;|\s+)"
     r"(Google reviews</a></dd>)"
 )
