@@ -46,6 +46,22 @@
 /helpdesk           /support   301
 /client-support      /support   301
 
+# Blog prune 2026-12: posts that duplicated a service page, folded into that page
+/blog/penetration-testing-small-business-2026    /penetration-testing   301
+/blog/penetration-testing-small-business-2026.html    /penetration-testing   301
+/blog/zero-trust-security-small-business-2026    /zero-trust-security   301
+/blog/zero-trust-security-small-business-2026.html    /zero-trust-security   301
+/blog/edr-vs-antivirus-small-business-2026    /managed-detection-response   301
+/blog/edr-vs-antivirus-small-business-2026.html    /managed-detection-response   301
+/blog/vcio-virtual-cio-small-business-2026    /it-consulting-vcio   301
+/blog/vcio-virtual-cio-small-business-2026.html    /it-consulting-vcio   301
+/blog/cyber-insurance-small-business-2026    /cyber-insurance-compliance   301
+/blog/cyber-insurance-small-business-2026.html    /cyber-insurance-compliance   301
+/blog/ransomware-negotiation-should-you-pay-small-business-2026    /ransomware-recovery   301
+/blog/ransomware-negotiation-should-you-pay-small-business-2026.html    /ransomware-recovery   301
+/blog/downtime-cost-small-business-2026    /backup-disaster-recovery   301
+/blog/downtime-cost-small-business-2026.html    /backup-disaster-recovery   301
+
 # Generic .html -> extensionless fallback for every other page. Cloudflare
 # Workers/Pages static-asset serving already does this automatically via the
 # default html_handling="auto-trailing-slash" behavior (e.g. /foo.html -> 307
@@ -68,3 +84,4 @@
 /:page.html          /:page         301
 /blog/:page.html      /blog/:page    301
 /case-studies/:page.html   /case-studies/:page   301
+

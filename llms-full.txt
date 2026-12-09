@@ -183,9 +183,10 @@ Nobody owns the IT roadmap, so renewals get signed, tools overlap and the budget
 Quarterly vCIO planning is included in every managed plan: see pricing.
 IT Consulting & vCIO Services for Small Business: at a glance
 ## What a vCIO actually does
-For a longer explainer on the role itself, read What Is a vCIO? Virtual CIO Services for Small Business, Explained on our blog.
 ## Signs you need IT consulting
 You do not need a vCIO because a brochure says so. You need one when the symptoms below start showing up:
+- Technology decisions get made reactively, by whoever is least busy
+- Your IT spend feels random and nobody can explain the total
 ## What we deliver
 ### IT roadmap
 ### Technology budget

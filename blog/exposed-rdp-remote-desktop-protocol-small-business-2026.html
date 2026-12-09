@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="Ghosxt" />
     <meta property="article:published_time" content="2026-08-25" />
     <meta property="article:author" content="Ulises Paiz" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Exposed RDP: The Door Ransomware Gangs Scan For" />
     <meta name="twitter:description" content="Port 3389 open to the internet is still one of the fastest ways ransomware gets into a small business network. Why it's so dangerous, and what to use instead." />
@@ -292,7 +292,7 @@
           <p>Whichever route you take, don't stop at RDP. The same review that finds an open 3389 port often turns up other forgotten exposures: an old file server admin panel, a printer's web interface, a test VPN that was never decommissioned. Our <a href="/blog/attack-surface-management-small-business-2026">attack surface management guide</a> covers how to find everything your network exposes to the internet, not just the one port everyone's heard about.</p>
 
           <h2>Where to start this week</h2>
-          <p>Check your firewall's port-forwarding rules for anything pointing to 3389, or to any remote desktop or admin port, today; this one is free and takes minutes, not an afternoon. This week, move whoever's still using bare RDP onto MFA-backed access, and if that account doesn't already have <a href="/blog/multi-factor-authentication-small-business-2026">multi-factor authentication</a> turned on, add it as part of the same change. Longer term, this is exactly what a <a href="/blog/zero-trust-security-small-business-2026">zero-trust</a> approach to remote access is built to prevent: nothing gets in on identity alone, and nothing sits open just because it's convenient.</p>
+          <p>Check your firewall's port-forwarding rules for anything pointing to 3389, or to any remote desktop or admin port, today; this one is free and takes minutes, not an afternoon. This week, move whoever's still using bare RDP onto MFA-backed access, and if that account doesn't already have <a href="/blog/multi-factor-authentication-small-business-2026">multi-factor authentication</a> turned on, add it as part of the same change. Longer term, this is exactly what a <a href="/zero-trust-security">zero-trust</a> approach to remote access is built to prevent: nothing gets in on identity alone, and nothing sits open just because it's convenient.</p>
           <p>Ransomware groups still lean on exposed RDP for one simple reason: it keeps working. It's one of the few things on this list that's genuinely free to fix and doesn't require new budget, just an hour with your firewall rules, or a call to whoever manages them.</p>
 
           <h2>Frequently asked questions</h2>
