@@ -51,11 +51,11 @@ CYBER_META_DESC = {
     'hollister': 'Cybersecurity for Hollister machine shops, vineyards &amp; family businesses in San Benito County: MDR, MFA, 24/7 monitoring. Free assessment.',
     'marina': "Cybersecurity for Marina's fast-growing businesses: MDR, phishing-resistant MFA, identity hardening, cloud backup, 24/7 monitoring. Free assessment.",
     'monterey': 'Cybersecurity for Monterey businesses: MDR, MFA, cloud backup, 24/7 monitoring. For hospitality, defense contractors &amp; healthcare. Free assessment.',
-    'pacific-grove': 'Government-grade cybersecurity for Pacific Grove small business: MDR, MFA, identity hardening, cloud backup, 24/7 monitoring. Free assessment.',
+    'pacific-grove': 'Enterprise-grade cybersecurity for Pacific Grove small business: MDR, MFA, identity hardening, cloud backup, 24/7 monitoring. Free assessment.',
     'salinas': 'Cybersecurity for Salinas businesses: MDR, MFA, cloud backup, 24/7 monitoring. Built for agriculture, food processing &amp; logistics. Free assessment.',
     'san-jose': 'Cybersecurity for San Jose businesses: MDR, MFA, cloud backup, 24/7 monitoring. Silicon Valley security without the pricing. Free assessment.',
     'santa-cruz': 'Cybersecurity for Santa Cruz businesses: MDR, MFA, cloud backup, 24/7 monitoring. Built for tech startups, tourism &amp; healthcare. Free assessment.',
-    'seaside': 'Government-grade cybersecurity for Seaside small business: MDR, MFA, identity hardening, cloud backup, 24/7 monitoring. Free assessment.',
+    'seaside': 'Enterprise-grade cybersecurity for Seaside small business: MDR, MFA, identity hardening, cloud backup, 24/7 monitoring. Free assessment.',
     'watsonville': 'Cybersecurity for Watsonville businesses: MDR, MFA, cloud backup, 24/7 monitoring. For berry farms, food processing &amp; cold storage. Free assessment.',
 }
 
@@ -120,7 +120,7 @@ CITIES = {
 # distinct local page rather than a find-and-replace of the city name.
 CONTENT = {
     "carmel": {
-        "cyber_lead": "Carmel businesses trade on reputation and discretion: galleries holding six-figure inventory, luxury inns and tasting rooms taking cards all day, and real estate offices moving large sums by wire. Each is a quiet, high-value target, and a breach here is not just downtime, it is a story that travels in a small town. Ghosxt brings government-grade cybersecurity, sized for a Carmel small business and delivered with the discretion the town expects, from an engineer with DoD infrastructure experience.",
+        "cyber_lead": "Carmel businesses trade on reputation and discretion: galleries holding six-figure inventory, luxury inns and tasting rooms taking cards all day, and real estate offices moving large sums by wire. Each is a quiet, high-value target, and a breach here is not just downtime, it is a story that travels in a small town. Ghosxt brings enterprise-grade cybersecurity, sized for a Carmel small business and delivered with the discretion the town expects, from an engineer with DoD infrastructure experience.",
         "cyber_threat1": "Carmel's money is concentrated and visible, which is exactly what attackers look for. Real estate and escrow activity makes the area a magnet for business email compromise and wire fraud, where a spoofed inbox reroutes a closing payment. Galleries and boutiques run point-of-sale and high-ticket card transactions that draw payment-card theft. Luxury hospitality juggles seasonal staff and guest data, a combination that invites social engineering.",
         "cyber_threat2": "The controls that stop all of this are the same proven set used to protect government endpoints. What changes in Carmel is the discretion required to deploy them: quiet on-site visits scheduled around guests and clients, and an engineer who never discusses your business elsewhere.",
         "cyber_card_a": ("Wire-Fraud &amp; BEC Defense", "Email hardening with enforced MFA, SPF, DKIM, and DMARC, plus impersonation and banking-change alerts: the controls that stop a spoofed inbox from rerouting a Carmel real estate closing."),
@@ -144,7 +144,7 @@ CONTENT = {
         ],
     },
     "gilroy": {
-        "cyber_lead": "Gilroy sits where US-101 meets State Route 152, which made it a distribution, logistics, and food-processing hub long before it was anything else. Warehouses, 3PLs, growers, and the retail outlets off the freeway all run on systems that cannot afford to stop, and ransomware crews know that a business losing money every hour it is down is a business that pays. Ghosxt brings government-grade cybersecurity, sized for a Gilroy small business, from an engineer with DoD infrastructure experience.",
+        "cyber_lead": "Gilroy sits where US-101 meets State Route 152, which made it a distribution, logistics, and food-processing hub long before it was anything else. Warehouses, 3PLs, growers, and the retail outlets off the freeway all run on systems that cannot afford to stop, and ransomware crews know that a business losing money every hour it is down is a business that pays. Ghosxt brings enterprise-grade cybersecurity, sized for a Gilroy small business, from an engineer with DoD infrastructure experience.",
         "cyber_threat1": "Logistics and distribution businesses are targeted precisely because downtime is so expensive: a warehouse management system or dispatch board held hostage costs money by the hour, which is what ransomware operators count on. Food processors add operational technology and cold-chain systems that were never designed to be on the internet. Retail and outlets process card data at volume. And every one of them runs on email that attackers probe for invoice and payment fraud.",
         "cyber_threat2": "The defenses are the same proven controls in each case: managed detection and response, hardened identity, cloud backup, network segmentation, and a human watching. What changes is the cost of being wrong, and for a business that runs on uptime, that cost is steep.",
         "cyber_card_a": ("Logistics Uptime &amp; Ransomware", "Managed detection and response and cloud backup tuned for warehouse, dispatch, and 3PL systems that cannot go down, so a ransomware hit is a contained incident, not a week of stopped freight."),
@@ -168,7 +168,7 @@ CONTENT = {
         ],
     },
     "hollister": {
-        "cyber_lead": "Hollister is a working town: machine shops and small manufacturers, vineyards and growers, and family businesses that have run for generations. Most assume they are too small or too out-of-the-way to be a target, which is exactly the assumption ransomware crews exploit, because automated attacks do not check your zip code. Ghosxt brings government-grade cybersecurity, sized for a Hollister small business and priced for one, from an engineer with DoD infrastructure experience right next door.",
+        "cyber_lead": "Hollister is a working town: machine shops and small manufacturers, vineyards and growers, and family businesses that have run for generations. Most assume they are too small or too out-of-the-way to be a target, which is exactly the assumption ransomware crews exploit, because automated attacks do not check your zip code. Ghosxt brings enterprise-grade cybersecurity, sized for a Hollister small business and priced for one, from an engineer with DoD infrastructure experience right next door.",
         "cyber_threat1": "Manufacturers and machine shops run CAD files, job data, and increasingly connected equipment that is devastating to lose and expensive to have held for ransom. Vineyards and growers run lean back offices that are easy to phish. Family businesses often have one trusted person handling everything, which means one compromised inbox can move money. None of these are too small to attack: automated ransomware and phishing do not target by size, they target by opportunity.",
         "cyber_threat2": "The fix is the same proven set of controls used on government endpoints, sized down without being dumbed down: managed detection and response, hardened identity, cloud backup, and segmentation between the shop floor and the office. The difference with Ghosxt is that on-site help is a short drive, not a half-day from the Bay Area.",
         "cyber_card_a": ("Shop-Floor &amp; CAD Protection", "Managed detection and response and cloud backup for machine-shop and manufacturing systems, with the office network segmented away from connected equipment so a compromise cannot jump to the floor."),
@@ -192,7 +192,7 @@ CONTENT = {
         ],
     },
     "marina": {
-        "cyber_lead": "Marina is the fastest-growing part of the Monterey Peninsula, built on the old Fort Ord footprint, anchored by CSU Monterey Bay, and increasingly home to ag-tech and small startups. Growth means new networks, new hires, and new ways to get breached, usually faster than a young company's security keeps up. Ghosxt brings government-grade cybersecurity that scales with a growing Marina business, from an engineer with DoD infrastructure experience.",
+        "cyber_lead": "Marina is the fastest-growing part of the Monterey Peninsula, built on the old Fort Ord footprint, anchored by CSU Monterey Bay, and increasingly home to ag-tech and small startups. Growth means new networks, new hires, and new ways to get breached, usually faster than a young company's security keeps up. Ghosxt brings enterprise-grade cybersecurity that scales with a growing Marina business, from an engineer with DoD infrastructure experience.",
         "cyber_threat1": "Fast-growing companies are breached in predictable ways: identity and access sprawl as headcount climbs, devices added faster than they are secured, and the assumption that there is time to lock things down later. Startups and ag-tech firms hold IP and customer data that draw targeted phishing. Hybrid and student-adjacent teams around CSUMB widen the attack surface with personal devices and shared logins.",
         "cyber_threat2": "The controls that stop this are the same proven set used on government endpoints: phishing-resistant MFA, managed detection and response, hardened identity, cloud backup. The trick for a growing company is building them in early so they scale, instead of bolting them on after an incident forces the issue.",
         "cyber_card_a": ("Identity for Growing Teams", "Phishing-resistant MFA, Conditional Access, and least-privilege access standardized before headcount sprawl turns into a breach. This is the highest-leverage control on a growing network."),
@@ -216,7 +216,7 @@ CONTENT = {
         ],
     },
     "pacific-grove": {
-        "cyber_lead": "Pacific Grove businesses are small, tight-knit, and built on hospitality: inns and B&amp;Bs, restaurants and cafes, retreats, and the professional offices that serve them. The technology behind them is supposed to disappear, which is exactly why security often goes unaddressed until something breaks. Ghosxt brings government-grade cybersecurity, sized for a PG small business and delivered quietly, from an engineer with DoD infrastructure experience.",
+        "cyber_lead": "Pacific Grove businesses are small, tight-knit, and built on hospitality: inns and B&amp;Bs, restaurants and cafes, retreats, and the professional offices that serve them. The technology behind them is supposed to disappear, which is exactly why security often goes unaddressed until something breaks. Ghosxt brings enterprise-grade cybersecurity, sized for a PG small business and delivered quietly, from an engineer with DoD infrastructure experience.",
         "cyber_threat1": "Hospitality is a frequent target because it combines payment-card data with seasonal, high-turnover staff, a mix that invites point-of-sale compromise and social engineering. Inns and B&amp;Bs run booking and guest systems that hold personal and card data. Small offices and retreats often have one person handling email, billing, and bookings, so a single compromised inbox can do real damage.",
         "cyber_threat2": "The controls that stop this are the same proven set used on government endpoints: PCI-aware point-of-sale security, segmented guest Wi-Fi, phishing-resistant MFA, managed detection and response, and cloud backup. In a town this small, the other requirement is discretion, and that is built into how we work.",
         "cyber_card_a": ("Hospitality &amp; PCI", "PCI-aware point-of-sale security and guest Wi-Fi segmented from the back office, sized for an inn, cafe, or retreat, protection that holds through the summer and festival surge."),
@@ -240,7 +240,7 @@ CONTENT = {
         ],
     },
     "seaside": {
-        "cyber_lead": "Seaside is a working town in transition: military families, growing retail and restaurants, auto and repair shops, and the small businesses that keep daily life on the Peninsula moving. These are exactly the practical, busy businesses that attackers count on having no one watching their systems. Ghosxt brings government-grade cybersecurity, sized and priced for a Seaside small business, from an engineer with DoD infrastructure experience.",
+        "cyber_lead": "Seaside is a working town in transition: military families, growing retail and restaurants, auto and repair shops, and the small businesses that keep daily life on the Peninsula moving. These are exactly the practical, busy businesses that attackers count on having no one watching their systems. Ghosxt brings enterprise-grade cybersecurity, sized and priced for a Seaside small business, from an engineer with DoD infrastructure experience.",
         "cyber_threat1": "Retail and restaurants process card data and run point-of-sale that is a frequent target. Auto and repair shops hold customer records and increasingly run connected diagnostic and scheduling systems. Small offices and nonprofits often have one person handling email and money, so a single phished inbox can move funds. None of these have spare time to watch for intrusions, which is precisely the opening attackers use.",
         "cyber_threat2": "The fix is the same proven set of controls used on government endpoints, sized for a small business: managed detection and response, phishing-resistant MFA, cloud backup, segmented payment networks, and a human watching 24/7. Being based on the Central Coast means on-site help is genuinely local.",
         "cyber_card_a": ("Retail &amp; POS Security", "PCI-aware point-of-sale protection and payment networks segmented from the back office, sized for a Seaside storefront or restaurant, not an enterprise."),
@@ -349,16 +349,16 @@ def build_page(chrome, service, slug, city):
         page_slug = f"cybersecurity-{slug}"
         title = f"Cybersecurity Services in {name}, CA | Ghosxt"
         meta_desc = CYBER_META_DESC.get(slug) or (
-            f"Government-grade cybersecurity for {name}, California small business: "
+            f"Enterprise-grade cybersecurity for {name}, California small business: "
             "managed detection and response, phishing-resistant MFA, identity hardening, "
             "cloud backup, and 24/7 monitoring from an engineer with DoD infrastructure experience. Free assessment."
         )
         og_title = f"Cybersecurity Services in {name}, CA | Ghosxt"
-        og_desc = f"Government-grade cybersecurity for {name} small business, from an engineer with DoD infrastructure experience."
+        og_desc = f"Enterprise-grade cybersecurity for {name} small business, from an engineer with DoD infrastructure experience."
         schema_type = "Cybersecurity Services"
         schema_name = f"Cybersecurity Services in {name}"
         schema_desc = (
-            f"Government-grade cybersecurity for {name}, California small business: managed "
+            f"Enterprise-grade cybersecurity for {name}, California small business: managed "
             "detection and response, phishing-resistant MFA, identity hardening, cloud backup, "
             "vulnerability management, and 24/7 monitoring from an engineer with DoD infrastructure experience."
         )
