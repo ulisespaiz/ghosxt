@@ -1569,7 +1569,7 @@ A: Both, and you can use us for one without committing to the other. Some partne
 Q: Can you work white-label under our brand?
 A: Yes. Tickets, documentation, and client-facing communication can go out under your name. Your client relationship stays yours end to end. We're the engineering behind the curtain, not a vendor they need to be introduced to.
 Q: What kind of engagements are a good fit to hand off to Ghosxt?
-A: CMMC 2.0 and NIST 800-171 readiness your team hasn't done before, a cybersecurity assessment that needs a senior engineer's sign-off, ransomware or incident response that needs a senior engineer in the chair immediately, complex network design (multi-site, OT segmentation, ITAR enclaves), and plain ticket overflow when your team is underwater or short-staffed.
+A: CMMC 2.0 and NIST 800-171 readiness your team hasn't done before, a cybersecurity assessment that needs an experienced engineer's sign-off, ransomware or incident response that needs a senior engineer in the chair immediately, complex network design (multi-site, OT segmentation, ITAR enclaves), and plain ticket overflow when your team is underwater or short-staffed.
 Q: Do you require a minimum commitment or long-term contract?
 A: No standing contract is required to start. Send a single project or a batch of overflow tickets and see how it goes. Partners who send recurring volume typically move to a simple standing agreement once the working relationship is proven out, but that's a conversation for after we've actually worked together, not a precondition.
 Q: Where are you located, and do you only work with California MSPs?
