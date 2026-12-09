@@ -7,9 +7,18 @@
     <description>Practical IT, cybersecurity, and compliance guidance for small businesses on California's Central Coast, from an engineer with DoD infrastructure experience.</description>
     <language>en-us</language>
     <copyright>Ghosxt</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 02:39:57 +0000</lastBuildDate>
-    <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 21:24:13 +0000</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
     <ttl>1440</ttl>
+    <item>
+      <title>Fake Chrome Update Pop-Up on Real Websites: What to Do</title>
+      <link>https://ghosxt.com/blog/fake-chrome-update-compromised-website-remote-access-small-business</link>
+      <guid isPermaLink="true">https://ghosxt.com/blog/fake-chrome-update-compromised-website-remote-access-small-business</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ulises Paiz</dc:creator>
+      <category>Cybersecurity</category>
+      <description>A real website shows a fake Chrome update, and one click gives attackers remote access. What the campaign does and what small offices should do now.</description>
+    </item>
     <item>
       <title>December 2026 Patch Tuesday: 1,300+ Fixes, Exchange Flaw</title>
       <link>https://ghosxt.com/blog/december-2026-patch-tuesday-exchange-zero-day-smb</link>
@@ -270,15 +279,6 @@
       <dc:creator>Ulises Paiz</dc:creator>
       <category>Security</category>
       <description>Unused accounts are open doors for attackers. Find dormant Microsoft 365 and Google Workspace logins, disable them safely, and set a quarterly review.</description>
-    </item>
-    <item>
-      <title>Small Business Password Policy: Stop Forced Changes</title>
-      <link>https://ghosxt.com/blog/password-expiration-policy-nist-small-business-2026</link>
-      <guid isPermaLink="true">https://ghosxt.com/blog/password-expiration-policy-nist-small-business-2026</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Ulises Paiz</dc:creator>
-      <category>Security</category>
-      <description>Forced 90-day password changes weaken security. Use a modern NIST-based small business password policy: length, MFA, a password manager, and breach checks.</description>
     </item>
   </channel>
 </rss>
