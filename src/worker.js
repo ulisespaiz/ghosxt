@@ -13,6 +13,12 @@
 //   CONTACT_TO_EMAIL      e.g. hello@ghosxt.com
 //   CONTACT_FROM_EMAIL    e.g. "Ghosxt Contact Form <noreply@ghosxt.com>"
 //   ALLOWED_ORIGINS       e.g. "https://ghosxt.com,https://www.ghosxt.com"
+//
+// Optional:
+//
+//   CONTACT_ALLOWED_COUNTRIES  Comma-separated ISO 3166-1 alpha-2 codes allowed
+//                              to submit the form. Defaults to "US". Set to "*"
+//                              to turn the country check off.
 
 const MAX_FIELD_LENGTH = {
   name: 120,
@@ -75,6 +81,27 @@ function isAllowedOrigin(request, env, { failClosed = false } = {}) {
     } catch {}
   }
   return false;
+}
+
+// Ghosxt only takes on work in the United States, so the form accepts
+// submissions from US visitors only by default. request.cf.country is the
+// two-letter code Cloudflare resolves for the connecting IP ("T1" for Tor,
+// "XX" when unknown; both are refused under the default). request.cf is
+// absent under some local setups, so a request with no country at all is let
+// through rather than blocking local testing: in production Cloudflare always
+// supplies it.
+const DEFAULT_ALLOWED_COUNTRIES = "US";
+
+function isAllowedCountry(request, env) {
+  const raw = String(env.CONTACT_ALLOWED_COUNTRIES || DEFAULT_ALLOWED_COUNTRIES).trim();
+  if (raw === "*") return true;
+  const country = request.cf && request.cf.country;
+  if (!country) return true;
+  const allowed = raw
+    .split(",")
+    .map((s) => s.trim().toUpperCase())
+    .filter(Boolean);
+  return allowed.includes(String(country).toUpperCase());
 }
 
 async function verifyTurnstile(token, ip, secret, allowedHostnames) {
@@ -167,6 +194,14 @@ async function handleContact(request, env) {
   }
   if (!isAllowedOrigin(request, env, { failClosed: true })) {
     return jsonResponse(403, { error: "Forbidden" });
+  }
+  if (!isAllowedCountry(request, env)) {
+    console.warn("Contact form submission refused by country", {
+      country: request.cf && request.cf.country,
+    });
+    // contact.html appends "Please try again or email sales@ghosxt.com." to
+    // this text, so a real prospect who is travelling still has a way in.
+    return jsonResponse(403, { error: "This form is only available in the United States" });
   }
 
   // Rate limiting via the Workers Rate Limiting binding. Skipped when the

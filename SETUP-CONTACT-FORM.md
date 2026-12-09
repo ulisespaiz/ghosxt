@@ -37,6 +37,8 @@ Cloudflare dashboard → **Workers & Pages** → `ghosxt` → **Settings** → *
 | `CONTACT_FROM_EMAIL` | Plaintext | `Ghosxt Contact Form <noreply@ghosxt.com>` |
 | `ALLOWED_ORIGINS` | Plaintext | `https://ghosxt.com,https://www.ghosxt.com` |
 
+Optional: `CONTACT_ALLOWED_COUNTRIES` (Plaintext), a comma-separated list of ISO 3166-1 alpha-2 country codes allowed to submit the form. It defaults to `US` when unset. Example: `US,CA`. Set it to `*` to turn the country check off. Changing it takes effect without a code deploy.
+
 Repeat the same variables in the **Preview** environment if you want the form to work on preview deploys.
 
 > **`ALLOWED_ORIGINS` must be set on the deployed Worker before this ships.**
@@ -85,15 +87,16 @@ Defense in depth, in order of execution in `src/worker.js` → `handleContact`:
 1. **Method check**: only `POST` is accepted; other verbs return `405`.
 2. **Required env vars check:** `ALLOWED_ORIGINS` (along with the Resend and Turnstile vars) must be set at all, or the route returns `500` rather than running with the origin check disabled.
 3. **Origin/Referer check, fail closed:** `ALLOWED_ORIGINS` is enforced server-side, and unlike `/api/track`, a missing, forged, or unresolvable Origin/Referer returns `403` here instead of being let through. Blocks form replay from other domains even if someone scrapes the form HTML.
-4. **Rate limiting:** the Workers Rate Limiting binding (`CONTACT_RATE_LIMIT`) allows 5 requests per 60 seconds per `CF-Connecting-IP`. Over the limit returns `429`.
-5. **Body parsing with `Content-Type` whitelist**: `application/json`, `application/x-www-form-urlencoded`, `multipart/form-data` only. Anything else returns `415`.
-6. **Honeypot**: `<input name="website">` is hidden from real users. If it's filled, we return `204 No Content` (no error to the bot, no email sent).
-7. **Server-side validation**: required fields, length caps (matching the `maxlength=` attributes on the inputs), basic email shape. Bad payloads return `400` with a per-field error map.
-8. **Turnstile verification:** the `cf-turnstile-response` token is sent to Cloudflare's `siteverify` endpoint with the requester's IP. The response's `success` flag, `hostname` (checked against the request's own hostname), and any `error-codes` are all inspected. Failures return `403`.
-9. **HTML escaping**: every user-supplied value is HTML-escaped before being embedded in the email body (`escapeHtml` in the function). Prevents HTML/CSS injection into your inbox.
-10. **`reply_to` set to the submitter's email**: so hitting Reply in your inbox goes to the lead. The `from:` address stays on `noreply@ghosxt.com` so SPF/DKIM stay aligned with Resend.
-11. **Secrets stay in Cloudflare env vars**: never in the repo. `.env*` is already in `.gitignore`.
-12. **CSP** (`_headers`): `form-action 'self'` prevents the form being repurposed to POST elsewhere; `script-src` allows Turnstile's origin only.
+4. **Country check:** submissions are accepted from the United States only by default (`CONTACT_ALLOWED_COUNTRIES`, read from `request.cf.country`). Any other country, Tor (`T1`) and unknown (`XX`) return `403` with a message that points the visitor at the sales email. A request with no country at all (local `wrangler dev`) is let through.
+5. **Rate limiting:** the Workers Rate Limiting binding (`CONTACT_RATE_LIMIT`) allows 5 requests per 60 seconds per `CF-Connecting-IP`. Over the limit returns `429`.
+6. **Body parsing with `Content-Type` whitelist**: `application/json`, `application/x-www-form-urlencoded`, `multipart/form-data` only. Anything else returns `415`.
+7. **Honeypot**: `<input name="website">` is hidden from real users. If it's filled, we return `204 No Content` (no error to the bot, no email sent).
+8. **Server-side validation**: required fields, length caps (matching the `maxlength=` attributes on the inputs), basic email shape. Bad payloads return `400` with a per-field error map.
+9. **Turnstile verification:** the `cf-turnstile-response` token is sent to Cloudflare's `siteverify` endpoint with the requester's IP. The response's `success` flag, `hostname` (checked against the request's own hostname), and any `error-codes` are all inspected. Failures return `403`.
+10. **HTML escaping**: every user-supplied value is HTML-escaped before being embedded in the email body (`escapeHtml` in the function). Prevents HTML/CSS injection into your inbox.
+11. **`reply_to` set to the submitter's email**: so hitting Reply in your inbox goes to the lead. The `from:` address stays on `noreply@ghosxt.com` so SPF/DKIM stay aligned with Resend.
+12. **Secrets stay in Cloudflare env vars**: never in the repo. `.env*` is already in `.gitignore`.
+13. **CSP** (`_headers`): `form-action 'self'` prevents the form being repurposed to POST elsewhere; `script-src` allows Turnstile's origin only.
 
 ## Local testing
 
