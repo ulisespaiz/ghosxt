@@ -364,7 +364,10 @@
 /* RESPONSIVE STYLES */
 @media (max-width: 968px) {
     .contact-container {
-        grid-template-columns: 1fr;
+        /* minmax(0, 1fr): the single column follows the screen width
+           instead of growing to the form card's minimum content width,
+           which clipped the form on 320 to 360px phones (AUDIT.md X-11). */
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         gap: 0;
         padding: 3rem 0;

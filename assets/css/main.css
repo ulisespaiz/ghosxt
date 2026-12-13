@@ -956,6 +956,27 @@ body:has(.top-banner.hidden) .hero-section {
   top: 6px;
 }
 
+/* Open state: the three bars turn into a close mark, so the button shows
+   what pressing it does. */
+.navbar-mobile-toggle i::before,
+.navbar-mobile-toggle i::after {
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.navbar-mobile-toggle[aria-expanded="true"] i {
+  background: transparent;
+}
+
+.navbar-mobile-toggle[aria-expanded="true"] i::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.navbar-mobile-toggle[aria-expanded="true"] i::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
 .navbar-mobile-menu {
   display: none;
   position: fixed;
@@ -1367,9 +1388,10 @@ footer {
     height: 42px;
   }
 
+  /* Open the menu flush under the 60px bar (62px with its border). A
+     leftover 109px offset left a strip of the page showing between the bar
+     and the menu. */
   .navbar-mobile-menu {
-    top: 109px;
-    max-height: calc(100vh - 109px);
     padding: 12px 24px 32px 24px;
   }
 
