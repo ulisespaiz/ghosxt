@@ -211,7 +211,7 @@
 }
 
 .pull-quote cite::before {
-  content: "— ";
+  content: "\2014  ";
 }
 
 /* ---------- glossary (two-column dl) ---------- */
