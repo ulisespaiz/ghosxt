@@ -3790,7 +3790,10 @@ a.reset-btn {
 
 .ctpat-status-pass {
   background: var(--ghosxt-success-tint);
-  color: var(--ghosxt-success);
+  /* One shade darker than --ghosxt-success: the shared green measures
+     4.45:1 on this light green pill, just under the 4.5:1 AA minimum
+     (AUDIT.md X-01). #146a35 measures 5.4:1. */
+  color: #146a35;
 }
 .ctpat-status-warn {
   background: rgba(0, 0, 0, 0.06);
@@ -3995,7 +3998,9 @@ a.reset-btn {
   }
 
   .solution-box {
-    min-width: 350px;
+    /* Never wider than the screen: a fixed 350px pushed the page sideways
+       on 320 to 360px phones (AUDIT.md X-11). */
+    min-width: min(350px, 100%);
   }
 
   .solution-box .stat-number {
@@ -6062,4 +6067,11 @@ main > div:not(.hero-section) .problem-badge .badge-container,
     align-self: center;
   }
 
+}
+
+/* Home key facts: the card sits directly in <main>, below the hero scene and
+   the service marquee, so it needs its own side margins on phones. */
+#main-content > .key-facts {
+  width: calc(100% - 48px);
+  margin: 3rem auto 0;
 }

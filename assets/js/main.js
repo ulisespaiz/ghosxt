@@ -102,6 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
         navbarOverlay.classList.remove('active');
         body.classList.remove('menu-open');
         mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Open navigation menu');
         mobileToggle.querySelector('i').className = 'fi fi-rs-burger-menu';
     };
 
@@ -109,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileMenu.classList.toggle('active');
         const isOpen = mobileMenu.classList.contains('active');
         mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         
         // Toggle overlay - ADD THIS
         if (isOpen) {

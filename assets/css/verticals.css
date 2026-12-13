@@ -110,7 +110,9 @@
 /* ---------- numbered scenario cards (Common IT problems) ---------- */
 .scenario-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  /* min() lets a card shrink below 320px on narrow phones instead of
+     pushing the page sideways (AUDIT.md X-11). */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 1.5rem;
   counter-reset: scenario;
 }

@@ -1711,6 +1711,29 @@
     .plan-col-name { font-size: 0.875rem; }
     .plan-col-price { font-size: 1.25rem; }
     .check-cell { padding: 0.75rem 0.25rem; }
+
+    /* Fit the plan comparison on a phone screen. The one-line "Book a Free
+       Assessment" buttons in the last row forced every plan column to about
+       220px, so only one plan showed and the feature names squeezed into a
+       narrow column. Let the buttons wrap instead. */
+    .plans-cta-row td { padding: 1rem 0.375rem; }
+    .plan-cta-btn {
+        white-space: normal;
+        padding: 0.5rem 0.5rem;
+        font-size: 0.78rem;
+        line-height: 1.25;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .feature-col { width: 32%; padding: 0.75rem 0.625rem; }
+    .feature-name { padding: 0.625rem 0.625rem; font-size: 0.78rem; }
+    .feature-group-row td { padding: 0.5rem 0.625rem; }
+    .plan-col { padding: 0.75rem 0.375rem; }
+    .plan-col-price span { display: block; }
+    .plan-cta-btn { padding: 0.45rem 0.35rem; font-size: 0.72rem; }
 }
 
 @media (max-width: 640px) {
