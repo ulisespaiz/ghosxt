@@ -705,8 +705,23 @@ function startRadarTimer() {
 }
 
 // Start the radar timer on page load since "knowledge" tab is active by default
+// Run the radar clock only while it is on screen. It used to tick every
+// 50 ms from page load, offscreen too (AUDIT.md T-06).
 document.addEventListener('DOMContentLoaded', () => {
-    startRadarTimer();
+    const radar = document.getElementById('radarTime1');
+    if (!radar) return;
+    if (!('IntersectionObserver' in window)) {
+        startRadarTimer();
+        return;
+    }
+    new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            if (!radarTimerInterval) startRadarTimer();
+        } else if (radarTimerInterval) {
+            clearInterval(radarTimerInterval);
+            radarTimerInterval = null;
+        }
+    }).observe(radar);
 });
 
 

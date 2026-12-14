@@ -75,9 +75,9 @@
     <!-- FONTS -->
 
     <!-- STYLESHEETS -->
-    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-14a" />
-    <link rel="stylesheet" href="assets/css/index.min.css?v=2026-12-14a" />
-    <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-14a" />
+    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="assets/css/index.min.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-14b" />
 
     <!-- STRUCTURED DATA: @graph pattern -->
     <script type="application/ld+json">
@@ -3532,9 +3532,9 @@
       </div>
     </footer>
 
-    <script src="assets/js/main.min.js?v=2026-12-14a" defer></script>
-    <script src="assets/js/index.min.js?v=2026-12-14a" defer></script>
-    <script src="assets/js/why.min.js?v=2026-12-14a" defer></script>
+    <script src="assets/js/main.min.js?v=2026-12-14b" defer></script>
+    <script src="assets/js/index.min.js?v=2026-12-14b" defer></script>
+    <script src="assets/js/why.min.js?v=2026-12-14b" defer></script>
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -3563,62 +3563,24 @@
           }, 250 + delay);
         });
 
-        // LED Animation (intervals tracked per led-group, keyed by element,
-        // to avoid memory leaks and so an IntersectionObserver can pause
-        // the ones that scroll offscreen).
-        const ledIntervals = new Map();
-        function startLed(ledGroup) {
-          if (ledIntervals.has(ledGroup)) return;
-          const leds = ledGroup.querySelectorAll(".led");
-          if (!leds.length) return;
-          let currentIndex = 0;
-          const id = setInterval(function () {
-            leds.forEach(function (led) {
-              led.classList.add("off");
-            });
-            leds[currentIndex].classList.remove("off");
-            currentIndex = (currentIndex + 1) % leds.length;
-          }, 200);
-          ledIntervals.set(ledGroup, id);
-        }
-        function stopLed(ledGroup) {
-          const id = ledIntervals.get(ledGroup);
-          if (id) {
-            clearInterval(id);
-            ledIntervals.delete(ledGroup);
-          }
-        }
-        function stopAllLeds() {
-          ledIntervals.forEach(function (id) {
-            clearInterval(id);
-          });
-          ledIntervals.clear();
-        }
-        window.addEventListener("beforeunload", stopAllLeds);
-
-        // Reduced motion: don't start the LED loops at all.
+        // LED chase runs in CSS (.leds-live in assets/css/index.css). This
+        // only switches it on for racks that are on screen; it used to be a
+        // JavaScript timer per LED group, 91 of them (AUDIT.md T-06).
         if (prefersReducedMotion) return;
-
-        // Start LED animation after racks appear, gated by visibility so
-        // racks scrolled offscreen stop ticking and resume when back in
-        // view.
         setTimeout(function () {
-          const allLedGroups = document.querySelectorAll(".led-group");
           if (!("IntersectionObserver" in window)) {
-            allLedGroups.forEach(startLed);
+            serverRacks.forEach(function (rack) {
+              rack.classList.add("leds-live");
+            });
             return;
           }
           const ledObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                startLed(entry.target);
-              } else {
-                stopLed(entry.target);
-              }
+              entry.target.classList.toggle("leds-live", entry.isIntersecting);
             });
           });
-          allLedGroups.forEach(function (ledGroup) {
-            ledObserver.observe(ledGroup);
+          serverRacks.forEach(function (rack) {
+            ledObserver.observe(rack);
           });
         }, 500);
       });
