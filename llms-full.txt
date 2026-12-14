@@ -51,7 +51,7 @@ Managed IT Services for California Small Business: at a glance
 ## What a typical week looks like on a Ghosxt-managed network
 None of this is glamorous. None of it is supposed to be visible to you. The point is that it happens whether you remember to call us or not, which is the entire reason managed IT exists.
 ## The enterprise stack we run on every client
-We deploy the same class of tooling that Fortune 500 IT teams run, sized down without being dumbed down. The capability gap between this stack and the bargain-bin MSP loadout is enormous; the cost difference at our scale is small.
+We deploy the same class of tooling that large enterprise IT teams run, sized down without being dumbed down. The capability gap between this stack and the bargain-bin MSP loadout is enormous; the cost difference at our scale is small.
 ### Managed Detection & Response
 ### Identity & Conditional Access
 ### Device Management
@@ -1738,6 +1738,8 @@ We reply as soon as possible. No sales scripts, just straight answers from an en
 Contact Ghosxt: at a glance
 ## Prefer to pick a time? Book directly below.
 Grab any open slot. We'll meet over Google Meet, no prep required from your side.
+The calendar opens from our scheduling partner, which may set its own cookies once you open it.
+Or open the booking page in a new tab
 ## What Happens Next?
 ### Initial Conversation
 We discuss your current IT setup and challenges.
