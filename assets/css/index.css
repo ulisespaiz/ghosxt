@@ -404,6 +404,42 @@ html:not(.js) .server-rack.build .rack-housing {
   background: var(--ghosxt-white);
 }
 
+/* LED chase on the server racks: one CSS animation per LED instead of a
+   JavaScript timer per LED group. Each LED is lit for a quarter of the
+   cycle, in order, matching the old 200 ms step. The rack script adds
+   .leds-live only while a rack is on screen (AUDIT.md T-06). */
+@keyframes ledChase {
+  0% {
+    background: var(--ghosxt-red-1);
+  }
+  25%,
+  100% {
+    background: var(--ghosxt-white);
+  }
+}
+
+.leds-live .led {
+  animation: ledChase 800ms steps(1, end) infinite;
+}
+
+.leds-live .led:nth-child(2) {
+  animation-delay: -600ms;
+}
+
+.leds-live .led:nth-child(3) {
+  animation-delay: -400ms;
+}
+
+.leds-live .led:nth-child(4) {
+  animation-delay: -200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leds-live .led {
+    animation: none;
+  }
+}
+
 
 
 
