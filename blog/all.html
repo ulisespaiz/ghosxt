@@ -25,9 +25,9 @@
     <link rel="preload" href="/assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ghosxt:roboto-preload -->
     <link rel="preload" href="/assets/fonts/uicons-rs-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-13a" />
-    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-13a" />
-    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-13a" />
+    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-14a" />
+    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-14a" />
+    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-14a" />
     <style>
       .explorer-wrap { padding: 2rem 0 4rem; }
       .explorer-toolbar {
@@ -37,9 +37,9 @@
         font-size: 0.95rem;
       }
       .explorer-path { color: #4a5568; font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 0.9rem; }
-      .explorer-path a { color: #2563eb; text-decoration: none; }
+      .explorer-path a { color: var(--ghosxt-red-1); text-decoration: underline; text-underline-offset: 2px; }
       .explorer-path a:hover { text-decoration: underline; }
-      .explorer-count { color: #6b7280; font-variant-numeric: tabular-nums; }
+      .explorer-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
       .explorer-filters {
         display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
       }
@@ -51,7 +51,7 @@
       }
       .explorer-folder:hover { background: #eef2ff; border-color: #93c5fd; }
       .explorer-folder .folder-icon { color: var(--ghosxt-red-0, #b71c1c); }
-      .explorer-folder .folder-count { color: #6b7280; font-variant-numeric: tabular-nums; }
+      .explorer-folder .folder-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
       .explorer-table-wrap { overflow-x: auto; border: 1px solid #d8dde3; border-radius: 8px; background: #fff; }
       .explorer-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
       .explorer-table thead th {
@@ -85,7 +85,7 @@
         text-align: right; white-space: nowrap; color: #4a5568;
         font-variant-numeric: tabular-nums; font-size: 0.9rem;
       }
-      .explorer-empty-state { padding: 2rem; text-align: center; color: #6b7280; }
+      .explorer-empty-state { padding: 2rem; text-align: center; color: var(--text-secondary); }
       @media (max-width: 720px) {
         .explorer-table td.col-kind { display: none; }
         .explorer-table thead th.col-kind { display: none; }
@@ -1128,11 +1128,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/main.min.js?v=2026-12-13a" defer></script>
+    <script src="../assets/js/main.min.js?v=2026-12-14a" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
-    <div class="mobile-cta-bar" aria-label="Quick contact">
+    <nav class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>
       <a class="mcta-secondary" href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer">Book free assessment</a>
-    </div>
+    </nav>
   </body>
 </html>

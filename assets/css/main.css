@@ -2088,9 +2088,50 @@ summary:focus-visible,
   line-height: 1.5;
 }
 .calendly-embed-section .calendly-inline-widget {
-  min-width: 320px;
+  min-width: min(320px, 100%);
   width: 100%;
   height: 1100px;
+}
+/* Click-to-load placeholder: the booking calendar loads only on request. */
+.calendly-lazy {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--ghosxt-white);
+  border: 1px solid var(--ghosxt-black);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 0 var(--ghosxt-black);
+}
+.calendly-lazy p {
+  margin: 0 0 1.25rem;
+  color: var(--ghosxt-black);
+  line-height: 1.5;
+}
+.calendly-lazy p:last-child {
+  margin: 1.25rem 0 0;
+}
+.calendly-lazy a {
+  color: var(--ghosxt-red-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.calendly-lazy-btn {
+  padding: 1rem 2rem;
+  border: 1px solid var(--ghosxt-black);
+  border-radius: 8px;
+  background: var(--ghosxt-red-0);
+  color: var(--ghosxt-white);
+  font-size: 1rem;
+  font-family: var(--font-family-2);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 0 var(--ghosxt-black);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.calendly-lazy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 0 var(--ghosxt-black);
 }
 @media (max-width: 1024px) {
   .calendly-embed-section .calendly-inline-widget {

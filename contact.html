@@ -43,9 +43,9 @@
     <!-- FONTS -->
 
     <!-- STYLESHEETS -->
-    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-13a">
-    <link rel="stylesheet" href="assets/css/contact.min.css?v=2026-12-13a">
-    <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-13a">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-14a">
+    <link rel="stylesheet" href="assets/css/contact.min.css?v=2026-12-14a">
+    <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-14a">
 
     <!-- STRUCTURED DATA -->
     <script type="application/ld+json">
@@ -518,10 +518,13 @@
                 <h2 id="bookHeading">Prefer to pick a time? Book directly below.</h2>
                 <p>Grab any open slot. We'll meet over Google Meet, no prep required from your side.</p>
             </div>
-            <div class="calendly-inline-widget" data-url="https://calendly.com/ulises-ghosxt?hide_gdpr_banner=1" style="width:100%;height:1100px;"></div>
+            <div class="calendly-lazy" id="calendlyLazy">
+                <p>The calendar opens from our scheduling partner, which may set its own cookies once you open it.</p>
+                <button type="button" class="calendly-lazy-btn" id="calendlyLoadBtn" data-url="https://calendly.com/ulises-ghosxt?hide_gdpr_banner=1">Show available times</button>
+                <p><a href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer">Or open the booking page in a new tab</a></p>
+            </div>
         </div>
     </section>
-    <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
     <div class="process-section" id="servicesSection">
         <div class="process-container">
@@ -882,7 +885,7 @@
       </div>
     </footer>
 
-    <script src="assets/js/main.min.js?v=2026-12-13a" defer></script>
+    <script src="assets/js/main.min.js?v=2026-12-14a" defer></script>
     <script>
         // FAQ Accordion Functionality
         document.addEventListener('DOMContentLoaded', function() {

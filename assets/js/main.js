@@ -375,3 +375,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 })();
+
+// Contact page: load the booking calendar only when the visitor asks for it,
+// so its scripts and cookies stay off the page until then.
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('calendlyLoadBtn');
+    const box = document.getElementById('calendlyLazy');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+        const widget = document.createElement('div');
+        widget.className = 'calendly-inline-widget';
+        widget.setAttribute('data-url', btn.getAttribute('data-url'));
+        box.replaceWith(widget);
+        const script = document.createElement('script');
+        script.src = 'https://assets.calendly.com/assets/external/widget.js';
+        script.async = true;
+        document.body.appendChild(script);
+    }, { once: true });
+});

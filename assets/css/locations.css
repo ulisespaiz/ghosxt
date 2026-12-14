@@ -415,7 +415,7 @@
 }
 .compare-table caption {
   text-align: left;
-  color: #9aa3b2;
+  color: var(--text-secondary);
   font-size: 0.85rem;
   padding-bottom: 0.6rem;
 }
@@ -423,12 +423,12 @@
 .compare-table td {
   text-align: left;
   padding: 0.85rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   vertical-align: top;
 }
 .compare-table thead th {
   font-weight: 700;
-  color: #fff;
+  color: var(--ghosxt-black);
   border-bottom: 2px solid rgba(183, 28, 28, 0.5);
 }
 .compare-table thead th.col-managed {
@@ -436,11 +436,11 @@
 }
 .compare-table tbody th {
   font-weight: 600;
-  color: #cfd6e2;
+  color: var(--ghosxt-black);
   white-space: nowrap;
 }
 .compare-table td.col-managed {
-  color: #eaf0f7;
+  color: var(--ghosxt-black);
   font-weight: 500;
 }
 .compare-table tbody tr:last-child th,
