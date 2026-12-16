@@ -7,9 +7,18 @@
     <description>Practical IT, cybersecurity, and compliance guidance for small businesses on California's Central Coast, from an engineer with DoD infrastructure experience.</description>
     <language>en-us</language>
     <copyright>Ghosxt</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 21:24:13 +0000</lastBuildDate>
-    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Wed, 16 Dec 2026 21:28:29 +0000</lastBuildDate>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
     <ttl>1440</ttl>
+    <item>
+      <title>Chrome Extension That Rewrites Bank Transfers: What to Do</title>
+      <link>https://ghosxt.com/blog/walletlink-chrome-extension-bank-transfer-redirect-small-business</link>
+      <guid isPermaLink="true">https://ghosxt.com/blog/walletlink-chrome-extension-bank-transfer-redirect-small-business</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ulises Paiz</dc:creator>
+      <category>Cybersecurity</category>
+      <description>A fake Chrome extension can swap the account number on your bank transfer. How WalletLink spreads and what small offices should do this week.</description>
+    </item>
     <item>
       <title>Fake Chrome Update Pop-Up on Real Websites: What to Do</title>
       <link>https://ghosxt.com/blog/fake-chrome-update-compromised-website-remote-access-small-business</link>
@@ -270,15 +279,6 @@
       <dc:creator>Ulises Paiz</dc:creator>
       <category>Managed IT</category>
       <description>Most business laptops and desktops last 4 to 5 years. Learn the signs it is time to replace, how to stagger a refresh, and what to budget per seat.</description>
-    </item>
-    <item>
-      <title>Dormant Account Cleanup for Small Business</title>
-      <link>https://ghosxt.com/blog/dormant-inactive-accounts-cleanup-small-business-2026</link>
-      <guid isPermaLink="true">https://ghosxt.com/blog/dormant-inactive-accounts-cleanup-small-business-2026</guid>
-      <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Ulises Paiz</dc:creator>
-      <category>Security</category>
-      <description>Unused accounts are open doors for attackers. Find dormant Microsoft 365 and Google Workspace logins, disable them safely, and set a quarterly review.</description>
     </item>
   </channel>
 </rss>
