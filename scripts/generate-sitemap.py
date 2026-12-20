@@ -7,7 +7,9 @@ tag, and writes canonical URLs to sitemap.xml. Existing sitemap metadata is
 treated as intentional: changefreq, priority, and lastmod values are carried
 forward only for URLs already present in sitemap.xml. New pages receive a
 lastmod date, but no changefreq or priority unless those values are
-deliberately added to the generated sitemap later.
+deliberately added to the generated sitemap later. A carried-forward lastmod is
+moved forward (never back) when the page's own JSON-LD dateModified is newer, so
+a rewritten post reports the date it was actually revised.
 """
 
 from __future__ import annotations
@@ -112,6 +114,16 @@ def git_last_modified(path: Path) -> str:
     return timestamp.date().isoformat()
 
 
+DATE_MODIFIED_RE = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+
+
+def page_date_modified(path: Path) -> str | None:
+    """Newest JSON-LD dateModified on the page, or None. Future dates are ignored."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    dates = [d for d in DATE_MODIFIED_RE.findall(path.read_text(encoding="utf-8")) if d <= today]
+    return max(dates) if dates else None
+
+
 def sitemap_pages() -> dict[str, Path]:
     pages: dict[str, Path] = {}
     for path in scanned_html_files():
@@ -147,6 +159,9 @@ def build_sitemap() -> str:
     for url in ordered_urls(pages.keys(), existing_entries.keys()):
         metadata = dict(existing_entries.get(url, {}))
         metadata.setdefault("lastmod", git_last_modified(pages[url]))
+        modified = page_date_modified(pages[url])
+        if modified and modified > metadata["lastmod"]:
+            metadata["lastmod"] = modified
 
         lines.extend(
             [
