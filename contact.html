@@ -899,7 +899,7 @@
                     faqItems.forEach(otherItem => {
                         if (otherItem !== item && otherItem.classList.contains('active')) {
                             otherItem.classList.remove('active');
-                   
+                            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
                         }
                     });
                     
