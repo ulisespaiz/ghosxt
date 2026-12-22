@@ -88,7 +88,7 @@
                 "name": "Does this affect small businesses on ordinary Windows laptops?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and the researcher claims it works on fully patched systems. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope."
+                  "text": "Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and any of them without the August 2026 or a later monthly update is still open to it. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope."
                 }
               },
               {
@@ -292,7 +292,7 @@
             </ul>
             <p>What to do this week (any business running Windows):</p>
             <ol>
-              <li><strong>Today:</strong> finish the <strong>July 2026 Patch Tuesday</strong> rollout, especially the two <em>actively exploited</em> zero-days it fixed, CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint).</li>
+              <li><strong>Today:</strong> finish the <strong>July 2026 Patch Tuesday</strong> rollout and every one since. July alone fixed two <em>actively exploited</em> zero-days, CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint).</li>
               <li><strong>Today:</strong> confirm Microsoft Defender's engine is current, which closes RoguePlanet (CVE-2026-50656).</li>
               <li><strong>This week:</strong> make sure no everyday user is a local administrator, and confirm EDR and 24/7 monitoring are actually running.</li>
               <li><strong>For LegacyHive itself:</strong> confirm every machine has the August 2026 or a later monthly update, and keep phishing-resistant MFA in place so nobody gets the foothold an LPE bug needs.</li>
@@ -376,7 +376,7 @@
           <p>No evidence of active exploitation as of July 15, 2026. The public proof-of-concept is also deliberately incomplete (a stripped-down version that needs extra credentials and touches only a limited part of the registry), so it isn't turnkey. That lowers the immediate risk versus the earlier Defender bugs, though a capable attacker could still build on the idea.</p>
 
           <h3>Does this affect small businesses on ordinary Windows laptops?</h3>
-          <p>Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and the researcher claims it works on fully patched systems. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope.</p>
+          <p>Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and any of them without the August 2026 or a later monthly update is still open to it. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope.</p>
 
           <h3>What should we do this week?</h3>
           <p>Finish the July 2026 Patch Tuesday rollout, especially the actively exploited CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint). Confirm Defender's engine is current (that covers RoguePlanet / CVE-2026-50656). Then remove local admin from everyday accounts, keep EDR and 24/7 monitoring running, keep phishing-resistant MFA in place, and install the August 2026 or a later monthly update, which fixes LegacyHive.</p>
