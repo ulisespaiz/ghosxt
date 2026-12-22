@@ -3650,7 +3650,6 @@ a.reset-btn {
   font-size: 0.82rem;
   font-family: var(--font-family-2);
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .ctpat-promo-tag i {
@@ -5201,7 +5200,7 @@ main > div:not(.hero-section) .problem-badge .badge-container,
   }
 
   .ctpat-promo-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
     padding: 3rem 0;
   }

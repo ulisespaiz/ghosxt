@@ -1623,10 +1623,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
-
   .footer-column-title {
     font-size: 0.9rem;
   }
@@ -1732,7 +1728,6 @@ footer {
   transition:
     background 0.2s ease,
     transform 0.15s ease;
-  white-space: nowrap;
 }
 
 .footer-cta-btn:hover {
@@ -1880,9 +1875,17 @@ footer {
   }
 }
 
-@media (max-width: 400px) {
+/* Phones: two columns while their longest words fit side by side. When a visitor
+   enlarges the text they wrap to one, so the page does not slide sideways. */
+@media (max-width: 480px) {
   .footer-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .footer-column {
+    flex: 1 1 34%;
+    min-width: min-content;
   }
 }
 
