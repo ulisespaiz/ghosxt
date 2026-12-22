@@ -250,14 +250,18 @@
   }
 
   /* ── CONTROLS ────────────────────────────────────────────── */
-  function setUsers(raw) {
-    const parsed = parseInt(raw);
+  /* `typing` is true while the visitor is still typing in the number field.
+     The field is then left alone: rewriting it on every keystroke turned a
+     typed 25 into 55 (the 2 was clamped up to 5 before the second digit
+     arrived). It is tidied to the 5-500 range on change (blur or Enter). */
+  function setUsers(raw, typing) {
+    const parsed = parseInt(raw, 10);
     const notice = document.getElementById('under5Notice');
     if (notice) notice.hidden = !(Number.isFinite(parsed) && parsed >= 1 && parsed < MIN_USERS);
     state.users = Math.max(MIN_USERS, Math.min(500, parsed || MIN_USERS));
     const ui = document.getElementById('userCount');
     const us = document.getElementById('userSlider');
-    if (ui) ui.value = state.users;
+    if (ui && !typing) ui.value = state.users;
     if (us) us.value = Math.min(state.users, 200);
     render();
   }
@@ -272,7 +276,7 @@
     if (stepUp)     stepUp.addEventListener('click',   () => setUsers(state.users + 1));
     if (userInput)  {
       userInput.addEventListener('change', () => setUsers(userInput.value));
-      userInput.addEventListener('input',  () => setUsers(userInput.value));
+      userInput.addEventListener('input',  () => setUsers(userInput.value, true));
     }
     if (userSlider) userSlider.addEventListener('input', () => setUsers(userSlider.value));
 
