@@ -176,6 +176,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Turning a tablet can bring in the desktop header, which has no button
+    // to close this menu.
+    window.addEventListener('resize', () => {
+        if (mobileMenu.classList.contains('active') && getComputedStyle(mobileToggle).display === 'none') {
+            closeMobileMenu();
+        }
+    });
+
     // // Theme toggle functionality
     // const themeToggle = document.getElementById('themeToggle');
     
@@ -194,6 +202,41 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
     }
+});
+
+// Desktop header on a touch screen (landscape tablet, touch laptop). There is
+// no hover, so a tap on a label followed its link and the menu under it could
+// not be opened. The first tap now opens the menu, the second follows the link.
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdowns = document.querySelectorAll('.navbar-dropdown');
+    const closeAll = () => dropdowns.forEach((dropdown) => dropdown.classList.remove('open'));
+    dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.dropdown-trigger');
+        const menu = dropdown.querySelector('.dropdown-menu');
+        if (!trigger || !menu) return;
+        let opensMenu = false;
+        trigger.addEventListener('pointerdown', (e) => {
+            opensMenu = e.pointerType === 'touch' && getComputedStyle(menu).visibility === 'hidden';
+        });
+        trigger.addEventListener('click', (e) => {
+            if (!opensMenu) return;
+            opensMenu = false;
+            e.preventDefault();
+            dropdown.classList.add('open');
+        });
+        menu.addEventListener('click', closeAll);
+    });
+    document.addEventListener('pointerdown', (e) => {
+        dropdowns.forEach((dropdown) => {
+            if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+        });
+    });
+    // A touch laptop has a mouse too. Once it moves, hover takes over.
+    document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'mouse') closeAll();
+    });
+    // Back can bring a page out of memory exactly as it was left.
+    window.addEventListener('pageshow', closeAll);
 });
 
 // Active-page highlight. Compares each nav link's resolved pathname to the
@@ -393,3 +436,70 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.appendChild(script);
     }, { once: true });
 });
+
+// Easter eggs. Nothing extra loads and nothing on the page changes until a
+// visitor asks for the ghost: type "ghost" (or "ghosxt") outside a form field,
+// enter the Konami code, or tap the footer ghost three times. The eggs are in
+// eggs.js, fetched from this folder with this file's ?v= stamp on first use.
+(function () {
+    const self = document.currentScript;
+    if (!self || !self.src) return;
+    const src = self.src.replace(/main(\.min)?\.js/, 'eggs$1.js');
+    const KONAMI = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a';
+    let keys = [];
+    let loading = false;
+
+    const summon = (how) => {
+        if (window.ghosxtEgg) {
+            window.ghosxtEgg(how);
+            return;
+        }
+        if (loading) return;
+        loading = true;
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = script.onerror = () => {
+            loading = false;
+            script.remove();
+            if (window.ghosxtEgg) window.ghosxtEgg(how);
+        };
+        document.head.appendChild(script);
+    };
+
+    document.addEventListener('keydown', (e) => {
+        if (!e.key || e.key === 'Shift' || e.repeat || e.isComposing) return;
+        const field = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+        if (field || e.ctrlKey || e.metaKey || e.altKey) {
+            keys = [];
+            return;
+        }
+        keys = keys.concat(e.key.length === 1 ? e.key.toLowerCase() : e.key).slice(-10);
+        if (keys.join(' ') === KONAMI) summon('konami');
+        else if (/gho(st|sxt)$/.test(keys.join(''))) summon('typed');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.footer-brand img, .error-code').forEach((ghost) => {
+            let taps = 0;
+            let last = 0;
+            // Three quick taps should not zoom the page or select text.
+            ghost.style.touchAction = 'manipulation';
+            ghost.style.userSelect = 'none';
+            ghost.style.webkitUserSelect = 'none';
+            ghost.addEventListener('click', () => {
+                const now = Date.now();
+                taps = now - last < 600 ? taps + 1 : 1;
+                last = now;
+                if (taps < 3) return;
+                taps = 0;
+                summon('tapped');
+            });
+        });
+    });
+
+    console.log(
+        '%cboo.%c\nIf someone told you to paste something in here, that is the scam.\nIf you are just curious, click the page and type: ghost',
+        'color:#b71c1c;font:700 24px Roboto,sans-serif',
+        'font:14px Roboto,sans-serif'
+    );
+})();

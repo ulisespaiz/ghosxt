@@ -25,9 +25,9 @@
     <link rel="preload" href="/assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ghosxt:roboto-preload -->
     <link rel="preload" href="/assets/fonts/uicons-rs-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-22a" />
+    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-22a" />
+    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-22a" />
     <style>
       .explorer-wrap { padding: 2rem 0 4rem; }
       .explorer-toolbar {
@@ -49,7 +49,9 @@
         border-radius: 6px; font-size: 0.9rem; color: #1f2937;
         text-decoration: none; transition: background 0.15s, border-color 0.15s;
       }
-      .explorer-folder:hover { background: #eef2ff; border-color: #93c5fd; }
+      .explorer-folder:hover,
+      .explorer-folder[aria-current] { background: #eef2ff; border-color: #93c5fd; }
+      .explorer-folder[hidden] { display: none; }
       .explorer-folder .folder-icon { color: var(--ghosxt-red-0, #b71c1c); }
       .explorer-folder .folder-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
       .explorer-table-wrap { overflow-x: auto; border: 1px solid #d8dde3; border-radius: 8px; background: #fff; }
@@ -92,6 +94,7 @@
         .explorer-table td.col-name a { font-size: 0.95rem; }
       }
     </style>
+    <script src="../assets/js/blog-filter.min.js?v=2026-12-22a" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1128,7 +1131,7 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/main.min.js?v=2026-12-14b" defer></script>
+    <script src="../assets/js/main.min.js?v=2026-12-22a" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <nav class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>
