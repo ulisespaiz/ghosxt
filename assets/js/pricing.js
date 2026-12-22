@@ -352,6 +352,17 @@
       });
     }
 
+    /* After Back the browser refills the fields without telling the page, so
+       the total still showed the default plan. Read what is selected. */
+    window.addEventListener('pageshow', () => {
+      const tier = document.querySelector('input[name="tier"]:checked');
+      if (tier) state.tier = tier.value;
+      document.querySelectorAll('.addon-item input[type="checkbox"]').forEach(cb => {
+        cb.closest('.addon-item')?.querySelector('.addon-qty-wrap')?.classList.toggle('hidden', !cb.checked);
+      });
+      if (userInput) setUsers(userInput.value, true);
+    });
+
     /* Set Professional as default selected */
     const proRadio = document.querySelector('input[name="tier"][value="professional"]');
     if (proRadio) proRadio.checked = true;
