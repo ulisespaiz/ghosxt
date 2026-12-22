@@ -279,7 +279,7 @@
             <ul>
               <li><strong>YellowKey</strong> is a publicly disclosed BitLocker bypass on Windows 11 and Windows Server 2022/2025. With physical access, an attacker drops files into a specific folder on a USB stick (or the EFI partition), boots into Windows Recovery Environment, and uses a key combination to land in a shell with full access to the encrypted volume. Windows 10 is not affected.</li>
               <li><strong>GreenPlasma</strong> is a proof-of-concept that abuses CTFMON (Windows' Text Services Framework process) to create kernel memory section objects inside directories that only SYSTEM should be able to write. On its own it is not a full root; combined with the right second-stage primitive, it is a building block for local privilege escalation on Windows 10, Windows 11 and Windows Server.</li>
-              <li>Both are <strong>publicly posted on GitHub by the researcher Nightmare-Eclipse</strong>. Neither requires exotic tooling. The BitLocker bypass in particular is the kind of thing a non-specialist can run against a stolen laptop.</li>
+              <li>Both were <strong>published openly on GitHub by the researcher Nightmare-Eclipse</strong>, before GitHub banned the account. Neither requires exotic tooling. The BitLocker bypass in particular is the kind of thing a non-specialist can run against a stolen laptop.</li>
             </ul>
             <p>What to do this week:</p>
             <ol>
@@ -296,9 +296,9 @@
 
           <h2>The setting</h2>
 
-          <p>A researcher posting under <strong>Nightmare-Eclipse</strong> dropped two proof-of-concept repos on GitHub over the last few weeks. The first is called <a href="https://github.com/Nightmare-Eclipse/YellowKey" target="_blank" rel="noopener noreferrer">YellowKey</a>. It is a BitLocker bypass that works on Windows 11 and Windows Server 2022/2025 and explicitly does not work on Windows 10. The second is <a href="https://github.com/Nightmare-Eclipse/GreenPlasma" target="_blank" rel="noopener noreferrer">GreenPlasma</a>. It is a privilege-escalation proof-of-concept that abuses Windows' Text Services Framework. Microsoft lists it for Windows 10, Windows 11 and Windows Server 2012 to 2025.</p>
+          <p>A researcher posting under <strong>Nightmare-Eclipse</strong> dropped two proof-of-concept repos on GitHub in the weeks before this post. GitHub has since <a href="/blog/nightmare-eclipse-windows-zero-days-github-ban-smb-2026">banned the account</a>, so both pages are gone. The first is called YellowKey. It is a BitLocker bypass that works on Windows 11 and Windows Server 2022/2025 and explicitly does not work on Windows 10. The second is GreenPlasma. It is a privilege-escalation proof-of-concept that abuses Windows' Text Services Framework. Microsoft lists it for Windows 10, Windows 11 and Windows Server 2012 to 2025.</p>
 
-          <p>Between them they have several hundred stars on GitHub, which in research-community terms means a lot of people are taking them seriously. The author credits Microsoft's <strong>MORSE</strong>, <strong>MSTIC</strong>, and <strong>Microsoft GHOST</strong> teams on the YellowKey disclosure, which is what you would expect for a coordinated report to Microsoft. When this was published, neither had a CVE number and Microsoft had not shipped a patch. Both have since arrived: CVE-2026-45585 for YellowKey and CVE-2026-45586 for GreenPlasma, fixed in the June 2026 updates.</p>
+          <p>Between them they had several hundred stars on GitHub, which in research-community terms means a lot of people were taking them seriously. The author credits Microsoft's <strong>MORSE</strong>, <strong>MSTIC</strong>, and <strong>Microsoft GHOST</strong> teams on the YellowKey disclosure, which is what you would expect for a coordinated report to Microsoft. When this was published, neither had a CVE number and Microsoft had not shipped a patch. Both have since arrived: CVE-2026-45585 for YellowKey and CVE-2026-45586 for GreenPlasma, fixed in the June 2026 updates.</p>
 
           <h2>YellowKey: how a BitLocker bypass through WinRE actually works</h2>
 
