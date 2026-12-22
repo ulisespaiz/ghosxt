@@ -434,7 +434,6 @@ Cloud Services and Microsoft 365 for California Small Business: at a glance
 "Move to the cloud" was the slogan that built a generation of overpriced consulting engagements. Most small businesses do not need a cloud strategy deck. They need someone who knows how to set Microsoft 365 up properly, decide what genuinely belongs in Azure, and keep everything running without quietly leaking data to the internet. Ghosxt does that work. Built on an engineer's playbook, applied to small business. On-site across Monterey County and California, remote across the United States.
 The cloud is not a single thing and it is not always the right answer. Some workloads belong in M365. Some belong on an on-premises virtualization host. Some belong in Azure. The decision is rarely about technology and almost always about latency, data sovereignty, line-of-business app compatibility, and cost over a five-year window. We make the call honestly because we are not selling cloud licenses on commission.
 ## Microsoft 365 done right
-What we deliver is the tenant most providers skip:
 ### Defender for Business & Defender for Endpoint
 ### Conditional Access
 ### Microsoft Intune
@@ -450,7 +449,7 @@ What we deliver is the tenant most providers skip:
 Q: What does a Microsoft 365 migration actually involve?
 A: We discover the source environment, inventory mailboxes, file shares, distribution lists, and shared calendars, build a target tenant with hardened security defaults, run a pilot migration, validate it, then cut over the rest of the users in waves. Most small business migrations finish over one weekend with no business disruption on Monday morning.
 Q: Is Microsoft 365 secure out of the box?
-A: No. A fresh M365 tenant has only basic security defaults, weak default sharing settings, and no Conditional Access. We layer Microsoft Defender for Business, Conditional Access, and Intune on top, and lock down legacy auth entirely. Tenant hardening is the single highest-value cloud project most small businesses skip.
+A: No. A fresh M365 tenant has only basic security defaults, weak default sharing settings, and no Conditional Access beyond Microsoft's starter policies. We layer Microsoft Defender for Business, Conditional Access, and Intune on top, and lock down legacy auth entirely. Tenant hardening is the single highest-value cloud project most small businesses skip.
 Q: Should we move to Azure or stay on-prem?
 A: Sometimes the answer is hybrid. Some workloads belong in Azure, some belong on an on-premises virtualization host in your office. We make the call based on your data, your latency requirements, your line-of-business apps, and your budget, not based on what we sell.
 Q: Do you handle SharePoint and Teams structure, or just email?
@@ -683,7 +682,7 @@ Q: How long does CMMC readiness take?
 A: It depends on your starting point and scope, but a focused small-business effort is typically a few months. What Ghosxt builds and hardens is the Microsoft 365 GCC High environment scoped to your CUI, rather than securing your entire environment to the same level.
 Q: Who will I actually talk to?
 A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore call center: the engineer who knows your environment answers the phone, and critical incidents carry our 4-hour notification commitment.
-## Protect your defense contracts before the deadline does
+## Get CMMC ready before your next contract
 
 ## https://ghosxt.com/hipaa-it-compliance
 
@@ -1275,7 +1274,7 @@ A partner who leaves on Friday and still has access to every client file on Mond
 Q: We almost got hit with a wire-fraud email. Can you prevent this from happening again?
 A: Yes. Business Email Compromise is the most common attack we respond to at small offices, and the playbook is consistent. We harden the mailbox layer (MFA everywhere, conditional access, modern auth only), we deploy real-time detection for new inbox forwarding and reply-to rules, we configure DMARC, SPF, and DKIM properly so lookalike domains are easier to block, and we rewrite the AP or trust-account confirmation process so a wire instruction cannot land without an out-of-band phone call to a known number. The combination is what stops repeat attempts.
 Q: We use Microsoft 365 and it works "fine." Do we still need help?
-A: A default Microsoft 365 tenant is not secure. The security baselines that matter (modern auth only, conditional access, mailbox audit logging, retention, data loss prevention, external sharing controls, app consent governance) are off or wide open by default and the average tenant we walk into has not touched them. The mail works; that is not the same as the tenant being safe. Hardening a tenant is a one-time project that pays for itself the first time it stops an account takeover.
+A: A default Microsoft 365 tenant is not secure. The security baselines that matter (conditional access, retention, data loss prevention, external sharing controls, app consent governance) start out empty or at Microsoft's basic settings, and the average tenant we walk into has not touched them. The mail works; that is not the same as the tenant being safe. Hardening a tenant is a one-time project that pays for itself the first time it stops an account takeover.
 Q: We have 12 people across two offices. How do we share files securely?
 A: For most small offices, a properly governed SharePoint and OneDrive footprint beats a network file share or a generic cloud-storage account. The wins are at the governance layer: matter or client folder structures with explicit access lists, retention rules that match your professional standards, audit logging, and a default-deny posture on external sharing. Multi-office connectivity is handled at the identity layer (single sign-on, conditional access by location and device) rather than by routing all traffic through a single corporate VPN.
 Q: Our cyber-insurance renewal added 30 questions. Can you help us answer them?
