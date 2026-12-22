@@ -746,7 +746,6 @@ body:has(.top-banner.hidden) .hero-section {
   transition: transform 0.2s ease;
 }
 
-.navbar-dropdown:hover .dropdown-trigger i,
 .navbar-dropdown.open .dropdown-trigger i {
   transform: rotate(180deg);
 }
@@ -780,10 +779,22 @@ body:has(.top-banner.hidden) .hero-section {
 }
 
 /* .open is set by main.js on the first tap of a touch screen. */
-.navbar-dropdown:hover .dropdown-menu,
 .navbar-dropdown.open .dropdown-menu {
   opacity: 1;
   visibility: visible;
+}
+
+/* Only where something can hover. A touch-only screen counts the last tap as
+   hover, which held the menu open, even after going Back to the page. */
+@media (any-hover: hover) {
+  .navbar-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navbar-dropdown:hover .dropdown-trigger i {
+    transform: rotate(180deg);
+  }
 }
 
 /* Keyboard focus only. :focus-within also matched after a right or middle
@@ -2268,6 +2279,10 @@ body.no-mobile-cta-bar .mobile-cta-bar {
   body.no-mobile-cta-bar .scroll-to-top {
     bottom: 24px !important;
   }
+}
+/* It covered the end of the phone menu's last button. */
+body.menu-open .scroll-to-top {
+  display: none;
 }
 
 /* The header phone button is desktop-only (>968px). On mobile and tablet the

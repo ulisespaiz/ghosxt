@@ -176,6 +176,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Turning a tablet can bring in the desktop header, which has no button
+    // to close this menu.
+    window.addEventListener('resize', () => {
+        if (mobileMenu.classList.contains('active') && getComputedStyle(mobileToggle).display === 'none') {
+            closeMobileMenu();
+        }
+    });
+
     // // Theme toggle functionality
     // const themeToggle = document.getElementById('themeToggle');
     
@@ -201,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // not be opened. The first tap now opens the menu, the second follows the link.
 document.addEventListener('DOMContentLoaded', function () {
     const dropdowns = document.querySelectorAll('.navbar-dropdown');
+    const closeAll = () => dropdowns.forEach((dropdown) => dropdown.classList.remove('open'));
     dropdowns.forEach((dropdown) => {
         const trigger = dropdown.querySelector('.dropdown-trigger');
         const menu = dropdown.querySelector('.dropdown-menu');
@@ -215,12 +224,19 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             dropdown.classList.add('open');
         });
+        menu.addEventListener('click', closeAll);
     });
     document.addEventListener('pointerdown', (e) => {
         dropdowns.forEach((dropdown) => {
             if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
         });
     });
+    // A touch laptop has a mouse too. Once it moves, hover takes over.
+    document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'mouse') closeAll();
+    });
+    // Back can bring a page out of memory exactly as it was left.
+    window.addEventListener('pageshow', closeAll);
 });
 
 // Active-page highlight. Compares each nav link's resolved pathname to the
