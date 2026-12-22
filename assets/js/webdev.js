@@ -200,11 +200,16 @@
       });
     }
 
-    // Set default selected radio
-    const defaultRadio = document.querySelector('input[name="projectType"][value="essential"]');
-    if (defaultRadio) defaultRadio.checked = true;
-    state.projectType = 'essential';
+    // After Back the browser refills the choices without telling the page, so
+    // the total still showed the default package. Report the refilled ones.
+    window.addEventListener('pageshow', () => {
+      document.querySelectorAll('input[name="projectType"], .addon-web-item input[type="checkbox"]').forEach(input => {
+        if (input.checked && !input.defaultChecked) input.dispatchEvent(new Event('change'));
+      });
+    });
 
+    // The default package is set in the HTML. Setting it here undid the choice
+    // Firefox had already refilled.
     render();
   }
 
