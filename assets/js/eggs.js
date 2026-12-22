@@ -1,9 +1,13 @@
 /* Easter eggs: the ghost from the logo is hiding on every page.
 
    main.js fetches this file only when a visitor asks for it: type "ghost",
-   enter the Konami code, or tap the footer ghost three times (the big 404 on
-   the error page). A normal visit never downloads it, and no page looks any
-   different until the ghost is called.
+   "phish", "password" or "restore", enter the Konami code, or tap the footer
+   ghost three times (the big 404 on the error page). A normal visit never
+   downloads it. The words are in WORDS, and the days when the ghost has
+   something else on its mind are in specialDay().
+
+   Pages about ransomware get the plain card and nothing else: someone may be
+   reading them in the middle of an attack.
 
    To change what the ghost says on a page, edit PAGES or CITIES. Blog posts
    are matched by words in their address, first match wins, so a new post on a
@@ -332,6 +336,22 @@
     "I don't keep a record of who finds me.",
     "Read the address bar before you type a password. Two seconds, every time.",
   ];
+  // Only worth saying to someone with a keyboard.
+  if (window.matchMedia('(hover: hover)').matches) {
+    GENERAL.splice(2, 0, "I answer to more than my name. Type phish, password or restore.");
+  }
+
+  // Days that change the first line and the effect on every page, by the
+  // visitor's own calendar.
+  function specialDay(now) {
+    const day = now.getDate();
+    const weekday = now.getDay();
+    if (now.getMonth() === 9 && day === 31) return ["Happy Halloween. If the lights ever go out for real, know who you're calling first.", 'dark'];
+    if (weekday === 5 && day === 13) return ["Friday the 13th. Skip the ladders and test a backup: restore one real file today.", 'restore'];
+    // Patch Tuesday is the second Tuesday of the month.
+    if (weekday === 2 && day > 7 && day < 15) return ["It's Patch Tuesday. Microsoft's monthly fixes land today, so save your work and restart when it asks.", 'reboot'];
+    return null;
+  }
 
   // Card titles for effects that happened. Everything else opens with "Boo."
   const TITLES = {
@@ -385,7 +405,13 @@
     }
     if (post) lines.push(() => readingLine(post));
     const start = pathHash(path) % GENERAL.length;
-    return { lines: lines.concat(GENERAL.slice(start), GENERAL.slice(0, start)), effect: effect, seed: pathHash(path) };
+    const quiet = /ransomware/.test(path);
+    const today = !quiet && specialDay(new Date());
+    if (today) {
+      lines.unshift(today[0]);
+      effect = today[1];
+    }
+    return { quiet: quiet, lines: lines.concat(GENERAL.slice(start), GENERAL.slice(0, start)), effect: effect, seed: pathHash(path) };
   }
 
   /* ------ PUTTING THINGS ON THE PAGE, AND TAKING THEM ALL OFF AGAIN ------ */
@@ -449,6 +475,14 @@
     '.gx-btn{min-height:44px;margin:0;padding:10px 12px;border:0;border-radius:8px;background:#b71c1c;color:#fff;font-family:inherit;font-size:14px;line-height:1.2;font-weight:600;cursor:pointer}',
     '.gx-btn:hover{background:#8b0000}',
     '.gx-call{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;color:#b71c1c;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:2px}',
+    // The practice email. It scrolls inside the card on short screens.
+    '.gx-mail{max-height:calc(100vh - 340px);min-height:96px;margin:0 0 12px;overflow:auto;border:1px solid rgba(0,0,0,.2);border-radius:8px}',
+    '.gx-mail button{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:8px 12px;border:0;border-bottom:1px solid rgba(0,0,0,.1);border-radius:0;background:#fff;color:#000;font-family:inherit;font-size:14px;line-height:1.4;font-weight:400;text-align:left;overflow-wrap:anywhere;cursor:pointer}',
+    '.gx-mail button:last-child{border-bottom:0}',
+    '.gx-mail button:hover{background:#f5f5f5}',
+    '.gx-mail button:focus-visible{outline-offset:-3px}',
+    '.gx-mail .gx-hit,.gx-mail .gx-hit:hover{background:#fdecec;box-shadow:inset 4px 0 #b71c1c}',
+    '.gx-mail b{display:block;color:#b71c1c;font-size:13px;font-weight:700}',
     '.gx-close{position:absolute;top:4px;right:4px;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:#000;font-family:inherit;font-size:26px;line-height:1;cursor:pointer}',
     '.gx-card :focus-visible,.gx-pill :focus-visible{outline:3px solid #000;outline-offset:2px;border-radius:8px}',
 
@@ -757,6 +791,53 @@
     },
   };
 
+  /* ------ SECRET WORDS: each gets the card, and a way to the ghost's usual lines ------ */
+
+  // A practice email, one tappable line at a time: [text, what the ghost says,
+  // is it a giveaway]. The addresses end in .example, which nobody can own.
+  const MAIL = [
+    ['From: IT Help Desk <helpdesk@yourcompany-login.example>', "Yes. That isn't your company's address. It's a new one made to look like it.", true],
+    ['Subject: Mailbox notice', "Nothing wrong there. Good fakes keep the boring parts boring."],
+    ['Hi Sam,', "They got the name right. Names are easy to find, so that proves nothing either way."],
+    ['Your mailbox closes in 30 minutes unless you confirm your password.', "Yes. The clock is there so you don't stop and ask anybody.", true],
+    ['Keep my mailbox: yourcompany.files-4821.example', "Yes. The end of the address is what counts, and this one ends in files-4821.example.", true],
+    ['Thank you, IT Help Desk', "Polite, but so are most people who want your password."],
+  ];
+
+  const WORDS = {
+    phish(card, open) {
+      const mail = el('div', 'gx-mail', { role: 'group', 'aria-label': 'Practice email' });
+      let left = 3;
+      MAIL.forEach((row) => {
+        const part = button('', row[0], () => {
+          if (row[2] && !part.classList.contains('gx-hit')) {
+            part.classList.add('gx-hit');
+            part.appendChild(el('b', '', {}, 'Giveaway'));
+            left -= 1;
+          }
+          if (left) {
+            card.say(left === 3 ? 'Three to find.' : left === 2 ? 'Two to go.' : 'One to go.', row[1]);
+          } else {
+            card.say('You caught all three.', "When a real one shows up: don't click, don't reply, and tell whoever runs your IT.", [['What else?', open]], true);
+          }
+        });
+        mail.appendChild(part);
+      });
+      card.say('Spot the phish.', 'This email is a fake. Tap the three giveaways.', [['Skip it', open]]);
+      card.show(mail);
+    },
+    password(card, open) {
+      const answer = (title, line) => () => card.say(title, line, [['What else?', open]], true);
+      card.say("Please tell me that isn't yours.", "It's one of the first guesses anyone tries. I didn't write it down.", [
+        ["It's mine", answer('Thank you for being honest.', "Change it today, turn on MFA, and we'll never speak of this again.")],
+        ["It isn't", answer('Good.', "Now ask the person at the next desk. Gently.")],
+      ]);
+    },
+    restore(card, open, title) {
+      card.say(title || 'Boo.', "Restoring is easy when there's a good copy. When did you last test yours?", [['What else?', open]], true);
+    },
+  };
+
   /* ------ THE CARD ------ */
 
   function makeCard(scope) {
@@ -774,7 +855,14 @@
     // An effect can run for two seconds first. If the visitor has started
     // typing in a form by then, leave the cursor where it is.
     if (!document.activeElement.matches('input,textarea,select,[contenteditable]')) card.focus({ preventScroll: true });
+    let extra = null;
     return {
+      // Something bigger than a line, between the words and the buttons.
+      show(node) {
+        if (extra) extra.remove();
+        extra = node;
+        if (node) card.insertBefore(node, row);
+      },
       // Leave the buttons out to keep the ones already there.
       say(newTitle, newLine, buttons, withPhone) {
         title.textContent = newTitle;
@@ -810,25 +898,31 @@
 
   let live = null;
   let another = null;
+  let answerWord = null;
 
   window.ghosxtEgg = function (how) {
-    // Calling the ghost again while the card is open asks for another line.
+    // Calling the ghost again while the card is open asks for another line, and
+    // a secret word changes the subject.
     if (live) {
-      if (another) another();
+      if (WORDS[how] && answerWord) answerWord(how);
+      else if (another) another();
       return;
     }
     const egg = eggForPage();
     const konami = how === 'konami';
-    const effect = konami ? undefined : egg.effect;
+    const word = !egg.quiet && WORDS[how] ? how : '';
+    const effect = konami ? undefined : word ? (word === 'restore' ? word : undefined) : egg.effect;
     const cameFrom = document.activeElement;
     const scope = makeScope();
     const stage = makeScope();
     let shown = 0;
+    let greeted = false;
 
     live = scope;
     scope.onEnd(() => {
       live = null;
       another = null;
+      answerWord = null;
       // Hand focus back only if closing the ghost left it nowhere.
       const lost = !document.activeElement || document.activeElement === document.body;
       if (lost && cameFrom && cameFrom !== document.body && cameFrom.isConnected) cameFrom.focus({ preventScroll: true });
@@ -850,15 +944,29 @@
       if (linger) stage.after(linger, stage.end);
       else stage.end();
       const card = makeCard(scope);
+      const heading = played && TITLES[effect];
       const open = () => {
         const next = () => {
           shown = (shown + 1) % egg.lines.length;
           card.say('Still here.', egg.lines[shown]);
         };
+        const buttons = [['Another one', next]];
+        if (answerWord) buttons.push(['Spot the phish', () => answerWord('phish')]);
         another = next;
-        card.say(konami ? '30 extra lives.' : (played && TITLES[effect]) || 'Boo.', egg.lines[0], [['Another one', next]], true);
+        card.show(null);
+        card.say(greeted ? 'Still here.' : konami ? '30 extra lives.' : heading || 'Boo.', egg.lines[0], buttons, true);
+        greeted = true;
       };
-      if (GATES[effect]) GATES[effect](card, open, egg.seed);
+      if (!egg.quiet) {
+        answerWord = (name, title) => {
+          another = null;
+          greeted = true;
+          card.show(null);
+          WORDS[name](card, open, title);
+        };
+      }
+      if (word) answerWord(word, heading);
+      else if (GATES[effect]) GATES[effect](card, open, egg.seed);
       else open();
     };
 

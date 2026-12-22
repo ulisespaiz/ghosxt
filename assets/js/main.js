@@ -438,9 +438,12 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Easter eggs. Nothing extra loads and nothing on the page changes until a
-// visitor asks for the ghost: type "ghost" (or "ghosxt") outside a form field,
-// enter the Konami code, or tap the footer ghost three times. The eggs are in
-// eggs.js, fetched from this folder with this file's ?v= stamp on first use.
+// visitor asks for the ghost: type "ghost" (or "ghosxt"), "phish", "password"
+// or "restore" outside a form field, enter the Konami code, or tap the footer
+// ghost three times. The eggs are in eggs.js, fetched from this folder with
+// this file's ?v= stamp on first use. The one hint on the page is the footer
+// ghost: it ducks and peeks once when it scrolls into view, and when the mouse
+// reaches it.
 (function () {
     const self = document.currentScript;
     if (!self || !self.src) return;
@@ -475,10 +478,49 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         keys = keys.concat(e.key.length === 1 ? e.key.toLowerCase() : e.key).slice(-10);
         if (keys.join(' ') === KONAMI) summon('konami');
-        else if (/gho(st|sxt)$/.test(keys.join(''))) summon('typed');
+        else {
+            const word = keys.join('').match(/(gho(?:st|sxt)|phish|password|restore)$/);
+            if (word) {
+                keys = [];
+                summon(word[1]);
+            }
+        }
     });
 
+    // Sink out of sight, look over the edge, pop back up. The clip hides the
+    // part that has sunk, and nothing is left on the image afterwards.
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const at = (sunk, offset, tilt) => ({
+        transform: 'translateY(' + sunk + '%) rotate(' + (tilt || 0) + 'deg)',
+        clipPath: 'inset(-20% -20% ' + sunk + '% -20%)',
+        offset: offset,
+        easing: 'ease-in-out',
+    });
+    const PEEK = [at(0, 0), at(100, 0.2), at(100, 0.3), at(20, 0.45), at(20, 0.7), at(-12, 0.84, -6), at(0, 0.93, 4), at(0, 1)];
+    const HOP = [at(0, 0), at(-16, 0.4, -7), at(0, 1)];
+    let moving = null;
+    const move = (ghost, frames, ms) => {
+        if (calm.matches || !ghost.animate || (moving && moving.playState === 'running')) return;
+        moving = ghost.animate(frames, ms);
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
+        const footerGhost = document.querySelector('.footer-brand img');
+        if (footerGhost) {
+            footerGhost.style.cursor = 'pointer';
+            footerGhost.addEventListener('pointerenter', (e) => {
+                if (e.pointerType === 'mouse') move(footerGhost, PEEK, 1900);
+            });
+            if ('IntersectionObserver' in window) {
+                // Watch the row, not the image: the image moves.
+                const seen = new IntersectionObserver((entries) => {
+                    if (!entries.some((entry) => entry.isIntersecting)) return;
+                    seen.disconnect();
+                    setTimeout(() => move(footerGhost, PEEK, 1900), 500);
+                }, { threshold: 1 });
+                seen.observe(footerGhost.parentNode);
+            }
+        }
         document.querySelectorAll('.footer-brand img, .error-code').forEach((ghost) => {
             let taps = 0;
             let last = 0;
@@ -490,7 +532,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const now = Date.now();
                 taps = now - last < 600 ? taps + 1 : 1;
                 last = now;
-                if (taps < 3) return;
+                if (taps < 3) {
+                    if (ghost === footerGhost) move(ghost, HOP, 280);
+                    return;
+                }
                 taps = 0;
                 summon('tapped');
             });
@@ -498,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     console.log(
-        '%cboo.%c\nIf someone told you to paste something in here, that is the scam.\nIf you are just curious, click the page and type: ghost',
+        '%cboo.%c\nIf someone told you to paste something in here, that is the scam.\nIf you are just curious, click the page and type: ghost\nIt answers to three other words, too. One is a kind of email.',
         'color:#b71c1c;font:700 24px Roboto,sans-serif',
         'font:14px Roboto,sans-serif'
     );
