@@ -44,7 +44,7 @@
             "author": { "@type": "Person", "name": "Ulises Paiz", "url": "https://ghosxt.com/about", "@id": "https://ghosxt.com/#ulises-paiz" },
             "publisher": { "@id": "https://ghosxt.com/#business" },
             "datePublished": "2026-05-13",
-            "dateModified": "2026-05-13",
+            "dateModified": "2026-12-22",
             "articleSection": "Cybersecurity",
             "keywords": "identity hardening, small business cybersecurity, Microsoft 365 Business Premium, Conditional Access, phishing-resistant MFA, FIDO2, Windows Hello for Business, separated admin accounts, LAPS, Microsoft LAPS for Entra, no persistent local admins, legacy authentication, token theft, primary refresh token, MFA fatigue, push bombing"
           },
@@ -349,7 +349,7 @@
           <p>The minimum set of policies for a 5-employee business:</p>
 
           <ul>
-            <li><strong>Block legacy authentication.</strong> Legacy auth protocols (Basic auth, IMAP, POP3, older Outlook) cannot do MFA. They are the easiest bypass an attacker has. Block them at the tenant level with a Conditional Access policy.</li>
+            <li><strong>Block legacy authentication.</strong> Legacy auth protocols (Basic auth, IMAP, POP3, older Outlook) cannot do MFA. Where one is still open, it is the easiest bypass an attacker has. Block them at the tenant level with a Conditional Access policy.</li>
             <li><strong>Require MFA for all users.</strong> Belt-and-suspenders with Security Defaults: explicit policy, scoped to all cloud apps, with hardware key required for admins.</li>
             <li><strong>Block sign-ins from countries you do not operate in.</strong> A Salinas-based plumbing contractor with a California-only customer base does not need to allow sign-ins from anywhere outside North America. Geo-blocking is one rule and cuts the credential-stuffing background noise dramatically.</li>
             <li><strong>Require a compliant or Entra-joined device for sensitive apps.</strong> If a user's laptop is enrolled in Intune and reporting compliant, they can sign into the admin portal. From an unmanaged personal phone, they cannot. This is the policy that defeats most stolen-token replay attacks: even if an attacker has the cookie, their device is not enrolled.</li>
@@ -368,9 +368,9 @@
 
           <h3>5. Legacy authentication off, tenant-wide</h3>
 
-          <p>Legacy authentication is the catch-all term for the older Microsoft protocols that predate MFA: Basic auth on SMTP/IMAP/POP3, older Outlook clients (Outlook 2010 and earlier), older ActiveSync, the legacy Exchange Web Services flow. They are the path of least resistance for an attacker who has a valid password and wants to skip MFA entirely. Microsoft has been deprecating them for years, and as of 2026, most are off by default in new tenants. They are not off in older tenants.</p>
+          <p>Legacy authentication is the catch-all term for the older Microsoft protocols that predate MFA: Basic auth on SMTP/IMAP/POP3, older Outlook clients (Outlook 2010 and earlier), older ActiveSync, the legacy Exchange Web Services flow. They were the path of least resistance for an attacker who had a valid password and wanted to skip MFA entirely. Microsoft has <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" target="_blank" rel="noopener noreferrer">removed Basic auth from Exchange Online</a> for IMAP, POP3, ActiveSync, and Exchange Web Services in every tenant. SMTP AUTH is the one that is still open in tenants that were using it.</p>
 
-          <p>Audit it. In the Entra ID portal, look at sign-in logs filtered for "Client app" = "Other clients." Anything showing up there is using legacy auth. Almost always it is a service account, an old printer, or a SMTP relay. Replace the legitimate uses with modern equivalents (OAuth, Microsoft Graph, SMTP AUTH submission with app password or modern auth) and disable legacy auth at the tenant level. The Conditional Access policy in the previous section enforces it; the underlying tenant setting makes it default-off.</p>
+          <p>Audit it. In the Entra ID portal, filter the sign-in logs by "Client app" and select every legacy authentication client, including "Authenticated SMTP," which is how many printers and scanners sign in. Check the non-interactive tab too. Anything showing up there is using legacy auth. Almost always it is a service account, an old printer, or a SMTP relay. Replace the legitimate uses with modern equivalents (OAuth, Microsoft Graph, or an SMTP relay connector tied to your office's static public IP address) and disable legacy auth at the tenant level. The Conditional Access policy in the previous section enforces it; the underlying tenant setting makes it default-off. Do not fall back on SMTP AUTH with an app password: Microsoft <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078" target="_blank" rel="noopener noreferrer">starts blocking that sign-in toward the end of January 2027</a>, and the exemptions it offers run only until March 31, 2027.</p>
 
           <h2>What it costs and what it does not</h2>
 
