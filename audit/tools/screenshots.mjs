@@ -616,6 +616,9 @@ async function captureJob(state, job, file) {
         path: part,
         fullPage: opts.fullPage,
         type: 'png',
+        // Finish script-driven animations too (element.animate), which the
+        // stylesheet above cannot stop: the footer ghost peeks once.
+        animations: 'disabled',
         timeout: SHOT_TIMEOUT_MS,
       }),
     );
