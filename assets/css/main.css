@@ -1221,7 +1221,6 @@ footer {
 .footer-links li {
   font-size: 0.95rem;
   font-family: var(--font-family-2);
-  z-index: 1000;
 }
 
 .footer-links a {
