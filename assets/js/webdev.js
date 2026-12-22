@@ -208,11 +208,8 @@
       });
     });
 
-    // Set default selected radio
-    const defaultRadio = document.querySelector('input[name="projectType"][value="essential"]');
-    if (defaultRadio) defaultRadio.checked = true;
-    state.projectType = 'essential';
-
+    // The default package is set in the HTML. Setting it here undid the choice
+    // Firefox had already refilled.
     render();
   }
 
