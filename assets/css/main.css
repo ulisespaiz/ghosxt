@@ -2366,7 +2366,10 @@ html .reveal {
     translate 0.5s ease;
 }
 
-html .reveal.is-visible {
+/* :focus-within because the keyboard can reach a block at the very bottom of
+   the screen before main.js counts it as scrolled into view. */
+html .reveal.is-visible,
+html .reveal:focus-within {
   opacity: 1;
   translate: none;
 }

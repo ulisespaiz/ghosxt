@@ -677,6 +677,14 @@
     color: var(--ghosxt-red-0);
 }
 
+/* Keyboard focus. The radios and checkboxes are hidden, so the site's red ring
+   goes on what stands in for them. */
+.project-option input:focus-visible ~ .project-option-inner,
+.addon-web-item input:focus-visible ~ .addon-web-check {
+    outline: 2px solid var(--ghosxt-red-0);
+    outline-offset: 3px;
+}
+
 /* ── PROJECT SELECTOR ────────────────────────────────────── */
 .project-selector {
     padding: 0.5rem 0.625rem;
@@ -1243,15 +1251,18 @@
     transform: rotate(180deg);
 }
 
+/* visibility keeps the links in a closed answer out of the keyboard's reach. */
 .faq-answer {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s ease;
+    visibility: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease, visibility 0.3s;
 }
 
 .faq-item.active .faq-answer {
     max-height: 500px;
     padding: 1rem;
+    visibility: visible;
 }
 
 .faq-item.active .faq-question {

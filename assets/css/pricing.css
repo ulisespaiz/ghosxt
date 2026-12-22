@@ -654,6 +654,15 @@
 }
 .under5-notice a:hover { text-decoration: none; }
 
+/* Keyboard focus. The radios and checkboxes are hidden and the slider drops
+   its outline, so the site's red ring goes on what stands in for them. */
+.user-slider-track input[type="range"]:focus-visible,
+.tier-option input:focus-visible ~ .tier-option-inner,
+.addon-item input:focus-visible ~ .addon-check {
+    outline: 2px solid var(--ghosxt-red-0);
+    outline-offset: 3px;
+}
+
 /* ── TIER SELECTOR ────────────────────────────────────────── */
 .tier-selector {
     padding: 0.875rem;
