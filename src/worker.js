@@ -243,12 +243,17 @@ async function handleContact(request, env) {
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
 
+  // A browser sends every line break in a form as two characters (CRLF) but
+  // counts it as one against maxlength. Without this, a long pasted message
+  // that fits the form's 5000 characters is refused here as "Too long".
+  const message = String(data.message || "").replace(/\r\n?/g, "\n").trim();
+
   const fields = {
     name: String(data.name || "").trim(),
     company: String(data.company || "").trim(),
     email: String(data.email || "").trim(),
     phone: String(data.phone || "").trim(),
-    message: String(data.message || "").trim(),
+    message,
     found_us: String(data.found_us || "").trim(),
     search_query: String(data.search_query || "").trim(),
   };
