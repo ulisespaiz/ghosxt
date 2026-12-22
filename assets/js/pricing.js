@@ -318,9 +318,23 @@
           }
         }
         render();
+        saveQuantities();
         trackEvent('pricing:addon', { addon: addonNameFromEl(item), action: cb.checked ? 'add' : 'remove' });
       });
     });
+
+    /* Back refills the tick boxes but not the quantities, which are plain
+       text, so keep those with the page's history entry. The pause keeps fast
+       clicking under Safari's limit on history updates. */
+    let saveTimer;
+    function saveQuantities() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const addonQuantities = [...document.querySelectorAll('.addon-item')]
+          .map(item => item.querySelector('.addon-qty')?.textContent);
+        history.replaceState({ ...history.state, addonQuantities }, '');
+      }, 200);
+    }
 
     /* Qty +/- buttons */
     document.querySelectorAll('.addon-qty-btn').forEach(btn => {
@@ -332,6 +346,7 @@
         qty = action === 'up' ? qty + 1 : Math.max(1, qty - 1);
         qtyEl.textContent = qty;
         render();
+        saveQuantities();
         trackEvent('pricing:addon', { addon: addonNameFromEl(btn.closest('.addon-item')), action: 'qty', quantity: qty });
       });
     });
@@ -352,11 +367,22 @@
       });
     }
 
-    /* Set Professional as default selected */
-    const proRadio = document.querySelector('input[name="tier"][value="professional"]');
-    if (proRadio) proRadio.checked = true;
-    state.tier = 'professional';
+    /* After Back the browser refills the fields without telling the page, so
+       the total still showed the default plan. Read what is selected. */
+    window.addEventListener('pageshow', () => {
+      const tier = document.querySelector('input[name="tier"]:checked');
+      if (tier) state.tier = tier.value;
+      document.querySelectorAll('.addon-item').forEach((item, i) => {
+        const ticked = item.querySelector('input[type="checkbox"]')?.checked;
+        item.querySelector('.addon-qty-wrap')?.classList.toggle('hidden', !ticked);
+        const qtyEl = item.querySelector('.addon-qty');
+        if (ticked && qtyEl) qtyEl.textContent = history.state?.addonQuantities?.[i] || '1';
+      });
+      if (userInput) setUsers(userInput.value, true);
+    });
 
+    /* The default plan is set in the HTML. Setting it here undid the choice
+       Firefox had already refilled. */
     render();
   }
 
