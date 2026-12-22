@@ -51,7 +51,9 @@ def minify_assets():
 # Rewrite `assets/css/foo.css` -> `assets/css/foo.min.css` (same for .js), but
 # only for the site's own assets, preserving any `?v=` cache-busting suffix and
 # never touching already-minified refs or third-party URLs.
-REF_RE = re.compile(r'((?:href|src)="(?:\.\./)?assets/(?:css|js)/[a-zA-Z0-9_-]+)\.(css|js)((?:\?[^"]*)?")')
+# Paths may be relative (`assets/`, `../assets/`) or start at the root
+# (`/assets/`): 404.html uses root paths because it is served at any depth.
+REF_RE = re.compile(r'((?:href|src)="(?:\.\./|/)?assets/(?:css|js)/[a-zA-Z0-9_-]+)\.(css|js)((?:\?[^"]*)?")')
 
 
 def rewrite_refs(check_only=False):
@@ -70,7 +72,7 @@ def rewrite_refs(check_only=False):
 
 # Bump the `?v=` cache-busting tag on every site-own CSS/JS reference so
 # browsers and the edge stop serving a stale copy against new HTML.
-STAMP_RE = re.compile(r'((?:href|src)="(?:\.\./)?assets/(?:css|js)/[a-zA-Z0-9_-]+\.(?:min\.)?(?:css|js))\?v=[^"]*"')
+STAMP_RE = re.compile(r'((?:href|src)="(?:\.\./|/)?assets/(?:css|js)/[a-zA-Z0-9_-]+\.(?:min\.)?(?:css|js))\?v=[^"]*"')
 
 
 def stamp_refs(version):
