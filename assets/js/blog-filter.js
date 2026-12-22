@@ -5,8 +5,8 @@
 
     const filters = document.querySelector('.explorer-filters');
     const table = document.querySelector('.explorer-table-wrap');
-    const count = document.querySelector('.explorer-count strong');
-    if (!filters || !table || !count) return;
+    const status = document.querySelector('.explorer-count');
+    if (!filters || !table || !status) return;
 
     const rows = Array.from(table.querySelectorAll('tbody tr'));
     const buttons = Array.from(filters.querySelectorAll('.explorer-folder'));
@@ -17,12 +17,15 @@
     showAll.className = 'explorer-folder';
     showAll.href = location.pathname;
     showAll.textContent = 'Show all ' + rows.length;
+    showAll.hidden = true;
     filters.append(showAll);
-    count.parentElement.setAttribute('role', 'status');
+    status.setAttribute('role', 'status');
 
     // The address decides what is listed, so links and the Back button work.
+    // Any other hash, such as the skip link's, leaves the list as it is.
     function apply() {
         const active = buttons.find((button) => button.hash === location.hash);
+        if (!active && location.hash) return;
         const category = active ? categoryOf(active) : '';
         let shown = 0;
         rows.forEach((row) => {
@@ -34,19 +37,33 @@
             else button.removeAttribute('aria-current');
         });
         showAll.hidden = !active;
-        count.textContent = shown;
+        status.innerHTML = '<strong>' + shown + '</strong> ' + (shown === 1 ? 'item' : 'items');
+    }
+
+    // Puts the start of the list a third down the screen, under "Show all".
+    function showList(behavior) {
+        window.scrollBy({ top: table.getBoundingClientRect().top - window.innerHeight / 3, behavior });
     }
 
     filters.addEventListener('click', (e) => {
         const button = e.target.closest('.explorer-folder');
         if (!button || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
-        history.pushState(null, '', button === showAll ? location.pathname : button.hash);
+        // The same button twice is one step for the Back button.
+        if (button.hash !== location.hash) {
+            history.pushState(null, '', button === showAll ? location.pathname : button.hash);
+        }
         apply();
         // On a phone the buttons fill the screen and the list starts below it.
-        const top = table.getBoundingClientRect().top;
-        if (top > window.innerHeight * 0.6) window.scrollBy({ top: top - window.innerHeight / 3 });
+        if (table.getBoundingClientRect().top > window.innerHeight * 0.6) showList();
     });
     window.addEventListener('popstate', apply);
     apply();
+
+    // The browser opens a link to a category at its first post, with every sign
+    // of the filter above the screen. Back and reload keep the visitor's place.
+    const visit = performance.getEntriesByType('navigation')[0];
+    if (!showAll.hidden && visit && visit.type === 'navigate') {
+        window.addEventListener('load', () => showList('instant'), { once: true });
+    }
 })();
