@@ -317,8 +317,8 @@ Automated vulnerability scanning (the kind we run continuously as part of manage
 A penetration test is a person, actively trying to get in: chaining a misconfigured share here to a reused password there to an unpatched service somewhere else, the same way a real attacker strings together small weaknesses into a real breach. A scan tells you a door might be unlocked. A test tells you whether someone can actually walk through it, and what they'd find on the other side.
 ## Why an engineer with DoD infrastructure experience is different here
 Most penetration tests sold to small businesses are a scan with a formatted report and a consultant's summary on top. Ghosxt is run by an engineer with prior DoD and federal contractor infrastructure experience, someone who has tested and defended real networks, not just read about how attackers operate.
-That means testing that reflects how your business actually gets attacked, not a generic checklist, and a report that tells you plainly what's exploitable, what's theoretical, and what to fix first.
 ## How the testing engagement works
+Scoped to what's realistic for your business: we'll tell you which of these apply before anything starts.
 ### External Network Testing
 ### Internal Network Testing
 ### Web Application Testing
@@ -331,9 +331,9 @@ That means testing that reflects how your business actually gets attacked, not a
 Q: How is penetration testing different from vulnerability scanning?
 A: Vulnerability scanning is automated and continuous: a tool checks your systems against a database of known weaknesses on a schedule. Penetration testing is manual and adversarial: a real engineer actively tries to break in, chain small weaknesses together, and see how far they can get, the same way an actual attacker would. Most cyber-insurance carriers and compliance frameworks treat them as complementary, not interchangeable: continuous scanning catches known issues fast, and periodic testing catches the exploitable paths a scanner can't see.
 Q: How often should we test?
-A: Annually is the common baseline, and after any major change: a new application, a network redesign, a merger, or an acquisition. Some cyber-insurance policies and compliance frameworks (PCI DSS, CMMC) specify their own minimum cadence, which we'll confirm applies to you during scoping.
+A: Annually is the common baseline, and after any major change: a new application, a network redesign, a merger, or an acquisition. Some cyber-insurance policies and compliance frameworks (PCI DSS, CMMC Level 3) specify their own minimum cadence, which we'll confirm applies to you during scoping.
 Q: Do we need this for cyber insurance or compliance?
-A: Often, yes. Many cyber-insurance renewals now ask whether you've had a penetration test in the last 12 months, and PCI DSS explicitly requires one annually and after significant changes. We'll tell you plainly whether your policy or framework requires it, and provide the documentation carriers and assessors expect.
+A: Often, yes. Many cyber-insurance renewals now ask whether you've had a penetration test in the last 12 months, and PCI DSS requires one annually and after significant changes for some merchants, depending on how they validate compliance. We'll tell you plainly whether your policy or framework requires it, and provide the documentation carriers and assessors expect.
 Q: Will testing disrupt our systems?
 A: We scope testing windows and methods around your operations: production-safe techniques, agreed timing, and a clear rules-of-engagement document signed before anything starts. Disruptive techniques (like actual exploitation of a fragile system) are called out and approved in advance, not sprung on you.
 Q: Who will I actually talk to?
@@ -450,7 +450,7 @@ What we deliver is the tenant most providers skip:
 Q: What does a Microsoft 365 migration actually involve?
 A: We discover the source environment, inventory mailboxes, file shares, distribution lists, and shared calendars, build a target tenant with hardened security defaults, run a pilot migration, validate it, then cut over the rest of the users in waves. Most small business migrations finish over one weekend with no business disruption on Monday morning.
 Q: Is Microsoft 365 secure out of the box?
-A: No. A fresh M365 tenant has legacy authentication enabled, weak default sharing settings, and no Conditional Access. We layer Microsoft Defender for Business, Conditional Access, and Intune on top, and lock down legacy auth entirely. Tenant hardening is the single highest-value cloud project most small businesses skip.
+A: No. A fresh M365 tenant has only basic security defaults, weak default sharing settings, and no Conditional Access. We layer Microsoft Defender for Business, Conditional Access, and Intune on top, and lock down legacy auth entirely. Tenant hardening is the single highest-value cloud project most small businesses skip.
 Q: Should we move to Azure or stay on-prem?
 A: Sometimes the answer is hybrid. Some workloads belong in Azure, some belong on an on-premises virtualization host in your office. We make the call based on your data, your latency requirements, your line-of-business apps, and your budget, not based on what we sell.
 Q: Do you handle SharePoint and Teams structure, or just email?
@@ -668,7 +668,7 @@ A DoD contract or subcontract now comes with a CMMC requirement, and "we have an
 Q: Who actually needs CMMC?
 A: Any business in the defense supply chain that handles federal contract information (FCI) or controlled unclassified information (CUI), whether prime contractors or, increasingly, their subcontractors. If your DoD contracts include DFARS clause 252.204-7012, CMMC is coming for you. Level 1 covers FCI; Level 2 covers CUI and maps to the 110 controls of NIST SP 800-171.
 Q: What's the difference between CMMC Level 1 and Level 2?
-A: Level 1 is 17 basic safeguarding practices for FCI, met with an annual self-assessment. Level 2 is the full 110 controls of NIST 800-171 for CUI. The plan for most CUI contracts is a third-party (C3PAO) assessment every three years, but the DoD paused that Phase 2 requirement on July 13, 2026 with no new date set, so a Level 2 self-assessment is what most contracts require today. We determine which applies to your contracts before doing anything else, so you are not over- or under-building.
+A: Level 1 is 15 basic safeguarding requirements for FCI, met with an annual self-assessment. Level 2 is the full 110 controls of NIST 800-171 for CUI. The plan for most CUI contracts is a third-party (C3PAO) assessment every three years, but the DoD paused that Phase 2 requirement on July 13, 2026 with no new date set, so a Level 2 self-assessment is what most contracts require today. We determine which applies to your contracts before doing anything else, so you are not over- or under-building.
 Q: We're just a subcontractor: do we still need it?
 A: Very likely yes. Primes are required to flow CMMC requirements down to subcontractors who touch FCI or CUI. Many small subs are now being told by their prime that they need to show compliance to keep the work. Getting ahead of that is how you keep contracts instead of losing them to a compliant competitor.
 Q: Can you get us a SPRS score and write our SSP and POA&M?
