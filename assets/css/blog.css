@@ -237,6 +237,7 @@
 
 .blog-post-body {
   padding: 2.5rem 24px 4rem;
+  overflow-wrap: break-word; /* long addresses and file paths reached past a 320px screen */
 }
 
 .blog-post-body .container {
@@ -474,6 +475,31 @@
 .compare-table tbody tr:last-child th,
 .compare-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* Below tablet width the last column was off screen with nothing to show it.
+   Row names now wrap, which makes most tables fit. A table that is still
+   wider scrolls, with a shadow on that side. */
+@media (max-width: 767px) {
+  .compare-table-wrap {
+    background:
+      linear-gradient(to left, var(--ghosxt-white) 40%, rgba(255, 255, 255, 0)) right / 48px 100% no-repeat local,
+      linear-gradient(to left, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) right / 16px 100% no-repeat scroll;
+  }
+  .compare-table tbody th {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .compare-table {
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 0.65rem 0.5rem;
+  }
 }
 
 /* Code blocks scroll inside their own box instead of widening the page on phones. */

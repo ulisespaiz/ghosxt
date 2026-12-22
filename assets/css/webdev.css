@@ -1125,7 +1125,9 @@
 
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 1024px) {
-    .calc-web-body { grid-template-columns: 1fr; }
+    /* minmax(0, 1fr): the column follows the frame. With 1fr it grew to the
+       price table's width, and the frame cut the prices off on 320px phones. */
+    .calc-web-body { grid-template-columns: minmax(0, 1fr); }
     .calc-web-right { position: static; }
 }
 
@@ -1149,12 +1151,20 @@
     .stat-main { grid-column: span 1; }
     .stat-wide { grid-column: span 1; }
     .result-web-amount { font-size: 2rem; }
-    .pricing-web-table { font-size: 0.6rem; }
-    .pricing-web-table th { font-size: 0.54rem; padding: 0.4rem 0.25rem; }
-    .pricing-web-table td { padding: 0.4rem 0.25rem; }
-    .feature-web-name { font-size: 0.6rem; }
-    .check-yes, .check-no { font-size: 0.75rem; }
+    .pricing-web-table-wrap { padding-inline: 0.5rem; }
+    .pricing-web-table { font-size: 0.8rem; }
+    .pricing-web-table th { font-size: 0.69rem; letter-spacing: 0; padding: 0.5rem 0.25rem; }
+    .pricing-web-table td { padding: 0.5rem 0.25rem; }
+    .check-yes, .check-no { font-size: 1rem; }
     .ipad-frame { border-radius: 12px 12px 8px 8px; }
+}
+
+/* The smallest phones: the four table columns need the side padding too. */
+@media (max-width: 345px) {
+    .ipad-content-area { padding-inline: 4px; }
+    .pricing-web-table-wrap { padding-inline: 0.25rem; }
+    .pricing-web-table th,
+    .pricing-web-table td { padding-inline: 0.1rem; }
 }
 
 .footer-visible { display: flex !important; }
@@ -1230,6 +1240,7 @@
     gap: 1rem;
     cursor: pointer;
     text-align: left;
+    font-family: inherit;
     font-size: 1rem;
     color: var(--ghosxt-black);
     transition: all 0.3s ease;
