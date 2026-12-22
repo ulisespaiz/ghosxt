@@ -50,12 +50,12 @@ Managed IT Services for California Small Business: at a glance
 ## What managed IT actually means
 ## What a typical week looks like on a Ghosxt-managed network
 None of this is glamorous. None of it is supposed to be visible to you. The point is that it happens whether you remember to call us or not, which is the entire reason managed IT exists.
-## The enterprise stack we run on every client
-We deploy the same class of tooling that large enterprise IT teams run, sized down without being dumbed down. The capability gap between this stack and the bargain-bin MSP loadout is enormous; the cost difference at our scale is small.
+## The enterprise stack behind our plans
 ### Managed Detection & Response
 ### Identity & Conditional Access
 ### Device Management
 ### Patch & Vulnerability Management
+Automated patching for Windows, macOS, and 200+ third-party apps. Continuous vulnerability scanning. Critical CVEs fast-tracked. No more "is that machine still running an old build?" surprises.
 ### Backup & Recovery
 ### Network & Edge
 ### Virtualization & Cloud
@@ -63,7 +63,6 @@ We deploy the same class of tooling that large enterprise IT teams run, sized do
 ## How Ghosxt is structured differently than the bigger MSPs
 ## Free IT assessment for your business
 ## Who managed IT is for, and how we cover your area
-- Manufacturing and machine shops
 ## What is included in every managed plan
 ## FAQs about managed IT
 Q: How fast do you respond when something breaks?
@@ -77,7 +76,7 @@ A: Yes. Co-managed IT is a common arrangement. We bring the enterprise tooling, 
 Q: What size business is this designed for?
 A: There's no hard size limit. We support businesses ranging from tiny teams on the Tiny Team Managed Security plan up through 50+ employee operations on the per-user tiers. The right fit is less about headcount and more about whether you've outgrown the part-time-IT-cousin arrangement, lost your one IT person, or need your stack to operate at enterprise-grade security standards. We serve clients on-site across Monterey County and the Central Coast, and remotely across the United States.
 Q: Are you actually available after hours?
-A: Yes for critical incidents. Our managed detection and response SOC monitors endpoints around the clock and engages automatically on a critical event. Routine helpdesk runs business hours Pacific; after-hours contact for client escalations is available on request.
+A: Yes for critical incidents. Monitoring runs around the clock on every plan, and critical incidents carry our 4-hour notification commitment. Routine helpdesk runs business hours Pacific. Compliance & Continuity includes after-hours support and a 24/7 SOC; on the other plans, after-hours help is available on request at the published hourly rate.
 Q: Who will I actually talk to?
 A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore call center: the engineer who knows your environment answers the phone, and critical incidents carry our 4-hour notification commitment.
 ## Ready to stop running IT on hope?
@@ -145,20 +144,21 @@ When a mailbox will not open or a laptop rejects the password, your team needs a
 Help desk is included in every managed plan: pricing is published upfront.
 IT Help Desk & IT Support for California Small Business: at a glance
 ## What a real IT help desk should feel like
-When something stops working (a mailbox that will not open, a printer that has gone silent, a laptop that will not take the password), what your team actually wants is a person who picks up, understands the problem, and fixes it. Not a ticket number, a phone tree, or a tier-1 script read by a stranger two time zones away. Ghosxt's IT help desk is the opposite of that. You reach an engineer with DoD infrastructure experience who already knows your network, your apps, and your people, and handles most issues remotely. On-site help across Salinas, Monterey, and the Central Coast; remote support nationwide.
+The phrase "help desk" has been ruined by call centers. For most small businesses, "calling IT support" means waiting on hold, repeating your problem to someone who cannot solve it, and being told an engineer will call back tomorrow. By then you have lost half a day and solved it yourself with a workaround that will break again next week.
 ## How your team reaches us
+People ask for help differently, so we keep the front door simple and let your team use whatever is fastest in the moment.
 ### Client portal
+Submit and track tickets from our client portal. You see status the whole way through: no black-hole tickets you can't follow.
 ### Email
 ### Phone
 ### On-site
 ## What the help desk handles every day
-- Slow, frozen, or failing computers
 ## Tired of IT support that never calls back?
 ## Help desk vs. managed IT: how they fit together
 ## Local IT support across the Central Coast
 ## FAQs about our IT help desk and support
 Q: How fast does your IT help desk respond?
-A: Most issues are caught by our monitoring before a user even files a ticket. For requests you raise directly, you reach the engineer who knows your environment directly, not a call center, and critical incidents carry our 4-hour notification commitment. Routine help desk runs business hours Pacific; the 24/7 security operations center covers critical events around the clock.
+A: Most issues are caught by our monitoring before a user even files a ticket. For requests you raise directly, you reach the engineer who knows your environment directly, not a call center, and critical incidents carry our 4-hour notification commitment. Routine help desk runs business hours Pacific, and monitoring runs around the clock. Compliance & Continuity adds a 24/7 security operations center and after-hours support.
 Q: How do my employees reach the help desk?
 A: However is fastest for them: a client portal ticket, email, or a phone call. There is no phone-tree maze and no tier-1 script. The person who answers can actually fix the problem, because they help manage your environment day to day.
 Q: Is your help desk US-based, or offshore?
@@ -181,7 +181,7 @@ Meta description: vCIO and IT consulting for small businesses in Monterey County
 # IT Consulting & vCIO Services for Small Business
 Nobody owns the IT roadmap, so renewals get signed, tools overlap and the budget is explained after it is spent. Ghosxt provides IT consulting and vCIO services for small businesses across Monterey County and surrounding areas: owner Ulises Paiz, an engineer with DoD infrastructure experience, as your part-time strategic IT lead for roadmap, budget, risk and vendor decisions, at published pricing.
 ★★★★★ Rated 5.0 across 30+ Google reviews, trusted by businesses across Monterey County since 2022.
-Quarterly vCIO planning is included in every managed plan: see pricing.
+vCIO planning is included in Compliance & Continuity: see pricing.
 IT Consulting & vCIO Services for Small Business: at a glance
 ## What a vCIO actually does
 ## Signs you need IT consulting
@@ -204,7 +204,7 @@ A: A vCIO, or virtual CIO, is a part-time, outsourced chief information officer.
 Q: What does a vCIO do for a small business?
 A: A vCIO sets the technology roadmap, budget, and risk priorities for a small business: deciding what to invest in next, how to budget for it, which risks to close first, and when a system should be replaced, consolidated, or moved to the cloud. Ghosxt delivers this directly through owner Ulises Paiz, an engineer with DoD infrastructure experience, at published pricing rather than as a full-time hire.
 Q: How is IT consulting different from your managed IT service?
-A: Managed IT keeps the systems running day to day: monitoring, patching, help desk, backup. IT consulting and the vCIO role sit above that and answer the strategic questions: what to invest in next year, how to budget for it, which risks to close first, whether a system should move to the cloud, and how to meet a compliance requirement. Managed clients get quarterly vCIO planning included; consulting is also available as a standalone engagement.
+A: Managed IT keeps the systems running day to day: monitoring, patching, help desk, backup. IT consulting and the vCIO role sit above that and answer the strategic questions: what to invest in next year, how to budget for it, which risks to close first, whether a system should move to the cloud, and how to meet a compliance requirement. vCIO planning and quarterly business reviews are included in our Compliance & Continuity plan; consulting is also available as a standalone engagement.
 Q: Can I hire you for consulting without switching IT providers?
 A: Yes. We offer standalone IT consulting and project work (a security assessment, a cloud-migration plan, a compliance roadmap, or vendor and contract review) without requiring you to move your day-to-day IT to us. We will give you an honest, vendor-neutral read on where you stand and what to do next.
 Q: Do you help with compliance like HIPAA, CMMC, or SOC 2?
@@ -901,7 +901,7 @@ A: Small businesses are targeted precisely because they tend to run break-fix wi
 Q: Can we start with break-fix and switch to managed later?
 A: Yes, and many businesses come to us that way, usually after a scare. We can start by stabilizing and documenting your environment, then move you to managed IT once the immediate fires are out. The sooner monitoring and backups are in place, the fewer emergencies you will have.
 Q: What's included in managed IT that break-fix isn't?
-A: The proactive half: 24/7 monitoring, patching, cloud backup, managed detection and response, a help desk you can call anytime, and someone who actually knows your environment. Break-fix only shows up after something is already broken. It is reactive by design, with no incentive to prevent the next problem.
+A: The proactive half: 24/7 monitoring, patching, backup monitoring, managed detection and response, a business-hours help desk, and someone who actually knows your environment. Break-fix only shows up after something is already broken. It is reactive by design, with no incentive to prevent the next problem.
 Q: How is managed IT priced at Ghosxt?
 A: Transparently and upfront. We publish our plans (per-user managed tiers plus a flat-rate Tiny Team option) so you can see the cost before you ever talk to us. See pricing for the current plans.
 Q: Is it cheaper to hire an in-house IT person or outsource?
@@ -1601,9 +1601,10 @@ Pick whichever is fastest for the person having the problem. All three land with
 ### Call, for anything urgent
 Dial (831) 204-0501. This is the same number for sales and support because there is one engineer behind it. If your systems are down, say so first and the call jumps the queue.
 ### Remote session, for anything on a screen
-Most problems are solved faster with eyes on the machine. On the call, go to support.ghosxt.com and enter the code the engineer gives you, and we start a secure screen-share session so you can watch the fix happen instead of describing the symptom twice. Nothing is installed permanently and the session ends when the call does. Step-by-step instructions are above.
 ### Portal or email, for anything that can wait
+Open a ticket at ticket.ghosxt.com or email us and it becomes a tracked ticket automatically. You get a ticket you can follow rather than a request that quietly disappears. Best for the "when you get a chance" items that should not get lost.
 ## Our hours, and what happens after you reach out
+- Company down. Critical incident: everything else stops, with our 4-hour notification commitment.
 ## Not a client yet?
 ## Five things worth trying first
 ## When it needs hands on it
@@ -1613,7 +1614,7 @@ A: The engineer who runs your environment. There is no tier-one layer, no offsho
 Q: What counts as an emergency?
 A: Anything that stops the whole business: systems down, a server offline, email dark, files encrypted, or a suspected breach. Those get triaged ahead of everything else. If you are unsure, call and say what is happening. We would rather sort it out with you than have you sit on it.
 Q: What happens outside business hours?
-A: Monitoring and the 24/7 security operations center keep running and escalate critical security events regardless of the hour, with our 4-hour notification commitment on critical incidents. Routine requests filed overnight are picked up at the start of the next business day.
+A: Monitoring keeps running regardless of the hour, with our 4-hour notification commitment on critical incidents. On Compliance & Continuity, a 24/7 security operations center also watches for and responds to security events, and after-hours support is included. Routine requests filed overnight are picked up at the start of the next business day.
 Q: Do I have to use the portal, or can I just call?
 A: Call. The portal exists so nothing gets lost and so you can see status on your own, not to put a form between you and a person.
 Q: How do I start a remote session?
@@ -1752,7 +1753,7 @@ A: Yes. While we're based in Salinas and available for on-site work in Californi
 Q: What size businesses do you work with?
 A: Any California business that needs reliable IT and cybersecurity but doesn't have (or want to hire) a full internal IT department. Tiny teams of 1–4 fit our Tiny Team Managed Security plan; teams of 5+ use per-user pricing on Core, Secure Growth, or Compliance & Continuity. We've worked with shops as small as 3 and as large as 60+.
 Q: Do you require long-term contracts?
-A: No. While we recommend at least 3-6 months to properly architect and stabilize your infrastructure, we don't lock clients into multi-year contracts. Good service should earn your continued business, not a contract.
+A: No multi-year contracts. Our standard agreement is 12 months at the listed price, with no price increases during that first term. Leaving early costs 50% of the remaining months; after the first 12 months, you can cancel anytime with 30 days written notice and no fee. If you want no commitment, month-to-month is available from day one at +15%.
 Q: How quickly can you start?
 A: For new managed service clients, we typically need 2-4 weeks to properly onboard: audit existing systems, document everything, implement monitoring, and establish baseline operations. For urgent project work, we can often start sooner.
 Q: What if we just need help with a specific project?
@@ -1794,11 +1795,11 @@ Most California small businesses do not need every IT service under the sun. The
 IT Services for California Small Business: at a glance
 ## What we do
 ### Managed IT Services
-Fixed-fee, all-inclusive day-to-day IT for small business teams of all sizes, from flat-rate Tiny Team Managed Security for 1 to 4 users up through per-user tiers for larger teams. Monitoring, helpdesk, patching, identity, backup, and quarterly strategy. The relationship most small businesses should have with their IT provider, run by one senior engineer instead of a ticket queue.
+Fixed-fee, all-inclusive day-to-day IT for small business teams of all sizes, from flat-rate Tiny Team Managed Security for 1 to 4 users up through per-user tiers for larger teams. Monitoring, helpdesk, patching, identity, and backup monitoring, with cloud backup and quarterly strategy on the higher plans. The relationship most small businesses should have with their IT provider, run by one senior engineer instead of a ticket queue.
 ### IT Help Desk & Support
 Live, US-based IT help desk and end-user support: direct access to the owner, remote and on-site fixes, and a real engineer who knows your environment instead of a tier-1 script. Password resets to printers to Microsoft 365, handled remotely. Included with managed IT.
 ### IT Consulting & vCIO
-Strategic IT leadership without a full-time CIO salary: an IT roadmap, technology budget, security and compliance strategy, risk assessment, and vendor-neutral advice. Available standalone or included as quarterly planning on every managed plan.
+Strategic IT leadership without a full-time CIO salary: an IT roadmap, technology budget, security and compliance strategy, risk assessment, and vendor-neutral advice. Available standalone or included in Compliance & Continuity.
 ### Cybersecurity
 Enterprise-grade cybersecurity controls, sized and priced for small business. Managed detection and response (MDR), identity hardening, MFA, cloud backup for Microsoft 365 and Google Workspace, vulnerability management, security awareness training, and incident response. Built around the discipline of an engineer with DoD infrastructure experience.
 ### Cloud Services & Microsoft 365
@@ -1828,6 +1829,6 @@ Not sure whether to just call someone when IT breaks or pay to have it managed? 
 ### Zero Trust Security
 ### VoIP & Business Phone Systems
 ### Managed Detection & Response
-24/7 SOC monitoring and human-reviewed alert triage: a real analyst watching your environment, not a dashboard of alerts nobody checks.
 ## Service areas by county
+- Monterey County: Salinas, Monterey, the Peninsula, and South County
 ## Not sure which service you need?
