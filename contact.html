@@ -925,6 +925,8 @@
             function setStatus(message, kind) {
                 status.textContent = message;
                 status.dataset.kind = kind || '';
+                // It sits under the button, often below the bottom of the screen.
+                if (message) status.scrollIntoView({ block: 'nearest' });
             }
 
             form.addEventListener('submit', async function (e) {
@@ -936,7 +938,9 @@
                 const data = new FormData(form);
                 const token = data.get('cf-turnstile-response');
                 if (!token) {
-                    setStatus('Please complete the security check above.', 'error');
+                    setStatus(window.turnstile
+                        ? 'Please complete the security check above, or email sales@ghosxt.com.'
+                        : 'The security check has not loaded yet. Please wait a moment and try again, or email sales@ghosxt.com.', 'error');
                     return;
                 }
 
@@ -949,16 +953,19 @@
                         body: data,
                         headers: { Accept: 'application/json' },
                     });
+                    // The server accepts a security check answer once, so a retry needs a
+                    // new one. After a dropped connection the old one is usually unused.
+                    if (window.turnstile) window.turnstile.reset();
                     if (res.ok) {
                         form.reset();
-                        if (window.turnstile) window.turnstile.reset();
                         setStatus('Thanks, we received your message. We reply as soon as possible, straight from the owner.', 'success');
                         document.dispatchEvent(new CustomEvent('contact:success'));
                     } else {
                         let msg = 'Something went wrong. Please try again or email sales@ghosxt.com.';
                         try {
                             const body = await res.json();
-                            if (body && body.error) msg = body.error + '. Please try again or email sales@ghosxt.com.';
+                            if (body && body.fields && body.fields.email) msg = 'Please check your email address and send again, or email sales@ghosxt.com.';
+                            else if (body && body.error) msg = body.error + '. Please try again or email sales@ghosxt.com.';
                         } catch (_) {}
                         setStatus(msg, 'error');
                     }
