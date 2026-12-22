@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <title>YellowKey &amp; GreenPlasma: Two Windows Bypasses</title>
-    <meta name="description" content="A defender's read on YellowKey (BitLocker bypass via WinRE) and GreenPlasma (CTFMON privilege escalation): what's at risk and what to do now." />
+    <meta name="description" content="YellowKey (BitLocker bypass) and GreenPlasma (CTFMON privilege escalation) are fixed in the June 2026 Windows updates. What was at risk, what to check." />
     <link rel="canonical" href="https://ghosxt.com/blog/yellowkey-greenplasma-windows-bitlocker-bypass-privesc" />
     <link rel="alternate" type="application/rss+xml" title="Ghosxt Blog" href="https://ghosxt.com/feed.xml" />
     <meta property="og:type" content="article" />
@@ -44,7 +44,7 @@
             "author": { "@type": "Person", "name": "Ulises Paiz", "url": "https://ghosxt.com/about", "@id": "https://ghosxt.com/#ulises-paiz" },
             "publisher": { "@id": "https://ghosxt.com/#business" },
             "datePublished": "2026-05-12",
-            "dateModified": "2026-05-12",
+            "dateModified": "2026-12-22",
             "articleSection": "Cybersecurity",
             "keywords": "YellowKey, GreenPlasma, BitLocker bypass, Windows Recovery Environment, WinRE, FsTx, CTFMON, MSCTF, privilege escalation, Windows 11 security, Windows Server 2022, Windows Server 2025, pre-boot PIN, ReAgentC, lateral movement, small business cybersecurity, Nightmare-Eclipse"
           },
@@ -96,7 +96,7 @@
                 "name": "Is there a patch yet?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "As of publication, Microsoft has acknowledged both disclosures and triage is in progress. We update this post as patches ship. The mitigations below (pre-boot PIN, WinRE hardening, physical security, fast patching) are the durable answers regardless of patch status."
+                  "text": "Yes. The June 9, 2026 Windows updates fix both: YellowKey is CVE-2026-45585 and GreenPlasma is CVE-2026-45586. Later monthly updates include the fixes. The mitigations above (pre-boot PIN, WinRE hardening, physical security, fast patching) are still the durable answers."
                 }
               }
             ]
@@ -272,6 +272,7 @@
       </header>
       <div class="blog-post-body">
         <div class="container">
+          <p class="blog-post-update" style="margin:0 0 1.25rem;padding:0.9rem 1.1rem;border-left:4px solid var(--ghosxt-black, #000);background:var(--ghosxt-gray, #f5f5f5);border-radius:6px;color:var(--text-primary, rgba(0,0,0,0.9));font-size:0.97rem;"><strong>Update, December 2026:</strong> both are fixed. The June 9, 2026 Windows updates cover YellowKey (<a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45585" target="_blank" rel="noopener noreferrer">CVE-2026-45585</a>) and GreenPlasma (<a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45586" target="_blank" rel="noopener noreferrer">CVE-2026-45586</a>), and later monthly updates include the fixes. The post below was written in May, before the patches. A BitLocker pre-boot PIN is still the right setting for laptops that leave the building.</p>
           <aside class="blog-post-quickfix" aria-label="Summary and what to do this week">
             <span class="quickfix-label">TL;DR: Two bugs worth understanding</span>
             <h2>One bypasses BitLocker with a USB stick. The other turns a standard user into the operating system.</h2>
@@ -285,7 +286,7 @@
               <li>Today: enable a <strong>BitLocker pre-boot PIN</strong> on every laptop that leaves the building. TPM-only is no longer enough.</li>
               <li>Today: take a physical inventory of every Windows device in your environment. The ones that are easiest to steal are the ones that matter most.</li>
               <li>This week: harden or disable Windows Recovery Environment on managed fleets you do not need it on, and re-seal it on the ones you do.</li>
-              <li>This week: turn on auto-patch for Windows and watch for the May/June 2026 cumulative update notes. Both of these bugs are in Microsoft's triage queue.</li>
+              <li>This week: turn on auto-patch for Windows and confirm every machine has the June 2026 or a later monthly update. It fixes both bugs.</li>
             </ol>
           </aside>
 
@@ -297,7 +298,7 @@
 
           <p>A researcher posting under <strong>Nightmare-Eclipse</strong> dropped two proof-of-concept repos on GitHub over the last few weeks. The first is called <a href="https://github.com/Nightmare-Eclipse/YellowKey" target="_blank" rel="noopener noreferrer">YellowKey</a>. It is a BitLocker bypass that works on Windows 11 and Windows Server 2022/2025 and explicitly does not work on Windows 10. The second is <a href="https://github.com/Nightmare-Eclipse/GreenPlasma" target="_blank" rel="noopener noreferrer">GreenPlasma</a>. It is a privilege-escalation proof-of-concept that abuses Windows' Text Services Framework, also on Windows 11 and Windows Server 2022 and 2026.</p>
 
-          <p>Between them they have several hundred stars on GitHub, which in research-community terms means a lot of people are taking them seriously. The author credits Microsoft's <strong>MORSE</strong>, <strong>MSTIC</strong>, and <strong>Microsoft GHOST</strong> teams on the YellowKey disclosure, which is what you would expect for a coordinated report to Microsoft. As of publication, neither has a public CVE number assigned that I can locate, and Microsoft has not yet shipped a patch. That is normal for the early window of a coordinated disclosure. I will update this post when those numbers land.</p>
+          <p>Between them they have several hundred stars on GitHub, which in research-community terms means a lot of people are taking them seriously. The author credits Microsoft's <strong>MORSE</strong>, <strong>MSTIC</strong>, and <strong>Microsoft GHOST</strong> teams on the YellowKey disclosure, which is what you would expect for a coordinated report to Microsoft. When this was published, neither had a CVE number and Microsoft had not shipped a patch. Both have since arrived: CVE-2026-45585 for YellowKey and CVE-2026-45586 for GreenPlasma, fixed in the June 2026 updates.</p>
 
           <h2>YellowKey: how a BitLocker bypass through WinRE actually works</h2>
 
@@ -329,11 +330,11 @@
 
           <p>The mechanism the researcher exposes is that a component used by WinRE checks for a specific input combination at boot, and when it sees one, it accepts an external configuration written to the <code>FsTx</code> folder. That configuration ends up steering the recovery image toward launching a privileged shell with the BitLocker volume already mounted in cleartext. The bug, in the author's reading, is that this codepath should not exist in a production WinRE image, or if it does, it should require a signed configuration. The author goes further and notes that the same-named component exists in normal Windows installations but does not contain the trigger; only the WinRE image does. They speculate, without proof, that this is a leftover engineering or recovery interface that was never supposed to ship.</p>
 
-          <p>For the purposes of running a small business, the speculation does not matter. The shape of the bug does: <strong>any attacker with brief physical access to a Windows 11 machine can read the BitLocker-protected disk</strong>, unless the disk is locked behind something the TPM cannot release on its own.</p>
+          <p>For the purposes of running a small business, the speculation does not matter. The shape of the bug does: <strong>any attacker with brief physical access to a Windows 11 machine without the June 2026 updates can read the BitLocker-protected disk</strong>, unless the disk is locked behind something the TPM cannot release on its own.</p>
 
           <h3>What this means for a stolen laptop</h3>
 
-          <p>If you hand a thief a Windows 11 laptop with TPM-only BitLocker, the thief can now plausibly read every file on it. Customer data. QuickBooks files. Saved Outlook profiles. Cached SharePoint files. The cached Azure AD primary refresh token, which in many configurations is enough to impersonate the user against Microsoft 365 from another device. That last one is the one that should focus a small business owner's attention. The data on the laptop is bad enough; the keys to the cloud accounts the laptop was already signed into is worse.</p>
+          <p>If you hand a thief an unpatched Windows 11 laptop with TPM-only BitLocker, the thief can plausibly read every file on it. Customer data. QuickBooks files. Saved Outlook profiles. Cached SharePoint files. The cached Azure AD primary refresh token, which in many configurations is enough to impersonate the user against Microsoft 365 from another device. That last one is the one that should focus a small business owner's attention. The data on the laptop is bad enough; the keys to the cloud accounts the laptop was already signed into is worse.</p>
 
           <p>It is also worth being honest about the historical context. BitLocker with TPM-only protection has been considered marginal against a determined physical attacker for several years. Microsoft's own guidance has been moving toward TPM plus PIN, particularly for portable devices. YellowKey is not the first reason to add a pre-boot PIN; it is just the loudest recent one.</p>
 
@@ -361,7 +362,7 @@
 
           <p>Local privilege escalation is the unglamorous workhorse of every modern intrusion. A phishing email or a browser exploit gives the attacker code running as the user. By itself, that is annoying. Stack a local privilege-escalation primitive on top, and the attacker becomes SYSTEM. Once they are SYSTEM on one machine, they can dump credentials from memory, register a persistence mechanism, disable defenses, and start moving laterally. In every <a href="/blog/ransomware-2026-how-it-gets-in">ransomware case study I've written about</a>, there is a local-privesc step in the chain. GreenPlasma is the kind of building block that ends up in that step.</p>
 
-          <p>So while the PoC by itself does not pop a SYSTEM shell, the right way for a defender to read it is: <strong>this is a primitive that lowers the cost of building a SYSTEM-level exploit on every supported Windows 11 and Server 2022/2026 build, until Microsoft fixes the CTFMON path</strong>.</p>
+          <p>So while the PoC by itself does not pop a SYSTEM shell, the right way for a defender to read it is: <strong>this is a primitive that lowers the cost of building a SYSTEM-level exploit on every Windows 11 and Server 2022/2026 build that does not have the June 2026 updates</strong>.</p>
 
           <h2>What's actually at risk for a small business</h2>
 
@@ -385,11 +386,11 @@
 
           <h3>2. Harden or disable Windows Recovery Environment on the fleet</h3>
 
-          <p>WinRE is useful but it is also the attack surface YellowKey lives on. For a managed fleet that does not rely on local WinRE recovery (because you reimage from MDT, Intune, or a vendor image instead), you can disable it: <code>reagentc /disable</code> from an elevated prompt, optionally followed by removing the WinRE image. For machines where you want to keep recovery available, make sure the WinRE partition is up to date, Secure Boot is enforced, and the recovery image is the one Microsoft ships, not a vendor variant that may carry the vulnerable component longer. When the patch ships, apply it to the WinRE image too: WinRE has its own update path, and the cumulative monthly update does not always cover it without an extra step (<code>reagentc /info</code> shows the current image; <code>DISM</code> applies updates).</p>
+          <p>WinRE is useful but it is also the attack surface YellowKey lives on. For a managed fleet that does not rely on local WinRE recovery (because you reimage from MDT, Intune, or a vendor image instead), you can disable it: <code>reagentc /disable</code> from an elevated prompt, optionally followed by removing the WinRE image. For machines where you want to keep recovery available, make sure the WinRE partition is up to date, Secure Boot is enforced, and the recovery image is the one Microsoft ships, not a vendor variant that may carry the vulnerable component longer. Apply the patch to the WinRE image too: WinRE has its own update path, and the cumulative monthly update does not always cover it without an extra step (<code>reagentc /info</code> shows the current image; <code>DISM</code> applies updates).</p>
 
           <h3>3. Patch fast when Microsoft ships</h3>
 
-          <p>Microsoft is aware of both disclosures. When the cumulative updates land that address them, you want to be on a patch cadence that absorbs them within days, not months. I wrote about this at length in the post on <a href="/blog/claude-mythos-firefox-271-vulnerabilities-patch-cadence-smb">why patch cadence is shifting from quarterly to continuous</a>. The TL;DR is that auto-patch through your endpoint management tool, plus someone whose job is to watch the CVE feed, is the only configuration that keeps up with current disclosure volume.</p>
+          <p>Microsoft fixed both in the June 2026 updates. You want to be on a patch cadence that absorbs updates like these within days, not months. I wrote about this at length in the post on <a href="/blog/claude-mythos-firefox-271-vulnerabilities-patch-cadence-smb">why patch cadence is shifting from quarterly to continuous</a>. The TL;DR is that auto-patch through your endpoint management tool, plus someone whose job is to watch the CVE feed, is the only configuration that keeps up with current disclosure volume.</p>
 
           <h3>4. Reduce blast radius: identity hardening</h3>
 
@@ -420,7 +421,7 @@
           <p>BitLocker alone with TPM-only protection has been considered marginal against a determined physical attacker for years. YellowKey is the latest data point. The defensible posture is TPM plus a pre-boot PIN, with WinRE either hardened or disabled on managed fleets. A stolen laptop with TPM-only BitLocker should be treated as a potential data breach until proven otherwise.</p>
 
           <h3>Is there a patch yet?</h3>
-          <p>As of publication, Microsoft has acknowledged both disclosures and triage is in progress. We will update this post when patches ship. The mitigations above (pre-boot PIN, WinRE hardening, physical security, fast patching) are the durable answers regardless of patch status.</p>
+          <p>Yes. The June 9, 2026 Windows updates fix both: YellowKey is CVE-2026-45585 and GreenPlasma is CVE-2026-45586. Later monthly updates include the fixes. The mitigations above (pre-boot PIN, WinRE hardening, physical security, fast patching) are still the durable answers.</p>
 
           <h3>Does this affect macOS or Linux?</h3>
           <p>No. Both bugs are specific to Windows components: WinRE in the YellowKey case, the Windows Text Services Framework in the GreenPlasma case. macOS FileVault and Linux dm-crypt/LUKS have their own histories of physical-access research, but neither shares the WinRE codepath. On the local-privesc side, every operating system has its analog; the relevant question is patch cadence, not the existence of bugs.</p>
