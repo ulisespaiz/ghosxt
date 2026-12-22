@@ -553,6 +553,7 @@
 .stepper-display input[type="number"] {
     border: none;
     background: transparent;
+    font-family: inherit;
     font-size: 1.35rem;
     font-weight: 700;
     color: var(--ghosxt-black);
@@ -1233,15 +1234,16 @@
     margin-top: 1px;
 }
 
-/* CTA card */
+/* CTA card. The button label is dynamic (e.g. "Book a call about this
+   $1,750/mo Secure Growth estimate"), so the button gets its own line: beside
+   the text it ran off tablet screens and squeezed the text on desktops. */
 .calc-cta-card {
     background: var(--ghosxt-white);
     border: 1px solid var(--ghosxt-black);
     border-radius: 8px;
     padding: 1.25rem 1.5rem;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 1rem;
 }
 
@@ -1267,6 +1269,8 @@
 .calc-cta-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     gap: 8px;
     background: var(--ghosxt-red-0);
     color: var(--ghosxt-white);
@@ -1279,8 +1283,6 @@
     box-shadow: 2px 2px 0 0 rgba(0,0,0,0.3);
     text-decoration: none;
     transition: all 0.2s ease;
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 
 .calc-cta-btn:hover {
@@ -1765,18 +1767,6 @@
     .savings-numbers { grid-template-columns: 1fr; gap: 0.75rem; }
     .savings-divider { display: none; }
 
-    .calc-cta-card { flex-direction: column; align-items: stretch; }
-
-    /* The button label is dynamic (e.g. "Book a call about this $1,750/mo
-       Secure Growth estimate") — let it wrap and fill the column instead of
-       running off-screen. */
-    .calc-cta-btn {
-        width: 100%;
-        white-space: normal;
-        justify-content: center;
-        text-align: center;
-    }
-
     .result-amount { font-size: 2.5rem; }
     .savings-stat-val { font-size: 1.1rem; }
 }
@@ -1867,6 +1857,7 @@
 .cta-section {
     padding: 0 24px;
     position: relative;
+    overflow-x: clip; /* the tilted picture reached past the screen on tablets */
     display: flex;
     flex-direction: column;
     justify-content: center;

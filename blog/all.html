@@ -49,7 +49,9 @@
         border-radius: 6px; font-size: 0.9rem; color: #1f2937;
         text-decoration: none; transition: background 0.15s, border-color 0.15s;
       }
-      .explorer-folder:hover { background: #eef2ff; border-color: #93c5fd; }
+      .explorer-folder:hover,
+      .explorer-folder[aria-current] { background: #eef2ff; border-color: #93c5fd; }
+      .explorer-folder[hidden] { display: none; }
       .explorer-folder .folder-icon { color: var(--ghosxt-red-0, #b71c1c); }
       .explorer-folder .folder-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
       .explorer-table-wrap { overflow-x: auto; border: 1px solid #d8dde3; border-radius: 8px; background: #fff; }
@@ -92,6 +94,7 @@
         .explorer-table td.col-name a { font-size: 0.95rem; }
       }
     </style>
+    <script src="../assets/js/blog-filter.min.js?v=2026-12-22a" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -572,7 +575,7 @@
                   <td class="col-date"><time datetime="2026-09-19">September 19, 2026</time></td>
                 </tr>
                 <tr>
-                  <td class="col-name"><a href="/blog/windows-10-esu-deadline-october-2026-small-business"><i class="fi fi-rs-document file-icon" aria-hidden="true"></i><span>Windows 10's Free ESU Year Ends This October</span></a></td>
+                  <td class="col-name"><a href="/blog/windows-10-esu-deadline-october-2026-small-business"><i class="fi fi-rs-document file-icon" aria-hidden="true"></i><span>Windows 10 ESU Year One Is Over: What Now?</span></a></td>
                   <td class="col-kind">Cybersecurity</td>
                   <td class="col-date"><time datetime="2026-09-17">September 17, 2026</time></td>
                 </tr>
