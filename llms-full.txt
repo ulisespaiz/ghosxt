@@ -1299,7 +1299,7 @@ Tenant data, owner portals and rent payments sit behind the logins your leasing 
 ### AP fraud and vendor-routing defense
 ### Resident Wi-Fi and IoT amenity infrastructure
 ## Compliance frameworks we help property managers operate inside
-### FTC Safeguards Rule and tenant screening
+### Tenant screening reports and federal law
 ### CCPA and CPRA for California operations
 ### Fair housing and tenant-facing technology
 ### Davis-Stirling Act and HOA records governance
