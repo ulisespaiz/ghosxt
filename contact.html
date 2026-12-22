@@ -939,8 +939,8 @@
                 const token = data.get('cf-turnstile-response');
                 if (!token) {
                     setStatus(window.turnstile
-                        ? 'Please complete the security check above.'
-                        : 'The security check did not load. Please reload the page or email sales@ghosxt.com.', 'error');
+                        ? 'Please complete the security check above, or email sales@ghosxt.com.'
+                        : 'The security check has not loaded yet. Please wait a moment and try again, or email sales@ghosxt.com.', 'error');
                     return;
                 }
 
@@ -953,6 +953,9 @@
                         body: data,
                         headers: { Accept: 'application/json' },
                     });
+                    // The server accepts a security check answer once, so a retry needs a
+                    // new one. After a dropped connection the old one is usually unused.
+                    if (window.turnstile) window.turnstile.reset();
                     if (res.ok) {
                         form.reset();
                         setStatus('Thanks, we received your message. We reply as soon as possible, straight from the owner.', 'success');
@@ -969,8 +972,6 @@
                 } catch (_) {
                     setStatus('Network error. Please try again or email sales@ghosxt.com.', 'error');
                 } finally {
-                    // A security check answer works once, so a retry needs a new one.
-                    if (window.turnstile) window.turnstile.reset();
                     submit.disabled = false;
                     submit.textContent = submitDefault;
                 }
