@@ -553,6 +553,7 @@
 .stepper-display input[type="number"] {
     border: none;
     background: transparent;
+    font-family: inherit;
     font-size: 1.35rem;
     font-weight: 700;
     color: var(--ghosxt-black);
@@ -1867,6 +1868,7 @@
 .cta-section {
     padding: 0 24px;
     position: relative;
+    overflow-x: clip; /* the tilted picture reached past the screen on tablets */
     display: flex;
     flex-direction: column;
     justify-content: center;
