@@ -1125,7 +1125,9 @@
 
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 1024px) {
-    .calc-web-body { grid-template-columns: 1fr; }
+    /* minmax(0, 1fr): the column follows the frame. With 1fr it grew to the
+       price table's width, and the frame cut the prices off on 320px phones. */
+    .calc-web-body { grid-template-columns: minmax(0, 1fr); }
     .calc-web-right { position: static; }
 }
 
@@ -1155,6 +1157,14 @@
     .pricing-web-table td { padding: 0.5rem 0.25rem; }
     .check-yes, .check-no { font-size: 1rem; }
     .ipad-frame { border-radius: 12px 12px 8px 8px; }
+}
+
+/* The smallest phones: the four table columns need the side padding too. */
+@media (max-width: 345px) {
+    .ipad-content-area { padding-inline: 4px; }
+    .pricing-web-table-wrap { padding-inline: 0.25rem; }
+    .pricing-web-table th,
+    .pricing-web-table td { padding-inline: 0.1rem; }
 }
 
 .footer-visible { display: flex !important; }

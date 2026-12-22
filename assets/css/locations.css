@@ -448,14 +448,21 @@
   border-bottom: none;
 }
 
-/* On a phone the last column was off screen with nothing to show it. Three
-   columns now fit; wider tables still scroll, with a shadow on that side. */
-@media (max-width: 640px) {
+/* Below tablet width the last column was off screen with nothing to show it.
+   Row names now wrap, which makes most tables fit. A table that is still
+   wider scrolls, with a shadow on that side. */
+@media (max-width: 767px) {
   .compare-table-wrap {
     background:
       linear-gradient(to left, var(--ghosxt-white) 40%, rgba(255, 255, 255, 0)) right / 48px 100% no-repeat local,
       linear-gradient(to left, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) right / 16px 100% no-repeat scroll;
   }
+  .compare-table tbody th {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
   .compare-table {
     min-width: 0;
     font-size: 0.875rem;
@@ -463,9 +470,6 @@
   .compare-table th,
   .compare-table td {
     padding: 0.65rem 0.5rem;
-  }
-  .compare-table tbody th {
-    white-space: normal;
   }
 }
 
