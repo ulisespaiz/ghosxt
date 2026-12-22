@@ -196,6 +196,33 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+// Desktop header on a touch screen (landscape tablet, touch laptop). There is
+// no hover, so a tap on a label followed its link and the menu under it could
+// not be opened. The first tap now opens the menu, the second follows the link.
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdowns = document.querySelectorAll('.navbar-dropdown');
+    dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.dropdown-trigger');
+        const menu = dropdown.querySelector('.dropdown-menu');
+        if (!trigger || !menu) return;
+        let opensMenu = false;
+        trigger.addEventListener('pointerdown', (e) => {
+            opensMenu = e.pointerType === 'touch' && getComputedStyle(menu).visibility === 'hidden';
+        });
+        trigger.addEventListener('click', (e) => {
+            if (!opensMenu) return;
+            opensMenu = false;
+            e.preventDefault();
+            dropdown.classList.add('open');
+        });
+    });
+    document.addEventListener('pointerdown', (e) => {
+        dropdowns.forEach((dropdown) => {
+            if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+        });
+    });
+});
+
 // Active-page highlight. Compares each nav link's resolved pathname to the
 // current URL (the browser resolves relative/`../` hrefs for us), so it works
 // across root and /blog/ pages without per-page edits.
