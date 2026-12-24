@@ -20,6 +20,8 @@
 //                              to submit the form. Defaults to "US". Set to "*"
 //                              to turn the country check off.
 
+import { handleExposureDomain, handleExposureMe } from "./exposure.js";
+
 const MAX_FIELD_LENGTH = {
   name: 120,
   company: 200,
@@ -368,6 +370,12 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
+    }
+    if (url.pathname === "/api/exposure/me") {
+      return handleExposureMe(request);
+    }
+    if (url.pathname === "/api/exposure/domain") {
+      return handleExposureDomain(request, env, isAllowedOrigin);
     }
     if (url.pathname === "/api/track") {
       return handleTrack(request, env);

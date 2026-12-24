@@ -340,6 +340,42 @@ Q: Who will I actually talk to?
 A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore call center: the engineer who knows your environment answers the phone, and critical incidents carry our 4-hour notification commitment.
 ## Stop guessing whether your network would hold up
 
+## https://ghosxt.com/exposure-check
+
+Title: Free Exposure Check: What Strangers See | Ghosxt
+Meta description: See what any website learns when you open it, then check whether a stranger can send email as your company. Free, ten seconds, nothing you type is saved.
+
+# What can a stranger see about your company?
+This is a free check for small business owners. It shows what this page learned when you opened it, then looks up whether a stranger could send email as your company. It takes about ten seconds, and Ghosxt does not keep what you type.
+## 1. What this page already knows
+This page needs JavaScript to fill in these rows and to run the check below.
+Every site you open can get this without asking. It is what makes a fake message feel local.
+## 2. Can a stranger send email as you?
+Mail servers can look up three public records to judge whether a message really came from you. Type your domain to see what yours tell them.
+The domain goes to Ghosxt's server, which asks public DNS about it and answers. It is not saved, and no email is sent. Privacy details
+## 3. What to do about it
+The next step depends on the result, so it shows up here once the check has run.
+See published pricing
+Exposure check: at a glance
+## What this check cannot see
+It reads public records. It cannot see a reused password, a missing sign-in code or a mailbox someone is already reading, and a good result here says nothing about those. That is the work of day-to-day cybersecurity and a well-kept Microsoft 365 or Google Workspace setup.
+It also does not test your network. If you want to know what an attacker could reach, that is a penetration test, with your permission and a person doing it.
+## Exposure check FAQs
+Q: Is it safe to run this check?
+A: Yes. It reads public DNS records, the same ones any mail server can read when a message arrives. It does not scan your network, sign in to anything or connect to your mail server.
+Q: Does this send any email?
+A: No. Nothing goes to you, your staff or anyone else. The domain goes to Ghosxt's server, which asks public DNS about it and sends the answer back to your browser. The domain and the result are not saved.
+Q: What do SPF, DKIM and DMARC do?
+A: SPF lists the servers that may send mail for a domain. DKIM adds a signature that shows a message was signed with a key the domain published. DMARC ties both to the address people see in the From line, and tells mail servers what to do when neither one matches: nothing, quarantine it or reject it.
+Q: My result says open. How urgent is that?
+A: Put it on this month's list. Open means nothing reliably tells mail servers to turn away a fake that uses your exact address. It does not mean anyone has broken in, and it does not mean someone is doing it today. If customers are already asking about strange emails or invoices from you, treat it as urgent and call.
+Q: Why does it say my DKIM is not proven?
+A: A DKIM key can sit under any name, and DNS has no public list of the names a domain uses. This check tries nine common ones. If your mail service uses a different name, signing can be working and this check will not see it.
+Q: Can I check a domain I do not own?
+A: Yes. The records are public, and mail servers read them all day. It is a fair way to look at a supplier before you trust an invoice. Just remember that a good result does not prove a particular message is real.
+## Find out before a customer does
+Book a free assessment, or call (831) 204-0501. Bring the result with you.
+
 ## https://ghosxt.com/zero-trust-security
 
 Title: Zero Trust Security for Small Business | Ghosxt
