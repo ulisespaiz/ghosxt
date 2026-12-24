@@ -269,7 +269,7 @@ test('stopped: that one stays off, and the next in line does not take its place'
 /* ------ The preview: ?season=<id> ------ */
 
 const PREVIEW = ['localhost', '127.0.0.1', 'a1b2-ghosxt.example.dev', 'preview.ghosxt.com', 'ghosxt.com.example.dev', 'notghosxt.com', 'ghosxtxcom'];
-const LIVE = ['ghosxt.com', 'www.ghosxt.com', 'GHOSXT.com', 'WWW.Ghosxt.Com'];
+const LIVE = ['ghosxt.com', 'www.ghosxt.com', 'GHOSXT.com', 'WWW.Ghosxt.Com', 'ghosxt.com.', 'www.ghosxt.com.'];
 
 test('preview hosts can ask for one entry, or none, on any day', () => {
   for (const host of PREVIEW) {

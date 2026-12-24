@@ -680,7 +680,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const now = visit.now;
         if (visit.saving || /ransomware/.test(visit.path)) return [];
         // The live site ignores ?season=. Every other host is a preview.
-        let asked = /^(www\.)?ghosxt\.com$/i.test(visit.host) ? null : new URLSearchParams(visit.search).get('season');
+        let asked = /^(www\.)?ghosxt\.com\.?$/i.test(visit.host) ? null : new URLSearchParams(visit.search).get('season');
         if (asked !== 'none' && !list.some((entry) => entry && entry.id === asked)) asked = null;
         const taken = [];
         const on = [];
