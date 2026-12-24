@@ -572,3 +572,35 @@ document.addEventListener('DOMContentLoaded', function () {
         document.head.appendChild(script);
     });
 })();
+
+// Live Salinas weather. When it is raining or foggy at home base, weather.js
+// draws it over the page with a Stop button. It never runs with the snow, or
+// after the visitor stopped either one. A clear day or a failed request loads
+// nothing. This block stays below the snow block: by the time its load listener
+// runs, the snow's script tag is already there if the snow is coming.
+(function () {
+    const self = document.currentScript;
+    if (!self || !self.src || !window.fetch) return;
+    if (/ransomware/.test(location.pathname)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    try {
+        if (sessionStorage.getItem('weather') === 'off' || sessionStorage.getItem('snow') === 'off') return;
+    } catch (_) {}
+    const src = self.src.replace(/main(\.min)?\.js/, 'weather$1.js');
+    window.addEventListener('load', () => {
+        if (document.querySelector('script[src*="snow"]')) return;
+        fetch('/api/weather')
+            .then((answer) => (answer.ok ? answer.json() : null))
+            .then((now) => {
+                if (!now || (now.kind !== 'rain' && now.kind !== 'fog')) return;
+                const script = document.createElement('script');
+                script.src = src;
+                script.dataset.kind = now.kind;
+                script.dataset.intensity = now.intensity;
+                script.dataset.label = now.label;
+                document.head.appendChild(script);
+            })
+            .catch(() => {});
+    });
+})();

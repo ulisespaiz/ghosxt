@@ -38,6 +38,12 @@ const CONTENT_TYPES = new Map([
   ["woff2", "font/woff2"],
 ]);
 
+// The Worker's GET routes do not run here. Each gets a fixed, quiet answer so
+// pages that call them load without a 404. One entry per line.
+const API_STUBS = new Map([
+  ["/api/weather", { kind: "none" }],
+]);
+
 const HELP = `Usage: node tools/static-server.mjs [options]
 
 Serves the site the way Cloudflare Workers static assets do for this repo:
@@ -333,6 +339,12 @@ async function handleRequest(ctx, req, res) {
     return textReply(ctx, method, rawPath, res, 400, "Bad Request");
   }
   const search = querySuffix(req.url || "");
+
+  if (API_STUBS.has(p)) {
+    const body = Buffer.from(JSON.stringify(API_STUBS.get(p)), "utf8");
+    const headers = { "Content-Type": "application/json; charset=utf-8", "Content-Length": String(body.length) };
+    return reply(ctx, method, rawPath, res, 200, headers, body);
+  }
 
   const redirect = matchRedirect(ctx.redirects, p);
   if (redirect) {
