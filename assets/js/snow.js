@@ -17,7 +17,7 @@
   const style = document.createElement('style');
   style.textContent = [
     '.snow-sky{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;pointer-events:none;transition:opacity .6s}',
-    '.snow-pile{position:absolute;pointer-events:none;max-width:none;margin:0}',
+    '.snow-pile[hidden]{display:none}.snow-pile{position:absolute;pointer-events:none;max-width:none;margin:0}',
     '.snow-stop{position:fixed;left:16px;bottom:16px;z-index:901;min-height:44px;margin:0;padding:8px 14px;border:1px solid rgba(0,0,0,.2);border-radius:22px;background:#fff;color:#000;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:Roboto,sans-serif;font-size:14px;line-height:1.2;font-weight:500;cursor:pointer;touch-action:manipulation}',
     '.snow-stop:hover{border-color:#b71c1c;color:#b71c1c}',
     '.snow-stop:focus-visible{outline:3px solid #000;outline-offset:2px}',
@@ -239,12 +239,15 @@
     });
   };
 
-  // Runs when a pile is made and again whenever its ledge changes size.
+  // Runs before a pile is added to the page and again when its ledge changes
+  // size. An unplaced canvas would make the page jump for a moment.
   const lay = (pile) => {
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     const css = getComputedStyle(pile.node);
     pile.wide = pile.node.offsetWidth;
-    pile.high = PAD + (pile.text ? pile.node.offsetHeight : Math.min(pile.node.offsetHeight, 40));
+    pile.tall = pile.node.offsetHeight;
+    pile.high = PAD + (pile.text ? pile.tall : Math.min(pile.tall, 40));
+    pile.art.hidden = !pile.wide;
     if (!pile.wide) return;
     if (pile.text) pile.deep = parseFloat(css.fontSize) * 0.13;
     pile.art.width = pile.wide * scale;
@@ -287,7 +290,7 @@
 
   const sizes = 'ResizeObserver' in window && new ResizeObserver((entries) => entries.forEach((entry) => {
     const pile = piles.find((one) => one.node === entry.target);
-    if (pile) lay(pile);
+    if (pile && (pile.wide !== pile.node.offsetWidth || pile.tall !== pile.node.offsetHeight)) lay(pile);
   }));
   const views = 'IntersectionObserver' in window && new IntersectionObserver((entries) => entries.forEach((entry) => {
     const pile = piles.find((one) => one.node === entry.target);
@@ -311,12 +314,12 @@
       ledges: [],
       placed: getComputedStyle(node).position === 'static',
     };
+    lay(pile);
     if (pile.placed) node.style.position = 'relative';
     // Second to last where there is a choice: the badges and the racks style
     // their first and last children differently, and nothing should move.
     node.insertBefore(art, node.children.length > 1 ? node.lastElementChild : null);
     piles.push(pile);
-    // The first size report lays the snow.
     sizes.observe(node);
     views.observe(node);
   };
