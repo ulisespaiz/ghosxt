@@ -611,6 +611,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const SEASONS = [
         // Every December. Day 4, the 26th, is the melt. Adding "year: 2027," would make it that year only.
         { id: 'snow', on: '12-23 to 12-26', slot: 'sky', file: 'snow', dates: { thaw: 4 } },
+        { id: 'new-year', on: '12-31 to 01-01', slot: 'sky', file: 'newyear', dates: { midnight: 2 } },
     ];
 
     // Each slot, and whether what goes in it moves.
