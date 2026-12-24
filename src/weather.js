@@ -1,20 +1,26 @@
 // GET /api/weather: what the sky is doing in Salinas, for assets/js/weather.js.
 // The reading comes from the National Weather Service station at Salinas
-// airport. A GET is always answered 200 and small. Anything unexpected is a bare
-// "none", which shows nothing on the site. A good reading that is neither rain
-// nor fog is "none" with the temperature and the time of the reading, so a
-// working feed can be told from a broken one. No visitor data is used or logged.
+// airport. A GET is always answered 200 and small. Anything unexpected is "none",
+// which shows nothing on the site, with a short fixed code in "why". A good
+// reading that is neither rain nor fog is "none" with the temperature and the
+// time of the reading instead. No visitor data is used or logged.
+//
+// To look at it, fetch it from a page. Typing /api/weather in the address bar
+// shows the site's 404 page: with not_found_handling set (compatibility date
+// 2025-04-01 or later), navigation requests do not reach the Worker.
+// Cloudflare documents the Cache API as having no effect on *.workers.dev
+// previews, so only the in-instance hold applies there.
 
 const FEED = "https://api.weather.gov/stations/KSNS/observations/latest";
 // The feed's rules: say who is asking. sales@ is the address on the contact page.
 const AGENT = "ghosxt.com weather line (sales@ghosxt.com)";
 const HOLD = 600; // seconds between questions to the feed
-const RETRY = 300; // how long a browser keeps a "none" that came from a failure
+const RETRY = 300; // how long a browser keeps an answer that has a "why"
 const STALE = 90 * 60 * 1000;
 const SKEW = 10 * 60 * 1000; // how far ahead of our clock a reading may be
-const TIMEOUT = 3000;
+const TIMEOUT = 6000; // nothing on the page waits for this
 
-const NONE = { kind: "none" };
+const failed = (why) => ({ kind: "none", why });
 
 // One line of weather as { kind, intensity }, or null when it is neither rain
 // nor fog. "inVicinity" means near the airport, not over it.
@@ -66,9 +72,11 @@ function fromWords(text) {
 // Pure: an observation and the time in milliseconds in, the answer out.
 export function readWeather(observation, now) {
   const p = observation && observation.properties;
-  if (!p) return NONE;
+  if (!p) return failed("no-reading");
   const seen = Date.parse(p.timestamp);
-  if (!Number.isFinite(seen) || now - seen > STALE || seen - now > SKEW) return NONE;
+  if (!Number.isFinite(seen)) return failed("no-reading");
+  if (now - seen > STALE) return { ...failed("old-reading"), ageMin: Math.floor((now - seen) / 60000) };
+  if (seen - now > SKEW) return failed("clock");
   const codes = Array.isArray(p.presentWeather) ? p.presentWeather : [];
   // Codes decide when there are any: words are only the fallback.
   const sky = codes.length ? fromCodes(codes) : fromWords(p.textDescription);
@@ -86,26 +94,32 @@ export function readWeather(observation, now) {
   };
 }
 
+// The answer to send: a reading, or "none" with the reason there is not one.
+// Only fixed codes and numbers, never text from the feed.
 async function askFeed() {
+  const signal = AbortSignal.timeout(TIMEOUT);
+  let res;
   try {
-    const res = await fetch(FEED, {
-      headers: { "User-Agent": AGENT, Accept: "application/geo+json" },
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    if (!res.ok) return { body: NONE, failed: true };
-    const body = readWeather(await res.json(), Date.now());
-    // A bare "none" means the reading was stale or not one at all.
-    return { body, failed: body === NONE };
+    res = await fetch(FEED, { headers: { "User-Agent": AGENT, Accept: "application/geo+json" }, signal });
   } catch {
-    return { body: NONE, failed: true };
+    return failed(signal.aborted ? "timeout" : "network");
   }
+  if (!res.ok) return failed("feed-" + res.status);
+  let observation;
+  try {
+    observation = await res.json();
+  } catch (error) {
+    if (signal.aborted) return failed("timeout");
+    return failed(error instanceof SyntaxError ? "not-json" : "network");
+  }
+  return readWeather(observation, Date.now());
 }
 
-function reply({ body, failed }) {
+function reply({ body }) {
   return new Response(JSON.stringify(body), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=" + (failed ? RETRY : HOLD),
+      "Cache-Control": "public, max-age=" + (body.why ? RETRY : HOLD),
       "X-Content-Type-Options": "nosniff",
     },
   });
@@ -136,7 +150,7 @@ async function refresh(key) {
       }
     }
   } catch {}
-  held = { ...(await askFeed()), until: Date.now() + HOLD * 1000 };
+  held = { body: await askFeed(), until: Date.now() + HOLD * 1000 };
   try {
     if (cache) {
       await cache.put(key, new Response(JSON.stringify(held), { headers: { "Cache-Control": "max-age=" + HOLD } }));

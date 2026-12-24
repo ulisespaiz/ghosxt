@@ -87,8 +87,8 @@ test('a temperature that is not in degC is left out', () => {
   assert.equal(out.label, 'Fog in Salinas');
 });
 
-test('a time in the future beyond clock skew is a bare none', () => {
-  assert.deepEqual(readWeather(sample('Fog', [], { timestamp: '2026-12-24T07:30:00+00:00' }), NOW), { kind: 'none' });
+test('a time in the future beyond clock skew says clock', () => {
+  assert.deepEqual(readWeather(sample('Fog', [], { timestamp: '2026-12-24T07:30:00+00:00' }), NOW), { kind: 'none', why: 'clock' });
   assert.equal(seen(sample('Fog', [], { timestamp: '2026-12-24T07:05:00+00:00' })), 'fog/moderate');
 });
 
@@ -105,9 +105,25 @@ test('a missing temperature leaves the number off', () => {
 test('a reading more than 90 minutes old, or with no time, is none', () => {
   assert.equal(seen(sample('Fog', [], { timestamp: '2026-12-24T05:29:00+00:00' })), 'none');
   assert.equal(seen(sample('Fog', [], { timestamp: '2026-12-24T05:31:00+00:00' })), 'fog/moderate');
-  assert.equal(seen(sample('Fog', [], { timestamp: null })), 'none');
-  assert.equal(seen({}), 'none');
-  assert.equal(seen(null), 'none');
+});
+
+test('an old reading says how old, in whole minutes', () => {
+  const out = readWeather(sample('Fog', [], { timestamp: '2026-12-24T05:00:30+00:00' }), NOW);
+  assert.deepEqual(out, { kind: 'none', why: 'old-reading', ageMin: 119 });
+});
+
+test('no properties or no usable time is no-reading', () => {
+  const bad = [null, {}, { properties: null }, sample('Fog', [], { timestamp: null }), sample('Fog', [], { timestamp: 'soon' })];
+  for (const observation of bad) assert.deepEqual(readWeather(observation, NOW), { kind: 'none', why: 'no-reading' });
+});
+
+test('an ordinary live shape is read, with or without a temperature', () => {
+  const live = (value) => ({ properties: {
+    timestamp: '2026-12-24T06:53:00+00:00', textDescription: 'Cloudy', presentWeather: [],
+    temperature: { unitCode: 'wmoUnit:degC', value, qualityControl: value === null ? 'Z' : 'V' },
+  } });
+  assert.deepEqual(readWeather(live(9.4), NOW), { kind: 'none', tempF: 49, observedAt: '2026-12-24T06:53:00+00:00' });
+  assert.deepEqual(readWeather(live(null), NOW), { kind: 'none', tempF: null, observedAt: '2026-12-24T06:53:00+00:00' });
 });
 
 /* ------ the route ------ */
@@ -148,28 +164,45 @@ test('another copy of the Worker takes the answer from the edge cache', async (t
   assert.equal(feed.mock.callCount(), 1);
 });
 
+const hang = (signal) => new Promise((_, reject) => {
+  const alive = setTimeout(() => {}, 20000);
+  signal.addEventListener('abort', () => { clearTimeout(alive); reject(signal.reason); });
+});
 const failures = [
-  ['upstream 500', async () => new Response('no', { status: 500 })],
-  ['malformed JSON', async () => new Response('<html>busy</html>')],
-  ['network error', async () => { throw new TypeError('fetch failed'); }],
-  ['upstream timeout', (url, { signal }) => new Promise((_, reject) => {
-    const alive = setTimeout(() => {}, 10000);
-    signal.addEventListener('abort', () => { clearTimeout(alive); reject(signal.reason); });
-  })],
+  ['upstream 500', 'feed-500', async () => new Response('no', { status: 500 })],
+  ['upstream 403', 'feed-403', async () => new Response('no', { status: 403 })],
+  ['malformed JSON', 'not-json', async () => new Response('<html>busy</html>')],
+  ['network error', 'network', async () => { throw new TypeError('fetch failed: secret detail'); }],
+  ['a body that breaks off', 'network', async () => ({ ok: true, json: async () => { throw new TypeError('terminated'); } })],
+  ['JSON with no reading', 'no-reading', async () => Response.json({ title: 'Not Found' })],
+  ['upstream timeout', 'timeout', (url, { signal }) => hang(signal)],
+  ['a body that never ends', 'timeout', async (url, { signal }) => ({ ok: true, json: () => hang(signal) })],
 ];
-for (const [name, answer] of failures) {
-  test(name + ' gives a 200 none, held so the feed is not asked again', async (t) => {
+for (const [name, why, answer] of failures) {
+  test(name + ' gives a 200 none saying ' + why + ', held so the feed is not asked again', async (t) => {
     const feed = upstream(t, answer);
-    const started = Date.now();
     const res = await ask();
-    assert.ok(Date.now() - started < 4500);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('Cache-Control'), 'public, max-age=300');
-    assert.deepEqual(await res.json(), { kind: 'none' });
+    assert.deepEqual(await res.json(), { kind: 'none', why });
     await ask();
     assert.equal(feed.mock.callCount(), 1);
   });
 }
+
+test('the feed gets six seconds', async (t) => {
+  const limit = t.mock.method(AbortSignal, 'timeout');
+  upstream(t, async () => fresh());
+  await ask();
+  assert.equal(limit.mock.calls[0].arguments[0], 6000);
+});
+
+test('a good reading with nothing to show is held like any good answer', async (t) => {
+  upstream(t, async () => Response.json({ properties: { timestamp: new Date().toISOString(), textDescription: 'Clear', presentWeather: [] } }));
+  const res = await ask();
+  assert.equal(res.headers.get('Cache-Control'), 'public, max-age=600');
+  assert.equal('why' in (await res.json()), false);
+});
 
 test('20 cold calls at once ask the feed once', async (t) => {
   const feed = upstream(t, () => new Promise((done) => setTimeout(() => done(fresh()), 50)));
