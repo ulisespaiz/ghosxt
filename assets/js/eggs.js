@@ -466,7 +466,7 @@
   const CSS = [
     'body{--gx-bottom:24px}',
     // While the ghost is out, its spot in the footer is empty.
-    '.footer-brand img{visibility:hidden}',
+    '.footer-brand img,.footer-brand .snow-hat{visibility:hidden}',
     '.gx-card,.gx-pill{box-sizing:border-box;background:#fff;color:#000;border:1px solid rgba(0,0,0,.14);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.22);font-family:Roboto,sans-serif;font-size:16px;line-height:1.5;font-weight:400;text-align:left}',
     '.gx-card{position:fixed;right:24px;bottom:var(--gx-bottom);z-index:100001;width:370px;padding:54px 20px 14px;border-left:4px solid #b71c1c;animation:gx-rise .35s ease-out}',
     '.gx-card:focus,.gx-card:focus-visible{outline:none;border-radius:12px}',
@@ -570,6 +570,8 @@
     svg.appendChild(lids);
     bob.appendChild(el('img', '', { src: LOGO, alt: '', width: '96', height: '96' }));
     bob.appendChild(svg);
+    // Set by snow.js over the holidays.
+    if (window.ghosxtHat) bob.appendChild(window.ghosxtHat());
     ghost.appendChild(bob);
 
     const look = (x, y) => whites.forEach((mover) => {
@@ -899,6 +901,10 @@
   ];
 
   const WORDS = {
+    // Not a word anyone types: the Christmas Day gift on the home page asks for it.
+    gift(card, open) {
+      card.say('Merry Christmas.', "I wrapped you a tested backup. Some assembly required: restore one real file and make sure it opens.", [['What else?', open]], true);
+    },
     phish(card, open) {
       const mail = el('div', 'gx-mail', { role: 'group', 'aria-label': 'Practice email' });
       let left = 3;

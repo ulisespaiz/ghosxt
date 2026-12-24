@@ -469,6 +469,9 @@ document.addEventListener('DOMContentLoaded', function () {
         document.head.appendChild(script);
     };
 
+    // The Christmas gift in snow.js asks for the ghost this way.
+    document.addEventListener('ghosxt:gift', () => summon('gift'));
+
     document.addEventListener('keydown', (e) => {
         if (!e.key || e.key === 'Shift' || e.repeat || e.isComposing) return;
         const field = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
@@ -502,6 +505,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const move = (ghost, frames, ms) => {
         if (calm.matches || !ghost.animate || (moving && moving.playState === 'running')) return;
         moving = ghost.animate(frames, ms);
+        // The holiday hat snow.js lays over the ghost rides along.
+        const hat = ghost.parentNode.querySelector('.snow-hat');
+        if (hat) hat.animate(frames, ms);
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -550,14 +556,16 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // Let it snow for the holidays. The snow is in snow.js, fetched from this
-// folder with this file's ?v= stamp once the page has loaded, and only between
-// these two dates by the visitor's own calendar. After the second one nothing
-// loads, so there is nothing to take down. For another year, change the dates.
+// folder with this file's ?v= stamp once the page has loaded, and only inside
+// these dates by the visitor's own calendar: the first is when it starts, the
+// second when the flakes stop and the piles begin to melt, the third when it is
+// all gone. After that nothing loads, so there is nothing to take down. For
+// another year, change the dates.
 (function () {
-    const SNOW = [new Date(2026, 11, 23), new Date(2026, 11, 26)];
+    const SNOW = [new Date(2026, 11, 23), new Date(2026, 11, 26), new Date(2026, 11, 27)];
     const self = document.currentScript;
     const now = new Date();
-    if (now < SNOW[0] || now >= SNOW[1] || !self || !self.src) return;
+    if (now < SNOW[0] || now >= SNOW[2] || !self || !self.src) return;
     if (/ransomware/.test(location.pathname)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (navigator.connection && navigator.connection.saveData) return;
@@ -568,7 +576,8 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('load', () => {
         const script = document.createElement('script');
         script.src = src;
-        script.dataset.until = SNOW[1].getTime();
+        script.dataset.thaw = SNOW[1].getTime();
+        script.dataset.until = SNOW[2].getTime();
         document.head.appendChild(script);
     });
 })();
