@@ -548,3 +548,27 @@ document.addEventListener('DOMContentLoaded', function () {
         'font:14px Roboto,sans-serif'
     );
 })();
+
+// Let it snow for the holidays. The snow is in snow.js, fetched from this
+// folder with this file's ?v= stamp once the page has loaded, and only between
+// these two dates by the visitor's own calendar. After the second one nothing
+// loads, so there is nothing to take down. For another year, change the dates.
+(function () {
+    const SNOW = [new Date(2026, 11, 23), new Date(2026, 11, 26)];
+    const self = document.currentScript;
+    const now = new Date();
+    if (now < SNOW[0] || now >= SNOW[1] || !self || !self.src) return;
+    if (/ransomware/.test(location.pathname)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    try {
+        if (sessionStorage.getItem('snow') === 'off') return;
+    } catch (_) {}
+    const src = self.src.replace(/main(\.min)?\.js/, 'snow$1.js');
+    window.addEventListener('load', () => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.dataset.until = SNOW[1].getTime();
+        document.head.appendChild(script);
+    });
+})();
