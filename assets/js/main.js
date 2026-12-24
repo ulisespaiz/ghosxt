@@ -555,29 +555,203 @@ document.addEventListener('DOMContentLoaded', function () {
     );
 })();
 
-// Let it snow for the holidays. The snow is in snow.js, fetched from this
-// folder with this file's ?v= stamp once the page has loaded, and only inside
-// these dates by the visitor's own calendar: the first is when it starts, the
-// second when the flakes stop and the piles begin to melt, the third when it is
-// all gone. After that nothing loads, so there is nothing to take down. For
-// another year, change the dates.
+// ------ The season calendar: what the site puts on for a holiday, and when.
+//
+// HOW TO ADD A HOLIDAY
+// 1. Write the effect as its own file next to this one, for example
+//    assets/js/fireworks.js. It gets the values from its line below through
+//    document.currentScript.dataset, plus "until", the moment it is over. It
+//    has to take itself down at that moment, because a tab can stay open past
+//    midnight, and build everything before it adds anything to the page. A
+//    Stop button saves the choice with sessionStorage.setItem('<id>', 'off').
+// 2. Add one line to SEASONS below. For New Year's Eve and New Year's Day:
+//      { id: 'new-year', on: '12-31 to 01-01', slot: 'sky', file: 'fireworks' },
+// 3. Run python3 scripts/minify.py, then node --test audit/tests/*.mjs. The
+//    test finds a missing comma, a misspelled date or a missing file.
+// 4. Look at it on a preview address with ?season=new-year at the end.
+//    ?season=none shows the page with nothing on. ghosxt.com ignores both.
+//
+// WHAT GOES IN A LINE
+//   id     its name, one word, used once
+//   on     when, every year, by the visitor's own clock, last day included:
+//            '12-31'                    one day, month first
+//            '12-23 to 12-26'           several days, may cross New Year
+//            'all of October'           a whole month
+//            'second Tuesday'           every month, first to fourth
+//            'first Thursday of May'    once a year
+//   days   how many days it stays, for a rule that names one day. 'second
+//          Tuesday' with days: 4 is that Tuesday and the three days after.
+//   year   only the run that starts in this year. Leave it out for every year.
+//   slot   'sky' draws over the page, 'banner' is a line of text at the top.
+//          One per slot at a time: if two match, the first in the list wins.
+//   file   the effect's file name, without .js
+//   data   fixed values for the effect
+//   dates  days the effect has to know, counted from its first day as day 1.
+//          They arrive as the time that day begins.
+//
+// Every effect gets the same manners from here: nothing on pages about
+// ransomware or for visitors who are saving data, nothing that moves for
+// visitors who prefer reduced motion, and what was stopped stays off until the
+// tab is closed. A bad line, a missing file or a broken effect is skipped, and
+// the page carries on without it.
+//
+// Other code can ask what is on right now: window.ghosxtSeason('sky') gives
+// the id ('snow') or null. It answers from the moment this file has run, before
+// the effect itself has loaded, and turns null when the visitor stops it, when
+// it is over or when its file does not load.
 (function () {
-    const SNOW = [new Date(2026, 11, 23), new Date(2026, 11, 26), new Date(2026, 11, 27)];
+    // audit/tests/calendar.test.mjs cuts out and runs what is between these two marks.
+    // CALENDAR BEGINS
+    const SEASONS = [
+        // Day 4, the 26th, is the melt. To bring the snow back every December, take out "year: 2026,".
+        { id: 'snow', on: '12-23 to 12-26', year: 2026, slot: 'sky', file: 'snow', dates: { thaw: 4 } },
+    ];
+
+    // Each slot, and whether what goes in it moves.
+    const MOVES = { sky: true, banner: false };
+    const NTH = ['first', 'second', 'third', 'fourth'];
+    const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    const DATES = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?: to (0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))?$/;
+
+    // Midnight so many days after a date. Counts days, not hours: two days a
+    // year do not have 24.
+    const plus = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + Number(days));
+
+    // The run of an entry that starts in this month: [start, end], where the
+    // end is the first moment it is over. Null when none does.
+    const runIn = (entry, year, month) => {
+        if (entry.year && Number(entry.year) !== year) return null;
+        const rule = String(entry.on).toLowerCase();
+        const [, fromMonth, fromDay, toMonth, toDay] = rule.match(DATES) || [];
+        const [, whole] = rule.match(/^all of (\w+)$/) || [];
+        const [, nth, weekday, only] = rule.match(/^(\w+) (\w+?)(?: of (\w+))?$/) || [];
+        const days = entry.days === undefined ? 1 : entry.days;
+        let start;
+        let end;
+        if (fromMonth) {
+            if (fromMonth - 1 !== month) return null;
+            start = new Date(year, month, fromDay);
+            // February 29 in a year without one is March 1. Those never start.
+            if (!toMonth && start.getMonth() !== month) return null;
+            const nextYear = toMonth + toDay < fromMonth + fromDay ? 1 : 0;
+            end = toMonth
+                ? new Date(Math.min(new Date(year + nextYear, toMonth - 1, Number(toDay) + 1), new Date(year + nextYear, toMonth, 1)))
+                : plus(start, days);
+        } else if (whole) {
+            if (MONTHS.indexOf(whole) !== month) return null;
+            start = new Date(year, month, 1);
+            end = new Date(year, month + 1, 1);
+        } else {
+            const week = NTH.indexOf(nth);
+            const wanted = WEEKDAYS.indexOf(weekday);
+            if (week < 0 || wanted < 0 || (only && MONTHS.indexOf(only) !== month)) return null;
+            start = new Date(year, month, 1);
+            start = plus(start, (wanted - start.getDay() + 7) % 7 + 7 * week);
+            end = plus(start, days);
+        }
+        // Nothing seasonal lasts three months. This catches an end typed before
+        // its start, which would otherwise run nearly all year.
+        return end > start && end - start < 90 * 864e5 ? [start, end] : null;
+    };
+
+    // The first run that passes the test, looking month by month.
+    const findRun = (entry, year, month, step, months, test) => {
+        for (let i = 0; i < months; i += 1) {
+            const first = new Date(year, month + i * step, 1);
+            const run = runIn(entry, first.getFullYear(), first.getMonth());
+            if (run && test(run)) return run;
+        }
+        return null;
+    };
+
+    // What is on at this moment, on this page, for this visitor. Touches
+    // nothing outside itself.
+    const whatsOn = (list, visit) => {
+        const now = visit.now;
+        if (visit.saving || /ransomware/.test(visit.path)) return [];
+        let asked = /^(localhost|127\.0\.0\.1|.+\.workers\.dev)$/.test(visit.host) && new URLSearchParams(visit.search).get('season');
+        if (asked !== 'none' && !list.some((entry) => entry && entry.id === asked)) asked = null;
+        const taken = [];
+        const on = [];
+        list.forEach((entry) => {
+            if (!entry || !entry.id || !entry.file || typeof MOVES[entry.slot] !== 'boolean') return;
+            if (taken.includes(entry.slot) || (asked && asked !== entry.id)) return;
+            let run;
+            if (asked) {
+                // Any real run, moved so that today is its first day. Eight
+                // years always hold a February 29, also around 2100.
+                run = findRun(entry, Number(entry.year) || now.getFullYear(), 0, 1, 97, () => true);
+                const today = plus(now, 0);
+                if (run) run = [today, plus(today, Math.round((run[1] - run[0]) / 864e5))];
+            } else {
+                run = findRun(entry, now.getFullYear(), now.getMonth(), -1, 4, (one) => now >= one[0] && now < one[1]);
+            }
+            if (!run) return;
+            // Its slot is taken even if this visitor does not get to see it:
+            // who stops one effect should not be handed the next.
+            taken.push(entry.slot);
+            if ((visit.calm && MOVES[entry.slot]) || visit.stopped(entry.id)) return;
+            const data = Object.assign({}, entry.data);
+            Object.keys(entry.dates || {}).forEach((name) => {
+                data[name] = plus(run[0], entry.dates[name] - 1).getTime();
+            });
+            on.push({ id: entry.id, slot: entry.slot, file: entry.file, until: run[1].getTime(), data: data });
+        });
+        return on;
+    };
+    // CALENDAR ENDS
+
     const self = document.currentScript;
-    const now = new Date();
-    if (now < SNOW[0] || now >= SNOW[2] || !self || !self.src) return;
-    if (/ransomware/.test(location.pathname)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (navigator.connection && navigator.connection.saveData) return;
+    let on = [];
+    const stopped = (id) => {
+        try {
+            return sessionStorage.getItem(id) === 'off';
+        } catch (_) {
+            return false;
+        }
+    };
+    window.ghosxtSeason = (slot) => {
+        const entry = on.find((one) => one.slot === slot && Date.now() < one.until && !stopped(one.id));
+        return entry ? entry.id : null;
+    };
+
+    if (!self || !self.src) return;
     try {
-        if (sessionStorage.getItem('snow') === 'off') return;
+        on = whatsOn(SEASONS, {
+            now: new Date(),
+            path: location.pathname,
+            host: location.hostname,
+            search: location.search,
+            calm: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            saving: !!(navigator.connection && navigator.connection.saveData),
+            stopped: stopped,
+        });
     } catch (_) {}
-    const src = self.src.replace(/main(\.min)?\.js/, 'snow$1.js');
-    window.addEventListener('load', () => {
+
+    // The file comes from this folder with this file's ?v= stamp, once the page
+    // has loaded.
+    const start = (entry) => {
         const script = document.createElement('script');
-        script.src = src;
-        script.dataset.thaw = SNOW[1].getTime();
-        script.dataset.until = SNOW[2].getTime();
+        const drop = () => {
+            on = on.filter((one) => one !== entry);
+        };
+        script.src = self.src.replace(/main(\.min)?\.js/, entry.file + '$1.js');
+        try {
+            Object.assign(script.dataset, entry.data, { until: entry.until });
+        } catch (_) {
+            // A name in "data" that cannot be an attribute.
+            drop();
+            return;
+        }
+        script.addEventListener('error', drop);
+        // An effect that breaks leaves a note in the console, not an error.
+        window.addEventListener('error', (e) => {
+            if (e.filename !== script.src) return;
+            e.preventDefault();
+            console.warn('Season effect "' + entry.id + '": ' + e.message);
+        });
         document.head.appendChild(script);
-    });
+    };
+    if (on.length) window.addEventListener('load', () => on.forEach(start));
 })();
