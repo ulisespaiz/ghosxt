@@ -88,6 +88,21 @@ test('the snow comes back each year once "year" is taken out', () => {
   ]);
 });
 
+test('nothing is on at the moment the screenshot job freezes the clock', () => {
+  const tool = fs.readFileSync(new URL('../tools/screenshots.mjs', import.meta.url), 'utf8');
+  const [, text] = tool.match(/const CLOCK_START_MS = Date\.parse\('([^']+)'\)/) || [];
+  const frozen = Date.parse(text);
+  assert.ok(frozen, 'CLOCK_START_MS = Date.parse(\'...\') was not found in audit/tools/screenshots.mjs. If it was rewritten, update this test to read it.');
+  // A day either side, because the runner's time zone decides what day it is.
+  for (const entry of SEASONS) {
+    for (let hour = -24; hour <= 24; hour += 1) {
+      const on = whatsOn([entry], { ...visit('2026-03-03', { host: '127.0.0.1' }), now: new Date(frozen + hour * 36e5) });
+      assert.equal(on.length, 0, 'The "' + entry.id + '" entry is on within a day of ' + text + ', the date every CI screenshot is taken at, so it would show up in all of them. '
+        + 'Change CLOCK_START_MS in audit/tools/screenshots.mjs to a date when nothing in SEASONS (assets/js/main.js) is on, then run this test again.');
+    }
+  }
+});
+
 /* ------ Date rules ------ */
 
 test('a fixed day', () => {

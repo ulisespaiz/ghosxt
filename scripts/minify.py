@@ -19,16 +19,34 @@ smaller *uncompressed* payload (parse time + a smaller compressed transfer).
 
 import os
 import re
+import shutil
+import subprocess
 import sys
 import glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+# rjsmin only strips whitespace, so it would pass a typo straight into the file
+# the pages load. Node reads each source first. It comes in through stdin as
+# commonjs because the pages load classic scripts: given the path, node would
+# also accept a module, and an `export` breaks a classic script.
+def syntax_error(node, path, src):
+    run = subprocess.run([node, "--check", "--input-type=commonjs", "-"], input=src,
+                         capture_output=True, encoding="utf-8")
+    if run.returncode == 0:
+        return None
+    return run.stderr.replace("[stdin]", os.path.relpath(path, ROOT)).strip()
+
+
 def minify_assets():
     import rcssmin
     import rjsmin
     total_src = total_min = 0
+    refused = 0
+    node = shutil.which("node")
+    if not node:
+        print("warning: node is not on PATH, so the JS was not checked for syntax errors")
     for path in glob.glob(os.path.join(ROOT, "assets/css/*.css")):
         if path.endswith(".min.css"):
             continue
@@ -40,12 +58,18 @@ def minify_assets():
         if path.endswith(".min.js"):
             continue
         src = open(path, encoding="utf-8").read()
+        error = node and syntax_error(node, path, src)
+        if error:
+            refused += 1
+            print(f"NOT minified, syntax error in {os.path.relpath(path, ROOT)}:\n{error}")
+            continue
         out = rjsmin.jsmin(src)
         open(path[:-3] + ".min.js", "w", encoding="utf-8").write(out)
         total_src += len(src); total_min += len(out)
     if total_src:
         print(f"minified assets: {total_src} -> {total_min} bytes "
               f"({100 - round(total_min / total_src * 100)}% smaller uncompressed)")
+    return refused
 
 
 # Rewrite `assets/css/foo.css` -> `assets/css/foo.min.css` (same for .js), but
@@ -94,7 +118,7 @@ def stamp_refs(version):
 
 
 if __name__ == "__main__":
-    minify_assets()
+    refused = minify_assets()
     if "--refs" in sys.argv:
         rewrite_refs(check_only=False)
     elif "--check" in sys.argv:
@@ -102,3 +126,5 @@ if __name__ == "__main__":
     for arg in sys.argv[1:]:
         if arg == "--stamp" or arg.startswith("--stamp="):
             stamp_refs(arg.partition("=")[2])
+    if refused:
+        sys.exit(1)

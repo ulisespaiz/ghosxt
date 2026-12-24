@@ -592,8 +592,9 @@ document.addEventListener('DOMContentLoaded', function () {
 // Every effect gets the same manners from here: nothing on pages about
 // ransomware or for visitors who are saving data, nothing that moves for
 // visitors who prefer reduced motion, and what was stopped stays off until the
-// tab is closed. A bad line, a missing file or a broken effect is skipped, and
-// the page carries on without it.
+// tab is closed. A bad line or a missing file is skipped, and the page carries
+// on without it. An effect that throws shows as one ordinary error in the
+// console, so tests can see it. Nothing else on the page changes.
 //
 // Other code can ask what is on right now: window.ghosxtSeason('sky') gives
 // the id ('snow') or null. It answers from the moment this file has run, before
@@ -745,12 +746,6 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         script.addEventListener('error', drop);
-        // An effect that breaks leaves a note in the console, not an error.
-        window.addEventListener('error', (e) => {
-            if (e.filename !== script.src) return;
-            e.preventDefault();
-            console.warn('Season effect "' + entry.id + '": ' + e.message);
-        });
         document.head.appendChild(script);
     };
     if (on.length) window.addEventListener('load', () => on.forEach(start));
