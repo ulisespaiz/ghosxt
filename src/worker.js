@@ -30,6 +30,8 @@ const MAX_FIELD_LENGTH = {
   search_query: 500,
 };
 
+import { handleWeather } from "./weather.js";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function jsonResponse(status, body) {
@@ -364,13 +366,16 @@ async function handleTrack(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
     }
     if (url.pathname === "/api/track") {
       return handleTrack(request, env);
+    }
+    if (url.pathname === "/api/weather") {
+      return handleWeather(request, ctx);
     }
     return env.ASSETS.fetch(request);
   },
