@@ -1,6 +1,7 @@
 /* Tests for the season calendar at the end of assets/js/main.js.
 
      node --test audit/tests/*.mjs
+     TZ=Europe/London node --test audit/tests/*.mjs   (any other time zone)
 
    main.js is a classic script with no exports. The first half of these tests
    cuts out the part between the two CALENDAR marks, which touches no page, and
@@ -8,10 +9,13 @@
    a stand-in page and looks at which script it adds. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
 
-process.env.TZ = 'America/Los_Angeles';
+const HOME = process.env.TZ || 'America/Los_Angeles';
+process.env.TZ = HOME;
 
 const JS = new URL('../../assets/js/', import.meta.url);
 const read = (name) => fs.readFileSync(new URL(name, JS), 'utf8');
@@ -57,9 +61,11 @@ test('the snow: every hour from December 2026 to January 2029', () => {
   const first = new Date(2026, 11, 23).getTime();
   const thaw = new Date(2026, 11, 26).getTime();
   const gone = new Date(2026, 11, 27).getTime();
+  const from = new Date(2026, 11, 1).getTime();
+  const to = new Date(2029, 1, 1).getTime();
   let hours = 0;
   let on = 0;
-  for (let t = new Date(2026, 11, 1).getTime(); t < new Date(2029, 1, 1).getTime(); t += 36e5) {
+  for (let t = from; t < to; t += 36e5) {
     const [entry] = whatsOn(snow, { ...visit('2026-12-01'), now: new Date(t) });
     assert.equal(!!entry, t >= first && t < gone, new Date(t).toString());
     if (entry) {
@@ -69,8 +75,10 @@ test('the snow: every hour from December 2026 to January 2029', () => {
     }
     hours += 1;
   }
-  assert.equal(on, 96);
-  assert.equal(hours, 793 * 24);
+  assert.equal(on, (gone - first) / 36e5);
+  // 793 days, give or take the hour a zone can gain or lose between the two ends.
+  assert.equal(hours, Math.ceil((to - from) / 36e5));
+  assert.ok(Math.abs(hours - 793 * 24) <= 1);
 });
 
 test('the snow: on at the first second, off after the last one', () => {
@@ -180,8 +188,55 @@ test('the visitor\'s own clock decides', () => {
       assert.deepEqual(['2026-12-22T23:59', '2026-12-23T00:00', '2026-12-26T23:59', '2026-12-27T00:00'].map((now) => ids(SEASONS, now).includes('snow')), [false, true, true, false], zone);
     }
   } finally {
-    process.env.TZ = 'America/Los_Angeles';
+    process.env.TZ = HOME;
   }
+});
+
+test('a day without a midnight starts at 01:00', () => {
+  try {
+    process.env.TZ = 'America/Havana';
+    // Cuba's clocks went from 00:00 to 01:00 on this day.
+    const one = new Date(2013, 2, 10, 1).getTime();
+    assert.equal(new Date(one - 1).getDate(), 9, 'this day has no midnight');
+    const entry = sample({ on: '03-10', dates: { mark: 1 } });
+    assert.deepEqual(whatsOn([entry], { ...visit('2013-03-10'), now: new Date(one - 1) }), []);
+    const [first] = whatsOn([entry], { ...visit('2013-03-10'), now: new Date(one) });
+    assert.deepEqual([first.data.mark, first.until], [one, new Date(2013, 2, 11).getTime()]);
+    // A run that ends the day before is over at that same moment.
+    const [before] = whatsOn([sample({ on: '03-09' })], { ...visit('2013-03-10'), now: new Date(one - 1) });
+    assert.equal(before.until, one);
+  } finally {
+    process.env.TZ = HOME;
+  }
+});
+
+test('long runs are seen on their last day, and a run of 90 days is refused', () => {
+  const last = (on, days, date) => {
+    const entry = sample({ on, days });
+    assert.deepEqual(daysOn(entry, date, date), [date], on);
+    const next = at(date);
+    next.setDate(next.getDate() + 1);
+    assert.deepEqual(daysOn(entry, day(next), day(next)), [], on);
+  };
+  last('12-01 to 01-30', undefined, '2027-01-30'); // 61 days
+  last('01-01 to 03-30', undefined, '2027-03-30'); // 89 days
+  last('01-31 to 04-29', undefined, '2027-04-29'); // 89 days, three months back
+  assert.deepEqual(daysOn(sample({ on: '09-01', days: 90 }), '2027-08-31', '2027-12-31'), []);
+});
+
+test('a range that starts and ends on the same day', () => {
+  assert.deepEqual(daysOn(sample({ on: '12-25 to 12-25' }), '2026-01-01', '2027-12-31'), ['2026-12-25', '2027-12-25']);
+});
+
+test('extra spaces in a rule do no harm', () => {
+  for (const [on, date] of [[' 12-31 ', '2026-12-31'], ['12-23  to 12-26', '2026-12-26'], ['second  Tuesday ', '2026-12-08'], ['all of  October', '2026-10-31']]) {
+    assert.deepEqual(daysOn(sample({ on }), date, date), [date], on);
+  }
+});
+
+test('the effect gets its fixed values', () => {
+  const [entry] = whatsOn([sample({ on: '12-31', data: { words: 'hi' }, dates: { next: 2 } })], visit('2026-12-31'));
+  assert.deepEqual(entry.data, { words: 'hi', next: +new Date(2027, 0, 1) });
 });
 
 /* ------ Slots and guards ------ */
@@ -213,8 +268,8 @@ test('stopped: that one stays off, and the next in line does not take its place'
 
 /* ------ The preview: ?season=<id> ------ */
 
-const PREVIEW = ['localhost', '127.0.0.1', 'ghosxt.example.workers.dev', 'a1b2-ghosxt.example.workers.dev'];
-const LIVE = ['ghosxt.com', 'www.ghosxt.com', 'workers.dev.ghosxt.com', 'localhost.example.com', 'notworkers.dev', ''];
+const PREVIEW = ['localhost', '127.0.0.1', 'a1b2-ghosxt.example.dev', 'preview.ghosxt.com', 'ghosxt.com.example.dev', 'notghosxt.com', 'ghosxtxcom'];
+const LIVE = ['ghosxt.com', 'www.ghosxt.com', 'GHOSXT.com', 'WWW.Ghosxt.Com'];
 
 test('preview hosts can ask for one entry, or none, on any day', () => {
   for (const host of PREVIEW) {
@@ -243,8 +298,20 @@ test('a preview is the first day, and keeps its length', () => {
     const midnight = (plus) => +new Date(at(now).getFullYear(), at(now).getMonth(), at(now).getDate() + plus);
     assert.deepEqual([entry.data.thaw, entry.until], [midnight(3), midnight(4)], now);
   }
+  // 31 days, one of them an hour short where the clocks change in March.
+  const [march] = whatsOn([sample({ on: 'all of March' })], visit('2026-07-04', { host: 'localhost', search: '?season=sample' }));
+  assert.equal(march.until, +new Date(2026, 6, 35));
   const [leap] = whatsOn([sample({ on: '02-29' })], visit('2026-07-04', { host: 'localhost', search: '?season=sample' }));
   assert.equal(leap.until, +at('2026-07-05T00:00'));
+});
+
+test('an effect is told when it is a preview, and only then', () => {
+  const [asked] = whatsOn(SEASONS, visit('2026-12-24', { host: 'localhost', search: '?season=snow' }));
+  assert.equal(asked.data.preview, 1);
+  for (const more of [{ host: 'localhost' }, { host: 'localhost', search: '?season=nope' }, { search: '?season=snow' }]) {
+    const [entry] = whatsOn(SEASONS, visit('2026-12-24', more));
+    assert.equal('preview' in entry.data, false);
+  }
 });
 
 test('the guards still apply to a preview', () => {
@@ -267,6 +334,9 @@ const BAD = [
   sample({ on: 'all of Octember' }), sample({ on: 'October' }),
   sample({ on: 'second Teusday' }), sample({ on: 'sixth Tuesday' }), sample({ on: 'second Tuesday of Mai' }),
   sample({ on: '12-31', days: 0 }), sample({ on: '12-31', days: -3 }), sample({ on: '12-31', days: 'four' }), sample({ on: '12-31', days: 4000 }),
+  sample({ on: '12-31', days: 1.5 }), sample({ on: '12-31', days: '' }), sample({ on: '12-31', days: null }),
+  sample({ on: '12-31', dates: { thaw: 'four' } }), sample({ on: '12-31', dates: { thaw: 0 } }), sample({ on: '12-31', dates: { thaw: 1.5 } }),
+  sample({ on: '12-31', dates: { good: 1, thaw: undefined } }),
   sample({ on: '12-31', year: 'soon' }), sample({ on: '12-31', slot: 'floor' }), sample({ on: '12-31', slot: undefined }),
   sample({ on: '12-31', slot: 'toString' }), sample({ on: '12-31', file: undefined }), sample({ on: '12-31', id: undefined }),
 ];
@@ -300,6 +370,7 @@ const visitPage = (file, now, more = {}) => {
   const onLoad = [];
   const RealDate = Date;
   const clock = { now: +at(now) };
+  const listeners = [];
   class FakeDate extends RealDate {
     constructor(...args) { super(...(args.length ? args : [clock.now])); }
     static now() { return clock.now; }
@@ -321,17 +392,30 @@ const visitPage = (file, now, more = {}) => {
     addEventListener: (type, fn) => type === 'load' && onLoad.push(fn),
     document: {
       readyState: 'loading',
-      currentScript: { src: 'https://ghosxt.com/assets/js/' + file + '?v=2026-12-24a' },
+      currentScript: more.noScript ? null : { src: 'https://ghosxt.com/assets/js/' + file + '?v=2026-12-24a' },
       addEventListener() {},
-      createElement: () => ({ dataset: {}, addEventListener() {} }),
+      // A browser refuses the same names in dataset.
+      createElement: () => ({
+        dataset: new Proxy({}, {
+          set(data, name, value) {
+            if (/-[a-z]/.test(name)) throw new SyntaxError(name + ' is not a valid name');
+            data[name] = String(value);
+            return true;
+          },
+        }),
+        addEventListener: (type, fn) => type === 'error' && listeners.push(fn),
+      }),
       head: { appendChild: (node) => added.push(node) },
     },
   };
   page.window = page;
-  vm.runInNewContext(read(file), page);
+  Object.assign(page, more.page);
+  const list = /const SEASONS ?= ?\[/;
+  assert.match(read(file), list);
+  vm.runInNewContext(read(file).replace(list, (start) => start + (more.lines || '')), page);
   assert.equal(added.length, 0, 'nothing is added before the load event');
   onLoad.forEach((fn) => fn());
-  return { added: added.map((node) => ({ src: node.src, data: { ...node.dataset } })), page, clock, store };
+  return { added: added.map((node) => ({ src: node.src, data: { ...node.dataset } })), page, clock, store, fail: () => listeners.forEach((fn) => fn()) };
 };
 
 for (const file of ['main.js', 'main.min.js']) {
@@ -341,7 +425,7 @@ for (const file of ['main.js', 'main.min.js']) {
     const { added, page, clock, store } = visitPage(file, '2026-12-24');
     assert.deepEqual(added, [{
       src: 'https://ghosxt.com/assets/js/snow' + ending + '?v=2026-12-24a',
-      data: { thaw: +new Date(2026, 11, 26), until: +new Date(2026, 11, 27) },
+      data: { thaw: String(+new Date(2026, 11, 26)), until: String(+new Date(2026, 11, 27)) },
     }]);
     // What is in the sky: the snow, until it is stopped or over.
     assert.equal(page.ghosxtSeason('sky'), 'snow');
@@ -369,7 +453,56 @@ for (const file of ['main.js', 'main.min.js']) {
     none('2027-06-01', { location: { search: '?season=snow' } });
   });
 
+  test(file + ' tells the effect it is a preview', () => {
+    const { added } = visitPage(file, '2027-06-01', { location: { hostname: 'localhost', search: '?season=snow' } });
+    assert.equal(added[0].data.preview, '1');
+  });
+
+  test(file + ' knows a file did not load', () => {
+    const { page, fail } = visitPage(file, '2026-12-24');
+    assert.equal(page.ghosxtSeason('sky'), 'snow');
+    fail();
+    assert.equal(page.ghosxtSeason('sky'), null);
+  });
+
+  test(file + ' skips a data name that cannot be an attribute, and goes on', () => {
+    const lines = "{ id: 'x', on: '12-24', slot: 'banner', file: 'x', data: { 'a-b': 1 } },";
+    const { added, page } = visitPage(file, '2026-12-24', { lines });
+    assert.deepEqual(added.map((node) => /snow/.test(node.src)), [true]);
+    assert.deepEqual([page.ghosxtSeason('banner'), page.ghosxtSeason('sky')], [null, 'snow']);
+  });
+
+  test(file + ' stays quiet when it cannot tell its own address or the calendar fails', () => {
+    // No currentScript, and a browser without URLSearchParams.
+    for (const more of [{ noScript: true }, { location: { hostname: 'localhost' }, page: { URLSearchParams: undefined } }]) {
+      const { added, page } = visitPage(file, '2026-12-24', more);
+      assert.deepEqual(added, []);
+      assert.equal(page.ghosxtSeason('sky'), null);
+    }
+  });
+
   test(file + ' still snows when storage is blocked', () => {
     assert.equal(visitPage(file, '2026-12-24', { blocked: true }).added.length, 1);
+  });
+}
+
+/* ------ All of the above in other time zones ------ */
+
+// Skipped in the copies it starts, or they would start copies too.
+if (!process.env.CALENDAR_ZONE_RUN) {
+  test('the whole file passes in other time zones', { concurrency: true }, async (t) => {
+    const zones = ['America/Havana', 'Pacific/Kiritimati', 'Asia/Kathmandu', 'Australia/Lord_Howe', 'Europe/London'];
+    await Promise.all(zones.map((zone) => t.test(zone, async () => {
+      // Throws on a misspelled zone. TZ would silently mean UTC.
+      new Intl.DateTimeFormat('en', { timeZone: zone });
+      const env = { ...process.env, TZ: zone, CALENDAR_ZONE_RUN: '1' };
+      // Set by the test runner. With it, the copy would report to nobody.
+      delete env.NODE_TEST_CONTEXT;
+      const { code, output } = await new Promise((done) => {
+        execFile(process.execPath, ['--test', '--test-reporter=tap', fileURLToPath(import.meta.url)], { env }, (error, stdout, stderr) => done({ code: error ? error.code : 0, output: stdout + stderr }));
+      });
+      assert.equal(code, 0, output);
+      assert.match(output, /^# pass [1-9]\d+$/m, 'the copy ran its tests');
+    })));
   });
 }

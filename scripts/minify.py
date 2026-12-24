@@ -8,7 +8,7 @@ safe, conservative rcssmin / rjsmin minifiers (whitespace/comment removal only,
 no risky JS transforms). Run it before deploying whenever CSS/JS changes,
 the same way the other scripts/ generators are run.
 
-    pip install rcssmin rjsmin        # one-time
+    pip install rcssmin rjsmin        # one-time, and node must be on PATH
     python3 scripts/minify.py         # build assets/**/*.min.{css,js}
     python3 scripts/minify.py --refs  # also rewrite <link>/<script> refs in *.html + blog/*.html
     python3 scripts/minify.py --check # report what --refs would change, write nothing
@@ -46,7 +46,8 @@ def minify_assets():
     refused = 0
     node = shutil.which("node")
     if not node:
-        print("warning: node is not on PATH, so the JS was not checked for syntax errors")
+        refused += 1
+        print("NOT minified, all of assets/js: node is not on PATH to check it for syntax errors")
     for path in glob.glob(os.path.join(ROOT, "assets/css/*.css")):
         if path.endswith(".min.css"):
             continue
@@ -55,10 +56,10 @@ def minify_assets():
         open(path[:-4] + ".min.css", "w", encoding="utf-8").write(out)
         total_src += len(src); total_min += len(out)
     for path in glob.glob(os.path.join(ROOT, "assets/js/*.js")):
-        if path.endswith(".min.js"):
+        if path.endswith(".min.js") or not node:
             continue
         src = open(path, encoding="utf-8").read()
-        error = node and syntax_error(node, path, src)
+        error = syntax_error(node, path, src)
         if error:
             refused += 1
             print(f"NOT minified, syntax error in {os.path.relpath(path, ROOT)}:\n{error}")
@@ -118,7 +119,9 @@ def stamp_refs(version):
 
 
 if __name__ == "__main__":
-    refused = minify_assets()
+    # Never point pages at, or stamp, a copy that is older than its source.
+    if minify_assets():
+        sys.exit(1)
     if "--refs" in sys.argv:
         rewrite_refs(check_only=False)
     elif "--check" in sys.argv:
@@ -126,5 +129,3 @@ if __name__ == "__main__":
     for arg in sys.argv[1:]:
         if arg == "--stamp" or arg.startswith("--stamp="):
             stamp_refs(arg.partition("=")[2])
-    if refused:
-        sys.exit(1)

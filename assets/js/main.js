@@ -569,7 +569,9 @@ document.addEventListener('DOMContentLoaded', function () {
 // 3. Run python3 scripts/minify.py, then node --test audit/tests/*.mjs. The
 //    test finds a missing comma, a misspelled date or a missing file.
 // 4. Look at it on a preview address with ?season=new-year at the end.
-//    ?season=none shows the page with nothing on. ghosxt.com ignores both.
+//    ?season=none shows the page with nothing on. Both work on every host
+//    except ghosxt.com and www.ghosxt.com. An effect that is on because of
+//    this switch also gets data-preview="1".
 //
 // WHAT GOES IN A LINE
 //   id     its name, one word, used once
@@ -593,13 +595,16 @@ document.addEventListener('DOMContentLoaded', function () {
 // ransomware or for visitors who are saving data, nothing that moves for
 // visitors who prefer reduced motion, and what was stopped stays off until the
 // tab is closed. A bad line or a missing file is skipped, and the page carries
-// on without it. An effect that throws shows as one ordinary error in the
-// console, so tests can see it. Nothing else on the page changes.
+// on without it. A bad line is one with a date that cannot be read, or with
+// "days" or "dates" that are not whole numbers of 1 or more. An effect that
+// throws shows as one ordinary error in the console, so tests can see it.
+// Nothing else on the page changes.
 //
 // Other code can ask what is on right now: window.ghosxtSeason('sky') gives
 // the id ('snow') or null. It answers from the moment this file has run, before
 // the effect itself has loaded, and turns null when the visitor stops it, when
-// it is over or when its file does not load.
+// it is over or when its file does not load. It says what is scheduled: it
+// cannot tell whether an effect that loaded is working.
 (function () {
     // audit/tests/calendar.test.mjs cuts out and runs what is between these two marks.
     // CALENDAR BEGINS
@@ -615,6 +620,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
     const DATES = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?: to (0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))?$/;
 
+    // A whole number of 1 or more, also when typed with quotes.
+    const isCount = (value) => Number.isInteger(Number(value)) && Number(value) >= 1;
+
     // Midnight so many days after a date. Counts days, not hours: two days a
     // year do not have 24.
     const plus = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + Number(days));
@@ -623,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // end is the first moment it is over. Null when none does.
     const runIn = (entry, year, month) => {
         if (entry.year && Number(entry.year) !== year) return null;
-        const rule = String(entry.on).toLowerCase();
+        const rule = String(entry.on).trim().replace(/\s+/g, ' ').toLowerCase();
         const [, fromMonth, fromDay, toMonth, toDay] = rule.match(DATES) || [];
         const [, whole] = rule.match(/^all of (\w+)$/) || [];
         const [, nth, weekday, only] = rule.match(/^(\w+) (\w+?)(?: of (\w+))?$/) || [];
@@ -653,7 +661,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         // Nothing seasonal lasts three months. This catches an end typed before
         // its start, which would otherwise run nearly all year.
-        return end > start && end - start < 90 * 864e5 ? [start, end] : null;
+        return end > start && Math.round((end - start) / 864e5) < 90 ? [start, end] : null;
     };
 
     // The first run that passes the test, looking month by month.
@@ -671,12 +679,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const whatsOn = (list, visit) => {
         const now = visit.now;
         if (visit.saving || /ransomware/.test(visit.path)) return [];
-        let asked = /^(localhost|127\.0\.0\.1|.+\.workers\.dev)$/.test(visit.host) && new URLSearchParams(visit.search).get('season');
+        // The live site ignores ?season=. Every other host is a preview.
+        let asked = /^(www\.)?ghosxt\.com$/i.test(visit.host) ? null : new URLSearchParams(visit.search).get('season');
         if (asked !== 'none' && !list.some((entry) => entry && entry.id === asked)) asked = null;
         const taken = [];
         const on = [];
         list.forEach((entry) => {
             if (!entry || !entry.id || !entry.file || typeof MOVES[entry.slot] !== 'boolean') return;
+            if (entry.days !== undefined && !isCount(entry.days)) return;
+            if (!Object.values(entry.dates || {}).every(isCount)) return;
             if (taken.includes(entry.slot) || (asked && asked !== entry.id)) return;
             let run;
             if (asked) {
@@ -697,6 +708,7 @@ document.addEventListener('DOMContentLoaded', function () {
             Object.keys(entry.dates || {}).forEach((name) => {
                 data[name] = plus(run[0], entry.dates[name] - 1).getTime();
             });
+            if (asked) data.preview = 1;
             on.push({ id: entry.id, slot: entry.slot, file: entry.file, until: run[1].getTime(), data: data });
         });
         return on;
