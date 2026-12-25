@@ -609,8 +609,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // audit/tests/calendar.test.mjs cuts out and runs what is between these two marks.
     // CALENDAR BEGINS
     const SEASONS = [
-        // Day 4, the 26th, is the melt. To bring the snow back every December, take out "year: 2026,".
-        { id: 'snow', on: '12-23 to 12-26', year: 2026, slot: 'sky', file: 'snow', dates: { thaw: 4 } },
+        // Every December. Day 4, the 26th, is the melt. Adding "year: 2027," would make it that year only.
+        { id: 'snow', on: '12-23 to 12-26', slot: 'sky', file: 'snow', dates: { thaw: 4 } },
     ];
 
     // Each slot, and whether what goes in it moves.

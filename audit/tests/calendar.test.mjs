@@ -58,42 +58,51 @@ test('every line in the list can be read, and its file exists', () => {
 
 test('the snow: every hour from December 2026 to January 2029', () => {
   const snow = SEASONS.filter((entry) => entry.id === 'snow');
-  const first = new Date(2026, 11, 23).getTime();
-  const thaw = new Date(2026, 11, 26).getTime();
-  const gone = new Date(2026, 11, 27).getTime();
+  // Written out for each year: [first moment, start of the melt, first moment it is gone].
+  const years = [2026, 2027, 2028].map((year) => [23, 26, 27].map((date) => new Date(year, 11, date).getTime()));
   const from = new Date(2026, 11, 1).getTime();
   const to = new Date(2029, 1, 1).getTime();
   let hours = 0;
-  let on = 0;
+  const on = [0, 0, 0];
   for (let t = from; t < to; t += 36e5) {
     const [entry] = whatsOn(snow, { ...visit('2026-12-01'), now: new Date(t) });
-    assert.equal(!!entry, t >= first && t < gone, new Date(t).toString());
+    const which = years.findIndex(([first, , gone]) => t >= first && t < gone);
+    assert.equal(!!entry, which >= 0, new Date(t).toString());
     if (entry) {
-      assert.deepEqual([entry.data.thaw, entry.until], [thaw, gone]);
+      assert.deepEqual([entry.data.thaw, entry.until], years[which].slice(1));
       assert.deepEqual([entry.slot, entry.file], ['sky', 'snow']);
-      on += 1;
+      on[which] += 1;
     }
     hours += 1;
   }
-  assert.equal(on, (gone - first) / 36e5);
+  assert.deepEqual(on, years.map(([first, , gone]) => (gone - first) / 36e5));
   // 793 days, give or take the hour a zone can gain or lose between the two ends.
   assert.equal(hours, Math.ceil((to - from) / 36e5));
   assert.ok(Math.abs(hours - 793 * 24) <= 1);
 });
 
 test('the snow: on at the first second, off after the last one', () => {
-  assert.deepEqual(ids(SEASONS, '2026-12-22T23:59:59').includes('snow'), false);
-  assert.deepEqual(ids(SEASONS, '2026-12-23T00:00:00').includes('snow'), true);
-  assert.deepEqual(ids(SEASONS, '2026-12-26T23:59:59').includes('snow'), true);
-  assert.deepEqual(ids(SEASONS, '2026-12-27T00:00:00').includes('snow'), false);
+  for (const year of [2026, 2027, 2028]) {
+    const snows = ['22T23:59:59', '23T00:00:00', '26T23:59:59', '27T00:00:00'].map((when) => ids(SEASONS, year + '-12-' + when).includes('snow'));
+    assert.deepEqual(snows, [false, true, true, false], String(year));
+  }
 });
 
-test('the snow comes back each year once "year" is taken out', () => {
-  const { year, ...yearly } = SEASONS.find((entry) => entry.id === 'snow');
-  assert.equal(year, 2026);
-  assert.deepEqual(daysOn(yearly, '2027-01-01', '2028-12-31'), [
-    '2027-12-23', '2027-12-24', '2027-12-25', '2027-12-26', '2028-12-23', '2028-12-24', '2028-12-25', '2028-12-26',
-  ]);
+test('a line with "year" runs in that year only', () => {
+  const entry = sample({ on: '12-23 to 12-26', year: 2027 });
+  assert.deepEqual(daysOn(entry, '2026-01-01', '2029-01-31'), ['2027-12-23', '2027-12-24', '2027-12-25', '2027-12-26']);
+});
+
+test('the snow and a New Year effect never want the sky at the same hour', () => {
+  const lines = [SEASONS.find((entry) => entry.id === 'snow'), sample({ on: '12-31 to 01-01', slot: 'sky' })];
+  const hours = [0, 0];
+  for (let t = new Date(2026, 11, 1).getTime(); t < new Date(2029, 1, 1).getTime(); t += 36e5) {
+    // Each line on its own: together, the first would hide the second.
+    const wanted = lines.map((entry) => whatsOn([entry], { ...visit('2026-12-01'), now: new Date(t) }).length);
+    assert.ok(wanted[0] + wanted[1] < 2, new Date(t).toString());
+    hours.forEach((_, i) => { hours[i] += wanted[i]; });
+  }
+  assert.deepEqual(hours, [3 * 96, 3 * 48], 'both were on, each in its own days');
 });
 
 test('nothing is on at the moment the screenshot job freezes the clock', () => {
@@ -358,7 +367,8 @@ test('a number typed with quotes still counts as a number', () => {
 });
 
 test('a clock set to another age', () => {
-  for (const now of ['1970-01-01', '1969-12-31', '2099-12-24']) assert.deepEqual(ids(SEASONS, now).includes('snow'), false);
+  for (const now of ['1970-01-01', '1969-12-31', '2099-12-22']) assert.deepEqual(ids(SEASONS, now).includes('snow'), false);
+  for (const now of ['1969-12-24', '2099-12-24']) assert.deepEqual(ids(SEASONS, now).includes('snow'), true);
   assert.deepEqual(ids([SKY], '2099-12-31'), ['sky-one']);
   assert.deepEqual(whatsOn([SKY], { ...visit('2026-12-31'), now: new Date(NaN) }), []);
 });
@@ -422,11 +432,13 @@ for (const file of ['main.js', 'main.min.js']) {
   const ending = file.replace('main', '');
 
   test(file + ' adds snow' + ending + ' with its two times', () => {
-    const { added, page, clock, store } = visitPage(file, '2026-12-24');
-    assert.deepEqual(added, [{
-      src: 'https://ghosxt.com/assets/js/snow' + ending + '?v=2026-12-24a',
-      data: { thaw: String(+new Date(2026, 11, 26)), until: String(+new Date(2026, 11, 27)) },
-    }]);
+    for (const year of [2026, 2027]) {
+      assert.deepEqual(visitPage(file, year + '-12-24').added, [{
+        src: 'https://ghosxt.com/assets/js/snow' + ending + '?v=2026-12-24a',
+        data: { thaw: String(+new Date(year, 11, 26)), until: String(+new Date(year, 11, 27)) },
+      }]);
+    }
+    const { page, clock, store } = visitPage(file, '2026-12-24');
     // What is in the sky: the snow, until it is stopped or over.
     assert.equal(page.ghosxtSeason('sky'), 'snow');
     assert.equal(page.ghosxtSeason('banner'), null);
@@ -445,7 +457,8 @@ for (const file of ['main.js', 'main.min.js']) {
     };
     none('2026-12-22');
     none('2026-12-27');
-    none('2027-12-24');
+    none('2027-12-22');
+    none('2027-12-27');
     none('2026-12-24', { calm: true });
     none('2026-12-24', { saving: true });
     none('2026-12-24', { store: { snow: 'off' } });
