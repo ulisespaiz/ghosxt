@@ -1007,6 +1007,59 @@ A: The monthly per-user price is the same. Any laptop or phone enrolled in devic
 Q: Do you serve Salinas, Monterey, and Santa Cruz?
 A: Yes. We're based in Salinas and work on-site across Monterey County and in Santa Cruz, San Benito, and Santa Clara counties, and remotely anywhere in the US. The prices on this page are the same in every city.
 
+## https://ghosxt.com/find-the-risks
+
+Title: Find the 10 IT Risks Hiding in This Office | Ghosxt
+Meta description: A free two-minute game: a drawing of a small office with ten everyday IT risks in it. Find them, and see why each one matters and how to fix it.
+
+# Ten things are wrong in this office. Can you see them coming?
+This is a free two-minute game for anyone who works in an office: a drawing of a small one with ten everyday IT risks in it. Find each risk and you get why it matters and how to fix it. Your own office probably has a few.
+## Click what's wrong
+Three rooms, ten risks. Wrong guesses cost nothing. There is a ghost in the building too, but it doesn't count.
+The game needs JavaScript. The drawing and all ten answers are below without it.
+Found 0 of 10
+### Front desk
+### The office
+### The closet
+Click anything that looks wrong. What it is, why it matters and the fix will show up here.
+### 10 of 10. You see it coming.
+You found them all in 0:00. Now picture your own office. If you recognized even one of these, that is the one to fix this week.
+Or call (831) 204-0501. What it costs is on the pricing page.
+Spoilers below. Play first.
+## The ten risks, explained
+None of these needs a movie hacker. They are ordinary habits in ordinary offices, and most of them can be fixed this week.
+### Front desk
+"If someone at the front desk says they're from IT, call IT."
+A door wedged open for a delivery is still open an hour later, and a toolbox gets people a long way. Nobody wants to be rude, so nobody asks. In a small office everyone assumes somebody else let them in.
+Two minutes alone with an unlocked computer or an open network jack can get a stranger past a lot of the security you paid for.
+The fix: Keep the door shut, and when someone says they are from IT, call your IT provider on the number you already have, not one the visitor hands you, before they touch anything.
+"Guest Wi-Fi is for guests. Your register is not a guest."
+The sign is not the problem. Guests need a password, and that is what guest Wi-Fi is for. The problem is the card reader, which joined the same network because it was the easy one to type in.
+Now every phone in the waiting room shares a network with the thing that takes your payments.
+The fix: Give guests a network that reaches the internet and nothing else, and put the card reader on its own separate network that only payment devices use.
+"The front desk is back at 2. The client list is available now."
+Whoever walks in can read the screen, and with nobody in the chair they can use it too. Email, client records and saved passwords are all one click away, under your employee's name.
+It takes no skill at all, which is why it belongs on a list next to hackers.
+The fix: Turn the screen away from the door, set every computer to lock itself after a few minutes, and make a habit of locking it by hand when you stand up: Windows key and L, or Control, Command and Q on a Mac.
+### The office
+"Somebody in your office knows which password is on the sticky note. Boo."
+It is often the same password they use somewhere else, too.
+"'Remind me later' is not a patch schedule."
+"Found a USB drive in the parking lot? No you didn't."
+### The closet
+## Questions about the game
+Q: How long does this take?
+A: About two minutes. There is a hint button if you get stuck, and nothing to sign up for.
+Q: Can I use this with my staff?
+A: Yes. Put it on the big screen in a staff meeting, or send the link and compare times. Then walk your own office with the same ten in mind. The game does not store or send what you click, how long you take or your score.
+Q: Are these real problems for a small office?
+A: Yes, all ten. None of them needs a skilled attacker or an expensive target. They are ordinary habits that make sense on a busy day, which is why a small office can have several at once without anyone noticing.
+Q: What should we fix first?
+A: Start with what costs nothing and can be done today: shut the door, take down the sticky note and change that password, lock the screens and move the mop. Next, turn on multifactor authentication and automatic updates. Then plan the bigger one: separate networks for guests, payments and smart devices.
+Q: Can someone check our real office for these?
+A: Start with a free assessment: 30 minutes, no sales script, no obligation. We look at your current state and give you a written list of what to fix, in order, with the why on each one.
+## How many of the ten are in your office?
+
 ## https://ghosxt.com/agriculture-it-services
 
 Title: Agriculture IT Services in the Salinas Valley | Ghosxt
