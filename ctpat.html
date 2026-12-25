@@ -134,7 +134,7 @@
                 "name": "Does C-TPAT actually require cybersecurity controls?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. CBP's updated Minimum Security Criteria include a dedicated Cybersecurity section with six core requirements: risk assessments, access controls, security awareness training, incident response planning, IT infrastructure security, and third-party vendor security management. These are assessed during CBP validation visits."
+                  "text": "Yes. CBP's updated Minimum Security Criteria include a dedicated Cybersecurity section with 13 criteria: ten required and three recommended. They cover written policies, malware and firewall protection, security testing, access controls, remote access, personal devices, monitoring, backups, and equipment disposal. Cybersecurity training for staff is required too, in a separate section. These are assessed during CBP validation visits."
                 }
               },
               {
@@ -158,7 +158,7 @@
                 "name": "Does C-TPAT compliance also help with other frameworks like NIST or ISO 27001?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Often, yes. C-TPAT's cybersecurity requirements (risk assessments, access controls, security awareness training, incident response planning) draw on the same fundamentals as other common security frameworks, so the work we do for C-TPAT frequently supports broader compliance goals as well."
+                  "text": "Often, yes. C-TPAT's cybersecurity requirements (written policies, security testing, access controls, monitoring, staff training) draw on the same fundamentals as other common security frameworks, so the work we do for C-TPAT frequently supports broader compliance goals as well."
                 }
               },
               {
@@ -621,11 +621,11 @@
             <div class="ctpat-what-callout">
               <i class="fi fi-rs-shield-exclamation" aria-hidden="true"></i>
               <div>
-                <strong>CBP's Cybersecurity Section (2023+)</strong><br />
-                C-TPAT members must now demonstrate a formal cybersecurity
-                program covering risk assessments, access controls, security
-                training, incident response, and supply chain IT partner
-                requirements.
+                <strong>CBP's Cybersecurity Section</strong><br />
+                C-TPAT members must have written cybersecurity policies and the
+                controls behind them: malware and firewall protection, security
+                testing, access controls, monitoring, and tracking of equipment
+                that holds trade data.
               </div>
             </div>
           </div>
@@ -736,8 +736,10 @@
               And How We Cover Them
             </h2>
             <p class="ctpat-criteria-subtitle">
-              CBP's Minimum Security Criteria include six cybersecurity
-              requirements. Ghosxt addresses every single one.
+              CBP lists 13 cybersecurity criteria, numbered 4.1 to 4.13: ten
+              required and three recommended. Here is every one, plus the
+              training and business partner rules that go with them. Numbers
+              follow CBP's October 2021 criteria for U.S. importers.
             </p>
           </div>
 
@@ -746,22 +748,25 @@
               <div class="ctpat-criterion-num">01</div>
               <div class="ctpat-criterion-body">
                 <div class="ctpat-criterion-top">
-                  <h3 class="ctpat-criterion-title">Risk Assessments</h3>
+                  <h3 class="ctpat-criterion-title">Written Policies &amp; Yearly Review</h3>
                   <span class="ctpat-criterion-badge">CBP Required</span>
                 </div>
                 <p class="ctpat-criterion-text">
-                  CBP requires members to conduct regular IT security risk
-                  assessments to identify vulnerabilities in systems used for
-                  supply chain operations.
+                  <strong>4.1</strong> Written cybersecurity policies that cover every criterion in this section.
+                </p>
+                <p class="ctpat-criterion-text">
+                  <strong>4.6</strong> A review at least once a year, with updates when needed.
+                </p>
+                <p class="ctpat-criterion-text">
+                  <strong>4.4</strong> Recommended: how you share threat information with the government and business partners.
+                </p>
+                <p class="ctpat-criterion-text">
+                  <strong>4.11</strong> Recommended: rules that keep counterfeit and unlicensed technology out.
                 </p>
                 <div class="ctpat-criterion-how">
-                  <span class="ctpat-criterion-how-label"
-                    >How Ghosxt Covers It</span
-                  >
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
                   <p class="ctpat-criterion-how-text">
-                    We conduct a full network and systems vulnerability
-                    assessment, document findings in a format aligned with CBP
-                    validation requirements, and provide a remediation roadmap.
+                    We write the policies and procedures with you, criterion by criterion, and go through them with you in your annual security review.
                   </p>
                 </div>
               </div>
@@ -771,22 +776,16 @@
               <div class="ctpat-criterion-num">02</div>
               <div class="ctpat-criterion-body">
                 <div class="ctpat-criterion-top">
-                  <h3 class="ctpat-criterion-title">Access Controls</h3>
+                  <h3 class="ctpat-criterion-title">Malware, Firewalls &amp; Recovery</h3>
                   <span class="ctpat-criterion-badge">CBP Required</span>
                 </div>
                 <p class="ctpat-criterion-text">
-                  Systems must have controls limiting access to authorized users
-                  only. Multi-factor authentication, role-based access, and user
-                  account management are expected.
+                  <strong>4.2</strong> Malware protection and firewalls that are kept up to date, policies against social engineering, and procedures to recover systems and data after a breach or loss.
                 </p>
                 <div class="ctpat-criterion-how">
-                  <span class="ctpat-criterion-how-label"
-                    >How Ghosxt Covers It</span
-                  >
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
                   <p class="ctpat-criterion-how-text">
-                    We implement and document MFA, Active Directory policies,
-                    privileged access management, and access reviews, then
-                    produce the evidence CBP validators look for.
+                    We deploy managed detection and response, automated patch management, and network segmentation, and we write and test your incident response plan, including tabletop exercises.
                   </p>
                 </div>
               </div>
@@ -796,24 +795,19 @@
               <div class="ctpat-criterion-num">03</div>
               <div class="ctpat-criterion-body">
                 <div class="ctpat-criterion-top">
-                  <h3 class="ctpat-criterion-title">
-                    Security Awareness Training
-                  </h3>
+                  <h3 class="ctpat-criterion-title">Access Controls &amp; Accounts</h3>
                   <span class="ctpat-criterion-badge">CBP Required</span>
                 </div>
                 <p class="ctpat-criterion-text">
-                  Employees with access to IT systems and supply chain data must
-                  receive regular cybersecurity awareness training, including
-                  how to identify and report suspicious activity.
+                  <strong>4.7</strong> Access limited by job, reviewed regularly, and removed when someone leaves.
+                </p>
+                <p class="ctpat-criterion-text">
+                  <strong>4.8</strong> One account per person, protected by strong passwords or other authentication. CBP calls multi-factor the most secure. Passwords changed quickly after a suspected compromise.
                 </p>
                 <div class="ctpat-criterion-how">
-                  <span class="ctpat-criterion-how-label"
-                    >How Ghosxt Covers It</span
-                  >
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
                   <p class="ctpat-criterion-how-text">
-                    We deliver role-based training covering phishing, social
-                    engineering, password hygiene, and incident reporting, with
-                    completion records you can show CBP.
+                    We implement and document MFA, account policies, privileged access management, and access reviews, then produce the evidence CBP validators look for.
                   </p>
                 </div>
               </div>
@@ -823,22 +817,19 @@
               <div class="ctpat-criterion-num">04</div>
               <div class="ctpat-criterion-body">
                 <div class="ctpat-criterion-top">
-                  <h3 class="ctpat-criterion-title">Incident Response Plan</h3>
+                  <h3 class="ctpat-criterion-title">Remote &amp; Personal Devices</h3>
                   <span class="ctpat-criterion-badge">CBP Required</span>
                 </div>
                 <p class="ctpat-criterion-text">
-                  Members must maintain a documented incident response plan for
-                  cybersecurity breaches and provide evidence of its testing and
-                  maintenance.
+                  <strong>4.9</strong> Secure remote access, such as a VPN or multi-factor authentication, and procedures that keep unauthorized users out.
+                </p>
+                <p class="ctpat-criterion-text">
+                  <strong>4.10</strong> Personal devices used for work must follow your cybersecurity policies, including regular security updates.
                 </p>
                 <div class="ctpat-criterion-how">
-                  <span class="ctpat-criterion-how-label"
-                    >How Ghosxt Covers It</span
-                  >
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
                   <p class="ctpat-criterion-how-text">
-                    We write, implement, and test your incident response plan
-                    (including tabletop exercises) and maintain it as part of
-                    ongoing managed services. Full documentation provided.
+                    We secure remote access with MFA and access policies, and write the rules for personal devices so staff know what is allowed.
                   </p>
                 </div>
               </div>
@@ -848,25 +839,16 @@
               <div class="ctpat-criterion-num">05</div>
               <div class="ctpat-criterion-body">
                 <div class="ctpat-criterion-top">
-                  <h3 class="ctpat-criterion-title">
-                    IT Infrastructure Security
-                  </h3>
+                  <h3 class="ctpat-criterion-title">Security Testing</h3>
                   <span class="ctpat-criterion-badge">CBP Required</span>
                 </div>
                 <p class="ctpat-criterion-text">
-                  Hardware and software used in supply chain operations must be
-                  patched, documented, and protected with appropriate security
-                  controls, including endpoint protection and network
-                  segmentation.
+                  <strong>4.3</strong> Regular security testing of your network and systems, with problems fixed as soon as feasible.
                 </p>
                 <div class="ctpat-criterion-how">
-                  <span class="ctpat-criterion-how-label"
-                    >How Ghosxt Covers It</span
-                  >
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
                   <p class="ctpat-criterion-how-text">
-                    We deploy automated patch management, managed detection
-                    and response, network segmentation, and produce a full asset
-                    inventory and architecture diagram for CBP records.
+                    We conduct a full network and systems vulnerability assessment, document findings in a format aligned with CBP validation requirements, and provide a remediation roadmap.
                   </p>
                 </div>
               </div>
@@ -876,24 +858,92 @@
               <div class="ctpat-criterion-num">06</div>
               <div class="ctpat-criterion-body">
                 <div class="ctpat-criterion-top">
-                  <h3 class="ctpat-criterion-title">
-                    Third-Party / Vendor Security
-                  </h3>
+                  <h3 class="ctpat-criterion-title">Monitoring for Misuse</h3>
                   <span class="ctpat-criterion-badge">CBP Required</span>
                 </div>
                 <p class="ctpat-criterion-text">
-                  C-TPAT members must assess and document the cybersecurity
-                  posture of IT vendors and partners with access to supply chain
-                  systems or data.
+                  <strong>4.5</strong> A system that identifies unauthorized access, policy abuse, and tampering with business data. Violators must face discipline.
                 </p>
                 <div class="ctpat-criterion-how">
-                  <span class="ctpat-criterion-how-label"
-                    >How Ghosxt Covers It</span
-                  >
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
                   <p class="ctpat-criterion-how-text">
-                    We build a vendor security review process, assess your
-                    current third-party relationships, and create the
-                    documentation trail CBP expects during validation.
+                    Managed detection and response and continuous monitoring flag unauthorized access. Discipline stays your call, and we write it into the policy.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctpat-criterion-card">
+              <div class="ctpat-criterion-num">07</div>
+              <div class="ctpat-criterion-body">
+                <div class="ctpat-criterion-top">
+                  <h3 class="ctpat-criterion-title">Backups &amp; Encryption</h3>
+                  <span class="ctpat-criterion-badge">CBP Recommended</span>
+                </div>
+                <p class="ctpat-criterion-text">
+                  <strong>4.12</strong> Data backed up weekly or as appropriate, and sensitive data stored encrypted.
+                </p>
+                <div class="ctpat-criterion-how">
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
+                  <p class="ctpat-criterion-how-text">
+                    We set up and monitor your backups, keep a copy off-site, and document how your sensitive data is encrypted.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctpat-criterion-card">
+              <div class="ctpat-criterion-num">08</div>
+              <div class="ctpat-criterion-body">
+                <div class="ctpat-criterion-top">
+                  <h3 class="ctpat-criterion-title">Equipment &amp; Media Disposal</h3>
+                  <span class="ctpat-criterion-badge">CBP Required</span>
+                </div>
+                <p class="ctpat-criterion-text">
+                  <strong>4.13</strong> Regular inventories of equipment and media that hold import or export data, and proper wiping or destruction at end of life.
+                </p>
+                <div class="ctpat-criterion-how">
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
+                  <p class="ctpat-criterion-how-text">
+                    We produce a full asset inventory and architecture diagram, and write your disposal procedure around NIST's media sanitization guidelines.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctpat-criterion-card">
+              <div class="ctpat-criterion-num">09</div>
+              <div class="ctpat-criterion-body">
+                <div class="ctpat-criterion-top">
+                  <h3 class="ctpat-criterion-title">Security Awareness Training</h3>
+                  <span class="ctpat-criterion-badge">CBP Required</span>
+                </div>
+                <p class="ctpat-criterion-text">
+                  <strong>12.8</strong> Staff trained on your cybersecurity policies, including protecting passwords and computer access. This one is in CBP&#39;s training section.
+                </p>
+                <div class="ctpat-criterion-how">
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
+                  <p class="ctpat-criterion-how-text">
+                    We deliver role-based training covering phishing, social engineering, password hygiene, and incident reporting, with completion records you can show CBP.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctpat-criterion-card">
+              <div class="ctpat-criterion-num">10</div>
+              <div class="ctpat-criterion-body">
+                <div class="ctpat-criterion-top">
+                  <h3 class="ctpat-criterion-title">Third-Party &amp; Vendor Security</h3>
+                  <span class="ctpat-criterion-badge">CBP Required</span>
+                </div>
+                <p class="ctpat-criterion-text">
+                  <strong>3.1</strong> A written, risk-based process for screening new business partners and monitoring current ones. This one is in CBP&#39;s business partner section.
+                </p>
+                <div class="ctpat-criterion-how">
+                  <span class="ctpat-criterion-how-label">How Ghosxt Covers It</span>
+                  <p class="ctpat-criterion-how-text">
+                    We build the IT side of that process: a vendor security review, an assessment of your current third-party relationships, and the documentation trail.
                   </p>
                 </div>
               </div>
@@ -1073,7 +1123,7 @@
                     C-TPAT Cybersecurity Gap Assessment
                   </h3>
                   <p class="ctpat-step-text">
-                    We review your current IT environment against CBP's six
+                    We review your current IT environment against CBP's 13
                     cybersecurity criteria. You'll receive a clear gap analysis
                     report with prioritized findings: no jargon, no fluff.
                   </p>
@@ -1144,7 +1194,7 @@
           <p>C-TPAT (Customs-Trade Partnership Against Terrorism) is a voluntary CBP program for businesses involved in U.S. international trade. While participation is not mandatory, it provides significant operational benefits, including reduced cargo inspections and border crossing priority, and is increasingly required or preferred by supply chain partners and large clients.</p>
 
           <h3>Does C-TPAT actually require cybersecurity controls?</h3>
-          <p>Yes. CBP's updated Minimum Security Criteria include a dedicated Cybersecurity section with six core requirements: risk assessments, access controls, security awareness training, incident response planning, IT infrastructure security, and third-party vendor security management. These are assessed during CBP validation visits.</p>
+          <p>Yes. CBP's updated Minimum Security Criteria include a dedicated Cybersecurity section with 13 criteria: ten required and three recommended. They cover written policies, malware and firewall protection, security testing, access controls, remote access, personal devices, monitoring, backups, and equipment disposal. Cybersecurity training for staff is required too, in a separate section. These are assessed during CBP validation visits.</p>
 
           <h3>How long does it take to become C-TPAT cybersecurity compliant?</h3>
           <p>It depends on your starting point. Businesses with some existing IT controls already have less ground to cover than those starting from scratch. We start with an assessment, then give you a realistic timeline based on where your environment actually stands before any work begins.</p>
@@ -1153,7 +1203,7 @@
           <p>Absolutely. If CBP identified cybersecurity deficiencies during a validation, we can step in. We'll review the validation findings, implement the required corrective actions, update your documentation, and prepare you for the follow-up review.</p>
 
           <h3>Does C-TPAT compliance also help with other frameworks like NIST or ISO 27001?</h3>
-          <p>Often, yes. C-TPAT's cybersecurity requirements (risk assessments, access controls, security awareness training, incident response planning) draw on the same fundamentals as other common security frameworks, so the work we do for C-TPAT frequently supports broader compliance goals as well.</p>
+          <p>Often, yes. C-TPAT's cybersecurity requirements (written policies, security testing, access controls, monitoring, staff training) draw on the same fundamentals as other common security frameworks, so the work we do for C-TPAT frequently supports broader compliance goals as well.</p>
 
           <h3>What makes Ghosxt different from a general IT consultant for C-TPAT work?</h3>
           <p>Most IT consultants approach C-TPAT like a checklist. Ghosxt is led by an engineer with prior DoD and federal contractor infrastructure experience. We know the difference between documentation that looks good on paper and controls that actually work, and CBP validators do too.</p>
