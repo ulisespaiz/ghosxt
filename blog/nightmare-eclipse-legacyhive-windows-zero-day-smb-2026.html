@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <title>LegacyHive: A New Windows Zero-Day | Ghosxt</title>
-    <meta name="description" content="LegacyHive: Nightmare-Eclipse's new Windows privilege-escalation zero-day, unpatched with no CVE yet. What it does and what to do this week." />
+    <meta name="description" content="LegacyHive (CVE-2026-62832) is a Windows privilege-escalation zero-day, fixed in the August 2026 updates. What it does and what to check." />
     <link rel="canonical" href="https://ghosxt.com/blog/nightmare-eclipse-legacyhive-windows-zero-day-smb-2026" />
     <link rel="alternate" type="application/rss+xml" title="Ghosxt Blog" href="https://ghosxt.com/feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://ghosxt.com/blog/nightmare-eclipse-legacyhive-windows-zero-day-smb-2026" />
     <meta property="og:title" content="LegacyHive: A New Windows Zero-Day | Ghosxt" />
-    <meta property="og:description" content="The July 14 sequel finally dropped: LegacyHive, a Windows privilege-escalation zero-day in the User Profile Service. No CVE, unpatched, and a deliberately incomplete PoC. What it does and what an SMB should do this week." />
+    <meta property="og:description" content="The July 14 sequel finally dropped: LegacyHive, a Windows privilege-escalation zero-day in the User Profile Service. Microsoft fixed it in August 2026 as CVE-2026-62832. What it does and what an SMB should check." />
     <meta property="og:image" content="https://ghosxt.com/assets/img/og/blog-nightmare-eclipse-legacyhive-windows-zero-day-smb-2026.png" />
     <meta property="og:site_name" content="Ghosxt" />
     <meta property="article:published_time" content="2026-07-15" />
@@ -19,7 +19,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="LegacyHive: A New Windows Zero-Day | Ghosxt" />
-    <meta name="twitter:description" content="Nightmare-Eclipse's July 14 sequel is LegacyHive, a Windows privilege-escalation zero-day. No CVE, unpatched, incomplete PoC. What it does and what a small business should do now." />
+    <meta name="twitter:description" content="Nightmare-Eclipse's July 14 sequel is LegacyHive, a Windows privilege-escalation zero-day. Fixed in August 2026 as CVE-2026-62832. What it does and what a small business should check." />
     <meta name="twitter:image" content="https://ghosxt.com/assets/img/og/blog-nightmare-eclipse-legacyhive-windows-zero-day-smb-2026.png" />
     <link rel="icon" href="../assets/img/favicon.ico" sizes="any" />
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
@@ -27,9 +27,9 @@
     <link rel="preload" href="/assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ghosxt:roboto-preload -->
     <link rel="preload" href="/assets/fonts/uicons-rs-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-24b" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,12 +39,12 @@
             "@type": "BlogPosting",
             "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ghosxt.com/blog/nightmare-eclipse-legacyhive-windows-zero-day-smb-2026" },
             "headline": "LegacyHive: Nightmare-Eclipse's New Windows Zero-Day, Explained for Small Business",
-            "description": "Nightmare-Eclipse's threatened July 14 sequel arrived as LegacyHive, a local privilege-escalation zero-day in the Windows User Profile Service and registry user-hive loading. It has no CVE assigned, is unpatched as of July 15, 2026, and the public proof-of-concept is deliberately stripped down. A plain-language explanation of what it does, how serious it actually is, how it fits with RoguePlanet and the record July Patch Tuesday, and what a small business should do, from an engineer with DoD infrastructure experience.",
+            "description": "Nightmare-Eclipse's threatened July 14 sequel arrived as LegacyHive, a local privilege-escalation zero-day in the Windows User Profile Service and registry user-hive loading. Microsoft fixed it in the August 2026 updates as CVE-2026-62832, and the public proof-of-concept is deliberately stripped down. A plain-language explanation of what it does, how serious it actually is, how it fits with RoguePlanet and the record July Patch Tuesday, and what a small business should do, from an engineer with DoD infrastructure experience.",
             "image": "https://ghosxt.com/assets/img/og/blog-nightmare-eclipse-legacyhive-windows-zero-day-smb-2026.png",
             "author": { "@type": "Person", "name": "Ulises Paiz", "url": "https://ghosxt.com/about", "@id": "https://ghosxt.com/#ulises-paiz" },
             "publisher": { "@id": "https://ghosxt.com/#business" },
             "datePublished": "2026-07-15",
-            "dateModified": "2026-07-15",
+            "dateModified": "2026-12-22",
             "articleSection": "Cybersecurity",
             "keywords": "LegacyHive, Nightmare-Eclipse, Windows zero-day, User Profile Service, profsvc, registry hive privilege escalation, local privilege escalation, LPE, Windows 10, Windows 11, RoguePlanet, CVE-2026-50656, July 2026 Patch Tuesday, CVE-2026-56155, CVE-2026-56164, least privilege, EDR, MDR, small business cybersecurity, Salinas IT, Monterey County IT"
           },
@@ -72,7 +72,7 @@
                 "name": "Is there a patch or a CVE for LegacyHive yet?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Not as of July 15, 2026. No CVE has been assigned, and Microsoft has not shipped a fix or publicly committed to an emergency update before the August 2026 Patch Tuesday. Treat it as open and rely on mitigations."
+                  "text": "Yes, since August 11, 2026. Microsoft fixed it as CVE-2026-62832 in the August 2026 Patch Tuesday updates, and later monthly updates include the fix."
                 }
               },
               {
@@ -88,7 +88,7 @@
                 "name": "Does this affect small businesses on ordinary Windows laptops?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and the researcher claims it works on fully patched systems. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope."
+                  "text": "Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and any of them without the August 2026 or a later monthly update is still open to it. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope."
                 }
               },
               {
@@ -96,7 +96,7 @@
                 "name": "What should we do this week?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Finish the July 2026 Patch Tuesday rollout, especially the actively exploited CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint). Confirm Defender's engine is current (that covers RoguePlanet / CVE-2026-50656). Then remove local admin from everyday accounts, keep EDR and 24/7 monitoring running, keep phishing-resistant MFA in place, and watch MSRC for a LegacyHive fix."
+                  "text": "Finish the July 2026 Patch Tuesday rollout, especially the actively exploited CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint). Confirm Defender's engine is current (that covers RoguePlanet / CVE-2026-50656). Then remove local admin from everyday accounts, keep EDR and 24/7 monitoring running, keep phishing-resistant MFA in place, and install the August 2026 or a later monthly update, which fixes LegacyHive."
                 }
               },
               {
@@ -273,28 +273,29 @@
           </div>
           <div class="author-bio-box">
             <!-- ghosxt:author-bio -->
-            <img src="../assets/img/ulises.avif" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
+            <img src="../assets/img/ulises.webp" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
             <p>Ulises Paiz is the owner and sole engineer at Ghosxt, a Salinas, CA managed IT and cybersecurity provider. He holds an M.S. in Cybersecurity and Information Assurance (WGU, 2026) and nine industry certifications including CompTIA SecurityX, CySA+, and Microsoft AZ-104, with prior DoD and federal contractor infrastructure experience. <a href="/about">More about Ulises &rarr;</a></p>
           </div>
         </div>
       </header>
       <div class="blog-post-body">
         <div class="container">
+          <p class="blog-post-update" style="margin:0 0 1.25rem;padding:0.9rem 1.1rem;border-left:4px solid var(--ghosxt-black, #000);background:var(--ghosxt-gray, #f5f5f5);border-radius:6px;color:var(--text-primary, rgba(0,0,0,0.9));font-size:0.97rem;"><strong>Update, December 2026:</strong> this is fixed. Microsoft patched LegacyHive on August 11, 2026 as <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62832" target="_blank" rel="noopener noreferrer">CVE-2026-62832</a>, and later monthly updates include the fix. The post below was written in July, before the patch.</p>
           <aside class="blog-post-quickfix" aria-label="Summary and what to do">
             <span class="quickfix-label">TL;DR: The threatened July 14 sequel dropped. It is real, but it is not the knockout it was billed as.</span>
-            <h2>Nightmare-Eclipse released LegacyHive, a Windows privilege-escalation zero-day in the User Profile Service and registry hive loading. There is no CVE yet, no patch, and the public exploit is deliberately incomplete. Don't panic, but do finish patching and tighten the basics.</h2>
+            <h2>Nightmare-Eclipse released LegacyHive, a Windows privilege-escalation zero-day in the User Profile Service and registry hive loading. Microsoft fixed it in August 2026, and the public exploit is deliberately incomplete. Don't panic, but do finish patching and tighten the basics.</h2>
             <ul>
               <li><strong>What dropped:</strong> LegacyHive, a local privilege-escalation (LPE) bug. A standard user can mount another user's registry hive (potentially an administrator's) into their own view and get privileged read/write to it.</li>
-              <li><strong>Status:</strong> no CVE assigned, <strong>unpatched</strong> as of July 15, 2026, and <strong>no known exploitation in the wild</strong>. The public proof-of-concept is stripped down and needs extra conditions, so it is not turnkey.</li>
+              <li><strong>Status:</strong> <strong>fixed on August 11, 2026</strong> as CVE-2026-62832. When this was written in July there was no patch and <strong>no known exploitation in the wild</strong>. The public proof-of-concept is stripped down and needs extra conditions, so it is not turnkey.</li>
               <li><strong>Context:</strong> this follows RoguePlanet (CVE-2026-50656, a Defender bug Microsoft patched out-of-band around July 9) and the record <a href="/blog/july-2026-patch-tuesday-record-570-fixes-smb">July 14 Patch Tuesday</a> (570 fixes, three zero-days).</li>
               <li><strong>The honest read:</strong> reporters called it "not the haymaker that was promised." Lower urgency than the earlier Defender exploits, but still a reminder to keep the fundamentals tight.</li>
             </ul>
             <p>What to do this week (any business running Windows):</p>
             <ol>
-              <li><strong>Today:</strong> finish the <strong>July 2026 Patch Tuesday</strong> rollout, especially the two <em>actively exploited</em> zero-days it fixed, CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint).</li>
+              <li><strong>Today:</strong> finish the <strong>July 2026 Patch Tuesday</strong> rollout and every one since. July alone fixed two <em>actively exploited</em> zero-days, CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint).</li>
               <li><strong>Today:</strong> confirm Microsoft Defender's engine is current, which closes RoguePlanet (CVE-2026-50656).</li>
               <li><strong>This week:</strong> make sure no everyday user is a local administrator, and confirm EDR and 24/7 monitoring are actually running.</li>
-              <li><strong>Ongoing:</strong> watch MSRC for an official LegacyHive advisory or fix, and keep phishing-resistant MFA in place so nobody gets the foothold an LPE bug needs.</li>
+              <li><strong>For LegacyHive itself:</strong> confirm every machine has the August 2026 or a later monthly update, and keep phishing-resistant MFA in place so nobody gets the foothold an LPE bug needs.</li>
             </ol>
           </aside>
 
@@ -326,11 +327,11 @@
 
           <ul>
             <li><strong>The public proof-of-concept is deliberately incomplete.</strong> Reporting describes it as a stripped-down version that requires additional credentials and only touches a limited part of the registry. The researcher openly held back the full technique, reportedly saying you would "need some brain cells" to weaponize what was released. So this is not a copy-paste, point-and-click exploit the way some earlier drops were.</li>
-            <li><strong>No CVE, and no confirmed real-world use.</strong> As of July 15, there is no CVE identifier assigned and no evidence anyone is exploiting LegacyHive in actual attacks.</li>
+            <li><strong>No confirmed real-world use when it dropped.</strong> As of July 15, there was no CVE identifier assigned and no evidence anyone was exploiting LegacyHive in actual attacks.</li>
             <li><strong>It still needs a foothold.</strong> Like every LPE bug, LegacyHive is the <em>second</em> move, not the first. An attacker has to already be running code on your machine as some user before it matters.</li>
           </ul>
 
-          <p>None of that makes it nothing. It is an unpatched flaw in core Windows that the researcher claims works on fully up-to-date systems, and incomplete PoCs have a way of getting completed by other people once the idea is public. But the correct posture is steady, not panicked: this does not warrant an all-hands fire drill the way an actively exploited, turnkey remote bug would.</p>
+          <p>None of that makes it nothing. On a machine without the August 2026 updates it is an open flaw in core Windows, and incomplete PoCs have a way of getting completed by other people once the idea is public. But the correct posture is steady, not panicked: this does not warrant an all-hands fire drill the way an actively exploited, turnkey remote bug would.</p>
 
           <h2>Why a small business should still care</h2>
 
@@ -343,7 +344,7 @@
           <h2>What to do this week</h2>
 
           <h3>1. Finish the July Patch Tuesday rollout first</h3>
-          <p>LegacyHive is unpatched, but the genuinely urgent Windows items this month <em>are</em> patched, so patch them. Confirm every machine has the <strong>July 2026 updates</strong>, prioritizing the two actively exploited zero-days: <strong>CVE-2026-56155</strong> (AD FS elevation of privilege) and <strong>CVE-2026-56164</strong> (SharePoint). Those are being used in real attacks right now, which makes them a bigger deal than an incomplete PoC. Full breakdown in our <a href="/blog/july-2026-patch-tuesday-record-570-fixes-smb">July Patch Tuesday post</a>. If you can't say for certain every endpoint is current (including the laptop that never comes into the office), that uncertainty is the finding, and it's exactly the gap <a href="/managed-it-services">managed IT</a> with enforced patching removes.</p>
+          <p>LegacyHive had no patch when this was written, but the genuinely urgent Windows items that month did, so patch those first. Confirm every machine has the <strong>July 2026 updates</strong>, prioritizing the two actively exploited zero-days: <strong>CVE-2026-56155</strong> (AD FS elevation of privilege) and <strong>CVE-2026-56164</strong> (SharePoint). Those are being used in real attacks right now, which makes them a bigger deal than an incomplete PoC. Full breakdown in our <a href="/blog/july-2026-patch-tuesday-record-570-fixes-smb">July Patch Tuesday post</a>. If you can't say for certain every endpoint is current (including the laptop that never comes into the office), that uncertainty is the finding, and it's exactly the gap <a href="/managed-it-services">managed IT</a> with enforced patching removes.</p>
 
           <h3>2. Confirm Defender's engine is up to date</h3>
           <p>RoguePlanet (CVE-2026-50656) was fixed through a Defender engine update, not a Windows patch, so a machine can be "fully patched" and still be behind on the engine. Defender normally updates itself, but verify it, especially on machines that sit off for days at a time.</p>
@@ -354,14 +355,14 @@
           <h3>4. Keep EDR and monitoring honest</h3>
           <p>An unpatched LPE with no signature to block is precisely the case where you want detection that watches <em>behavior</em> (unexpected registry-hive activity, odd child processes, a normal user suddenly acting like SYSTEM) rather than relying on a patch existing. That's the argument for EDR plus a human watching 24/7, as in the <a href="/blog/ai-attack-speed-22-seconds-mdr-smb">MDR post</a>.</p>
 
-          <h3>5. Watch MSRC, and don't forget Windows 10's clock</h3>
-          <p>There's no LegacyHive advisory or fix yet; keep an eye on the Microsoft Security Response Center for an out-of-band update or an August Patch Tuesday entry. And if any of these machines are still on Windows 10, this is one more reason to have a plan: see <a href="/blog/windows-10-end-of-life-small-business-what-to-do-2026">what to do about Windows 10 end of life</a>.</p>
+          <h3>5. Install the August fix, and don't forget Windows 10's clock</h3>
+          <p>Microsoft fixed LegacyHive in the August 2026 Patch Tuesday updates, so confirm every machine has those or a later month. And if any of these machines are still on Windows 10, this is one more reason to have a plan: see <a href="/blog/windows-10-end-of-life-small-business-what-to-do-2026">what to do about Windows 10 end of life</a>.</p>
 
           <h2>The bigger picture</h2>
 
           <p>Seven-plus Windows zero-days from one researcher in a single quarter is a genuinely unusual event, and it is easy to get swept up in each new codename. But step back and the defensive story hasn't changed once across BlueHammer, <a href="/blog/yellowkey-greenplasma-windows-bitlocker-bypass-privesc">YellowKey and GreenPlasma</a>, <a href="/blog/windows-miniplasma-cve-2020-17103-system-privesc-smb">MiniPlasma</a>, RoguePlanet, and now LegacyHive. Patch fast when a fix exists. Assume any single control can fail. Keep the starting privilege low so escalation bugs have less to grab. Watch behavior, not just signatures.</p>
 
-          <p>That's <strong>defense in depth</strong>, and it is the whole reason a drip of scary-sounding zero-days doesn't have to translate into a drip of scary incidents. LegacyHive is a good stress test of exactly that: unpatched, no CVE, a partial exploit, the kind of thing that's a real problem if your entire plan is "Windows is patched and Defender is on," and a manageable one if you've built layers underneath.</p>
+          <p>That's <strong>defense in depth</strong>, and it is the whole reason a drip of scary-sounding zero-days doesn't have to translate into a drip of scary incidents. LegacyHive was a good stress test of exactly that: about four weeks without a patch, a partial exploit, the kind of thing that's a real problem if your entire plan is "Windows is patched and Defender is on," and a manageable one if you've built layers underneath.</p>
 
           <h2>Frequently asked questions</h2>
 
@@ -369,23 +370,23 @@
           <p>A Windows local privilege-escalation zero-day disclosed by Nightmare-Eclipse around July 14&ndash;15, 2026. It abuses the Windows User Profile Service and per-user registry-hive loading so a standard user can mount another user's hive (potentially an administrator's) into their own view and gain privileged read/write to it, a stepping stone toward taking over the machine. It was the larger release the researcher had threatened for July 14.</p>
 
           <h3>Is there a patch or a CVE for LegacyHive yet?</h3>
-          <p>Not as of July 15, 2026. No CVE has been assigned, and Microsoft has not shipped a fix or publicly committed to an emergency update before the August 2026 Patch Tuesday. Treat it as open and rely on mitigations.</p>
+          <p>Yes, since August 11, 2026. Microsoft fixed it as CVE-2026-62832 in the August 2026 Patch Tuesday updates, and later monthly updates include the fix.</p>
 
           <h3>Is LegacyHive being exploited in the wild?</h3>
           <p>No evidence of active exploitation as of July 15, 2026. The public proof-of-concept is also deliberately incomplete (a stripped-down version that needs extra credentials and touches only a limited part of the registry), so it isn't turnkey. That lowers the immediate risk versus the earlier Defender bugs, though a capable attacker could still build on the idea.</p>
 
           <h3>Does this affect small businesses on ordinary Windows laptops?</h3>
-          <p>Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and the researcher claims it works on fully patched systems. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope.</p>
+          <p>Yes, in principle. It's a flaw in core Windows on standard Windows 10 and 11 machines, and any of them without the August 2026 or a later monthly update is still open to it. Like any LPE bug it needs an initial foothold first, but footholds are cheap, so a small business running normal Windows laptops is in scope.</p>
 
           <h3>What should we do this week?</h3>
-          <p>Finish the July 2026 Patch Tuesday rollout, especially the actively exploited CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint). Confirm Defender's engine is current (that covers RoguePlanet / CVE-2026-50656). Then remove local admin from everyday accounts, keep EDR and 24/7 monitoring running, keep phishing-resistant MFA in place, and watch MSRC for a LegacyHive fix.</p>
+          <p>Finish the July 2026 Patch Tuesday rollout, especially the actively exploited CVE-2026-56155 (AD FS) and CVE-2026-56164 (SharePoint). Confirm Defender's engine is current (that covers RoguePlanet / CVE-2026-50656). Then remove local admin from everyday accounts, keep EDR and 24/7 monitoring running, keep phishing-resistant MFA in place, and install the August 2026 or a later monthly update, which fixes LegacyHive.</p>
 
           <h3>How does LegacyHive connect to RoguePlanet and the July Patch Tuesday?</h3>
           <p>Same story. RoguePlanet (CVE-2026-50656) was the researcher's seventh public drop, a Defender race condition Microsoft closed out-of-band around July 9. Days later Microsoft shipped its largest-ever Patch Tuesday (570 fixes, three zero-days) on July 14, and LegacyHive dropped right after, continuing the pattern of releasing unpatched bugs to maximize the exposure window.</p>
 
           <div class="blog-post-cta">
             <h3>Want a second set of eyes before the next drop?</h3>
-            <p>30 minutes with an engineer with DoD infrastructure experience. We'll confirm your Windows fleet has the July 2026 updates and a current Defender engine, check whether everyday users still have local admin, review your MFA and monitoring, and tell you plainly where the gaps are, so the next zero-day is a headline, not an incident.</p>
+            <p>30 minutes with an engineer with DoD infrastructure experience. We'll confirm your Windows fleet has the current monthly updates and a current Defender engine, check whether everyday users still have local admin, review your MFA and monitoring, and tell you plainly where the gaps are, so the next zero-day is a headline, not an incident.</p>
             <a href="https://calendly.com/ulises-ghosxt" target="_blank" rel="noopener noreferrer">
               <i class="fi fi-rs-calendar-day" aria-hidden="true"></i>
               Book your free assessment
@@ -578,7 +579,7 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/main.min.js?v=2026-12-14b" defer></script>
+    <script src="../assets/js/main.min.js?v=2026-12-24b" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <nav class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>

@@ -48,6 +48,12 @@ AI-citation, or Core Web Vitals impact. P2 is polish.
 - 2026-12-08: owner decision opened C-16 (rewrite the "Top 5" providers post, which ranks
   Ghosxt first on its own domain, as a neutral buyer's comparison guide; URL, the five
   providers and the FAQ question kept).
+- 2026-12-22: the last four posts under T-24 load the shared script, and `_headers` drops
+  their inline hash (the fifth, on cyber insurance, was retired and redirected in #324).
+  New evidence for that finding: their old inline script opened the phone menu with the
+  class `open` while the stylesheet expects `active`, so tapping the menu button dimmed the
+  page and showed no menu. Closed: T-24. Its consent banner check no longer applies,
+  because the banner is gone from the site.
 
 ## Assumptions made because the owner was not available to answer
 

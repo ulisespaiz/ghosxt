@@ -468,14 +468,7 @@ function solveProblemBox(box, moveFocus) {
 
     setTimeout(() => {
         box.style.display = 'none';
-        if (moveFocus) {
-            if (remaining.length) {
-                remaining[0].focus();
-            } else {
-                const link = document.querySelector('#successState .reset-btn');
-                if (link) link.focus();
-            }
-        }
+        if (moveFocus && remaining.length) remaining[0].focus();
     }, 100);
 
     if (problemsSolved === 5) {
@@ -484,15 +477,9 @@ function solveProblemBox(box, moveFocus) {
             const successState = document.getElementById('successState');
             if (successState) {
                 successState.classList.add('show');
-            }
-            const solutionsSection = document.getElementById('solutionsSection');
-            if (solutionsSection) {
-                setTimeout(() => {
-                    solutionsSection.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }, 500);
+                // The link can only take focus once its panel is visible.
+                const link = successState.querySelector('.reset-btn');
+                if (moveFocus && link) link.focus();
             }
         }, 600);
     }

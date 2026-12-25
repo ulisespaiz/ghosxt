@@ -1,0 +1,572 @@
+/* Find the 10 risks (/find-the-risks): the building, the things you can click,
+   the card that opens and the written list under the game.
+
+   The building is drawn like the server racks on the home page: a thin black
+   frame around white boxes. Every line in the drawings keeps the same weight at
+   any size (vector-effect), so a phone gets the same drawing, not a thinner one.
+
+   Rooms sit side by side from 1080px and stack below that. The breakpoint is
+   repeated in find-the-risks.js. */
+
+.risks-hero.location-hero {
+  padding-bottom: 2rem;
+}
+
+.find-game {
+  --find-line: 1.5px;
+  padding: 2rem 24px 3rem;
+  border-bottom: 1px solid var(--ghosxt-black);
+  /* The script holds the page still when a card moves between rooms. */
+  overflow-anchor: none;
+}
+
+.find-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.find-game h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--ghosxt-black);
+}
+
+.find-help {
+  margin: 0.5rem 0 0;
+  max-width: 860px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.find-game [hidden] {
+  display: none;
+}
+
+/* ------ COUNTER, HINT, START OVER ------ */
+
+.find-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  background: var(--ghosxt-white);
+}
+
+.find-count {
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ghosxt-black);
+}
+
+.find-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--ghosxt-black);
+  border-radius: 6px;
+  background: var(--ghosxt-white);
+  color: var(--ghosxt-black);
+  font-family: var(--font-family-2);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.find-btn:hover {
+  border-color: var(--ghosxt-red-0, #b71c1c);
+  color: var(--ghosxt-red-0, #b71c1c);
+}
+
+/* ------ THE BUILDING ------ */
+
+.find-roof {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+.find-building {
+  display: grid;
+  gap: 3px;
+  padding: 3px;
+  border: var(--find-line) solid var(--ghosxt-black);
+}
+
+.find-room {
+  min-width: 0;
+  border: var(--find-line) solid var(--ghosxt-black);
+}
+
+/* The name plate is one unit of a rack: red panel, name, a light per risk. */
+.find-plate {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border-bottom: var(--find-line) solid var(--ghosxt-black);
+}
+
+.find-plate::before {
+  content: "";
+  width: 36px;
+  height: 100%;
+  border-right: var(--find-line) solid var(--ghosxt-black);
+  background: radial-gradient(circle, #fff 4px, transparent 4.5px) var(--ghosxt-red-0, #b71c1c);
+}
+
+.find-plate h3 {
+  margin: 0 auto 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ghosxt-black);
+}
+
+.find-lights {
+  display: flex;
+  gap: 6px;
+  padding-right: 12px;
+}
+
+.find-lights i {
+  width: 10px;
+  height: 10px;
+  border: var(--find-line) solid var(--ghosxt-red-0, #b71c1c);
+  border-radius: 50%;
+  background: var(--ghosxt-white);
+}
+
+.find-lights i.on {
+  background: var(--ghosxt-red-0, #b71c1c);
+}
+
+.find-scene {
+  position: relative;
+}
+
+/* One pen for every drawing: white boxes, black lines, dark red accents. */
+.find-scene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.find-game svg {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  font-family: Roboto, sans-serif;
+  font-weight: 700;
+}
+
+.find-game svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.find-game svg .n { fill: none; }
+.find-game svg .r { fill: #b71c1c; }
+.find-game svg .k { fill: #000; }
+.find-game svg path.k { stroke-width: 3; }
+.find-game svg .wl { stroke: #fff; }
+.find-game svg .wd { fill: #fff; stroke: none; }
+.find-game svg .rl { fill: none; stroke: #b71c1c; stroke-width: 2; }
+.find-game svg text { fill: #000; stroke: none; }
+.find-game svg text.w { fill: #fff; }
+.find-game svg text.rt { fill: #b71c1c; }
+.find-game svg text.s { font-weight: 500; }
+
+/* ------ THINGS TO CLICK: all alike, so nothing gives the answers away ------ */
+
+.find-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .find-spot:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.find-spot:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid #000;
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 5px #fff;
+}
+
+.find-spot.hinted {
+  outline: 3px dashed var(--ghosxt-red-0, #b71c1c);
+  outline-offset: -1px;
+}
+
+.find-mark {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--ghosxt-red-0, #b71c1c);
+  box-shadow: 0 0 0 1.5px #000;
+  color: #fff;
+  font-family: var(--font-family-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.find-mark.low {
+  top: auto;
+  bottom: 2px;
+}
+
+/* ------ THE CARD: another rack unit, with the number on its red panel ------ */
+
+.find-card {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  margin-top: 12px;
+  border: var(--find-line) solid var(--ghosxt-black);
+  background: var(--ghosxt-white);
+}
+
+.find-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: var(--find-line) solid var(--ghosxt-black);
+  background: var(--ghosxt-red-0, #b71c1c);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.find-card.fine .find-panel {
+  background: var(--ghosxt-white);
+  color: var(--ghosxt-black);
+  font-size: 1rem;
+}
+
+.find-body {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.find-body h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--ghosxt-black);
+}
+
+.find-body p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.find-game .find-ghost,
+.find-list .find-ghost {
+  font-weight: 500;
+  color: var(--ghosxt-red-0, #b71c1c);
+}
+
+.find-body .find-fix {
+  margin-top: 0.75rem;
+}
+
+.find-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.find-more a,
+.find-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ghosxt-red-0, #b71c1c);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------ TEN OF TEN ------ */
+
+.find-done {
+  margin-top: 12px;
+  padding: 3px;
+  border: var(--find-line) solid var(--ghosxt-black);
+}
+
+.find-done > div {
+  padding: 1.75rem 1.25rem;
+  border: var(--find-line) solid var(--ghosxt-black);
+  text-align: center;
+}
+
+.find-done h3 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--ghosxt-black);
+}
+
+.find-done p {
+  max-width: 620px;
+  margin: 0.75rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.find-done p a {
+  color: var(--ghosxt-red-0, #b71c1c);
+  font-weight: 600;
+}
+
+.find-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.find-actions .find-btn {
+  padding: 0.875rem 1.5rem;
+}
+
+.find-score {
+  width: 100%;
+  max-width: 620px;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ghosxt-black);
+  font: inherit;
+  text-align: center;
+}
+
+/* ------ SPOILERS, THEN THE WRITTEN LIST ------ */
+
+.find-spoilers {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 24px;
+  background: var(--ghosxt-black);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.find-spoilers::before,
+.find-spoilers::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed #fff;
+}
+
+.find-list h3 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.375rem;
+  color: var(--ghosxt-black);
+}
+
+.find-items {
+  display: grid;
+  gap: 1rem;
+}
+
+.find-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  border: 1.5px solid var(--ghosxt-black);
+}
+
+.find-item > div {
+  padding: 1.25rem;
+}
+
+.find-list h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--ghosxt-black);
+}
+
+.find-list .find-item p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.find-list .find-item p:last-child {
+  margin: 0;
+}
+
+/* ------ SCREEN SIZES ------ */
+
+@media (max-width: 1079px) {
+  .risks-hero.location-hero {
+    padding: 1.75rem 24px 0.5rem;
+  }
+  .find-game {
+    padding: 1.5rem 8px 2rem;
+  }
+  .find-wrap {
+    max-width: 640px;
+  }
+  .find-game h2,
+  .find-help {
+    padding: 0 8px;
+  }
+  /* The counter and the hint stay within reach in the last room. */
+  .find-bar {
+    position: sticky;
+    top: 71px;
+    z-index: 90;
+    padding: 0.5rem 8px;
+  }
+  /* The Christmas lights hang a few pixels past the menu bar. Nudge what is on
+     the counter bar below the bulbs. A transform, so nothing on the page moves
+     and nothing counts as a layout shift. */
+  body:has(.snow-lights) .find-bar > * {
+    transform: translateY(6px);
+  }
+  .find-card {
+    margin: 3px 0 0;
+  }
+  .find-building .find-card {
+    margin: 0;
+    border-width: var(--find-line) 0 0;
+  }
+  .find-start {
+    display: none;
+  }
+  .find-panel {
+    align-items: flex-start;
+    padding-top: 0.875rem;
+  }
+}
+
+/* The menu bar is 10px shorter on phones. */
+@media (max-width: 767px) {
+  .find-bar {
+    top: 61px;
+  }
+}
+
+@media (max-width: 400px) {
+  .find-card,
+  .find-item {
+    grid-template-columns: 44px 1fr;
+  }
+  .find-btn {
+    padding-inline: 0.875rem;
+  }
+}
+
+@media (min-width: 1080px) {
+  .find-building {
+    grid-template-columns: 380fr 460fr 360fr;
+  }
+  /* Room for a card is kept open, so finding something moves nothing. */
+  .find-slot {
+    min-height: 212px;
+  }
+  .find-body {
+    padding: 1.25rem 1.5rem;
+  }
+  .find-card.found .find-body {
+    display: grid;
+    grid-template: auto 1fr / 5fr 6fr;
+    column-gap: 2.5rem;
+    align-content: start;
+  }
+  .find-card.found .find-fix {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .find-card.found .find-more {
+    grid-column: 2;
+  }
+  .find-items {
+    grid-template-columns: 1fr 1fr;
+  }
+  .find-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Small motion, only for visitors who have not asked for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .find-mark {
+    animation: find-pop 0.3s ease-out;
+  }
+  .find-spot.hinted {
+    animation: find-hint 0.5s ease-in-out infinite alternate;
+  }
+  .find-beep {
+    animation: find-beep 2.4s step-end infinite;
+  }
+  .find-fish {
+    animation: find-swim 5s ease-in-out infinite alternate;
+  }
+  .find-fish-b {
+    animation-duration: 7s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes find-pop {
+  from { transform: scale(0); }
+  70% { transform: scale(1.25); }
+}
+
+@keyframes find-hint {
+  to { outline-offset: -5px; }
+}
+
+/* Two beeps and a pause, never fully gone so it can always be seen. */
+@keyframes find-beep {
+  0%, 24% { opacity: 1; }
+  12%, 36% { opacity: 0.35; }
+}
+
+@keyframes find-swim {
+  from { transform: translateX(-4px); }
+  to { transform: translateX(6px); }
+}
+
+/* Without JavaScript there is no game, only the drawing and the list. */
+html:not(.js) .find-bar,
+html:not(.js) .find-slot {
+  display: none;
+}
+
+html:not(.js) .find-building {
+  margin-bottom: 1rem;
+}

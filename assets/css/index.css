@@ -3650,7 +3650,6 @@ a.reset-btn {
   font-size: 0.82rem;
   font-family: var(--font-family-2);
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .ctpat-promo-tag i {
@@ -4010,20 +4009,29 @@ a.reset-btn {
     height: 50px;
   }
 
+  /* Enlarged text wraps inside its box and stays on the screen. */
+  .floating-box {
+    white-space: normal;
+  }
+
   .floating-box:nth-child(1) {
     right: 30px;
     top: -10px;
   }
+  /* 2 and 4 sit against the left edge: set from the right, they ran off a
+     narrow screen. */
   .floating-box:nth-child(2) {
     top: 70px;
-    right: 150px;
+    right: auto;
+    left: 0;
   }
   .floating-box:nth-child(3) {
     top: 150px;
   }
   .floating-box:nth-child(4) {
     top: 230px;
-    right: 90px;
+    right: auto;
+    left: 0;
   }
   .floating-box:nth-child(5) {
     top: 290px;
@@ -5192,7 +5200,7 @@ main > div:not(.hero-section) .problem-badge .badge-container,
   }
 
   .ctpat-promo-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
     padding: 3rem 0;
   }

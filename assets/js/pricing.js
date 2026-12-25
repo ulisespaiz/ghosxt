@@ -250,14 +250,18 @@
   }
 
   /* ── CONTROLS ────────────────────────────────────────────── */
-  function setUsers(raw) {
-    const parsed = parseInt(raw);
+  /* `typing` is true while the visitor is still typing in the number field.
+     The field is then left alone: rewriting it on every keystroke turned a
+     typed 25 into 55 (the 2 was clamped up to 5 before the second digit
+     arrived). It is tidied to the 5-500 range on change (blur or Enter). */
+  function setUsers(raw, typing) {
+    const parsed = parseInt(raw, 10);
     const notice = document.getElementById('under5Notice');
     if (notice) notice.hidden = !(Number.isFinite(parsed) && parsed >= 1 && parsed < MIN_USERS);
     state.users = Math.max(MIN_USERS, Math.min(500, parsed || MIN_USERS));
     const ui = document.getElementById('userCount');
     const us = document.getElementById('userSlider');
-    if (ui) ui.value = state.users;
+    if (ui && !typing) ui.value = state.users;
     if (us) us.value = Math.min(state.users, 200);
     render();
   }
@@ -272,7 +276,7 @@
     if (stepUp)     stepUp.addEventListener('click',   () => setUsers(state.users + 1));
     if (userInput)  {
       userInput.addEventListener('change', () => setUsers(userInput.value));
-      userInput.addEventListener('input',  () => setUsers(userInput.value));
+      userInput.addEventListener('input',  () => setUsers(userInput.value, true));
     }
     if (userSlider) userSlider.addEventListener('input', () => setUsers(userSlider.value));
 
@@ -314,9 +318,23 @@
           }
         }
         render();
+        saveQuantities();
         trackEvent('pricing:addon', { addon: addonNameFromEl(item), action: cb.checked ? 'add' : 'remove' });
       });
     });
+
+    /* Back refills the tick boxes but not the quantities, which are plain
+       text, so keep those with the page's history entry. The pause keeps fast
+       clicking under Safari's limit on history updates. */
+    let saveTimer;
+    function saveQuantities() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const addonQuantities = [...document.querySelectorAll('.addon-item')]
+          .map(item => item.querySelector('.addon-qty')?.textContent);
+        history.replaceState({ ...history.state, addonQuantities }, '');
+      }, 200);
+    }
 
     /* Qty +/- buttons */
     document.querySelectorAll('.addon-qty-btn').forEach(btn => {
@@ -328,6 +346,7 @@
         qty = action === 'up' ? qty + 1 : Math.max(1, qty - 1);
         qtyEl.textContent = qty;
         render();
+        saveQuantities();
         trackEvent('pricing:addon', { addon: addonNameFromEl(btn.closest('.addon-item')), action: 'qty', quantity: qty });
       });
     });
@@ -348,11 +367,22 @@
       });
     }
 
-    /* Set Professional as default selected */
-    const proRadio = document.querySelector('input[name="tier"][value="professional"]');
-    if (proRadio) proRadio.checked = true;
-    state.tier = 'professional';
+    /* After Back the browser refills the fields without telling the page, so
+       the total still showed the default plan. Read what is selected. */
+    window.addEventListener('pageshow', () => {
+      const tier = document.querySelector('input[name="tier"]:checked');
+      if (tier) state.tier = tier.value;
+      document.querySelectorAll('.addon-item').forEach((item, i) => {
+        const ticked = item.querySelector('input[type="checkbox"]')?.checked;
+        item.querySelector('.addon-qty-wrap')?.classList.toggle('hidden', !ticked);
+        const qtyEl = item.querySelector('.addon-qty');
+        if (ticked && qtyEl) qtyEl.textContent = history.state?.addonQuantities?.[i] || '1';
+      });
+      if (userInput) setUsers(userInput.value, true);
+    });
 
+    /* The default plan is set in the HTML. Setting it here undid the choice
+       Firefox had already refilled. */
     render();
   }
 

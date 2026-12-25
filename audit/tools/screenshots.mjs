@@ -551,7 +551,11 @@ async function waitForImages(page, timing, frozen) {
 // the clock is also paused right after install, before navigation. Page timers
 // then advance only through the two clock.runFor calls in captureJob.
 // pauseAt must be later than the clock's current time, which has moved a few ms.
-const CLOCK_START_MS = Date.parse('2026-01-01T12:00:00Z');
+// The date must be one with nothing on in the season calendar (SEASONS in
+// assets/js/main.js), or every capture shows a holiday effect. It used to be
+// January 1, which is New Year. audit/tests/calendar.test.mjs reads this line and
+// fails if an entry is on within a day of it.
+const CLOCK_START_MS = Date.parse('2026-03-03T12:00:00Z');
 const CLOCK_AFTER_SETTLE_MS = 2000;
 const CLOCK_AFTER_SCROLL_MS = 1000;
 
@@ -616,6 +620,9 @@ async function captureJob(state, job, file) {
         path: part,
         fullPage: opts.fullPage,
         type: 'png',
+        // Finish script-driven animations too (element.animate), which the
+        // stylesheet above cannot stop: the footer ghost peeks once.
+        animations: 'disabled',
         timeout: SHOT_TIMEOUT_MS,
       }),
     );

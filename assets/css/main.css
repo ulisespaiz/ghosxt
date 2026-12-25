@@ -746,8 +746,7 @@ body:has(.top-banner.hidden) .hero-section {
   transition: transform 0.2s ease;
 }
 
-.navbar-dropdown:hover .dropdown-trigger i,
-.navbar-dropdown:focus-within .dropdown-trigger i {
+.navbar-dropdown.open .dropdown-trigger i {
   transform: rotate(180deg);
 }
 
@@ -768,10 +767,52 @@ body:has(.top-banner.hidden) .hero-section {
   z-index: 1051;
 }
 
-.navbar-dropdown:hover .dropdown-menu,
-.navbar-dropdown:focus-within .dropdown-menu {
+/* Bridges the 12px between the label and the menu (plus the menu's border).
+   Without it a slow mouse crossed a dead strip and the menu closed. */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  height: 13px;
+}
+
+/* .open is set by main.js on the first tap of a touch screen. */
+.navbar-dropdown.open .dropdown-menu {
   opacity: 1;
   visibility: visible;
+}
+
+/* Only where something can hover. A touch-only screen counts the last tap as
+   hover, which held the menu open, even after going Back to the page. */
+@media (any-hover: hover) {
+  .navbar-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navbar-dropdown:hover .dropdown-trigger i {
+    transform: rotate(180deg);
+  }
+}
+
+/* Keyboard focus only. :focus-within also matched after a right or middle
+   click on an item and left the menu stuck open over the page. */
+.navbar-dropdown:has(:focus-visible) .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.navbar-dropdown:has(:focus-visible) .dropdown-trigger i {
+  transform: rotate(180deg);
+}
+
+@supports not selector(:has(a)) {
+  .navbar-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .dropdown-item {
@@ -979,13 +1020,19 @@ body:has(.top-banner.hidden) .hero-section {
 
 .navbar-mobile-menu {
   display: none;
-  position: fixed;
-  top: 72px;
+  /* Hung from the header's bottom border, so it can never cover the X. Fixed
+     at 72px, it did on the posts with the red strip above the header, and
+     tapping the X there opened the Home link underneath. */
+  position: absolute;
+  top: calc(100% + 1px);
   left: 0;
   right: 0;
   background: var(--ghosxt-white);
   border-bottom: 1px solid var(--ghosxt-black);
   max-height: calc(100vh - 72px);
+  /* 100vh on a phone is the height with the browser bars hidden, which put
+     the last menu items under the bar. dvh is the height on screen now. */
+  max-height: calc(100dvh - 72px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -1000,6 +1047,13 @@ body:has(.top-banner.hidden) .hero-section {
    scrolling: the lower links overlap and become unreachable. */
 .navbar-mobile-menu > * {
   flex-shrink: 0;
+}
+
+/* The red strip (45 to 49px) pushes the header down until the page is
+   scrolled; keep the last menu items on screen there too. */
+.top-banner:not(.hidden) ~ .navbar .navbar-mobile-menu {
+  max-height: calc(100vh - 121px);
+  max-height: calc(100dvh - 121px);
 }
 
 .navbar-mobile-menu.active {
@@ -1019,10 +1073,10 @@ body:has(.top-banner.hidden) .hero-section {
   }
 }
 
+/* overflow alone stops the page scrolling behind the menu. position: fixed
+   also sent the page back to the top, so visitors lost their place. */
 body.menu-open {
   overflow: hidden;
-  position: fixed;
-  width: 100%;
 }
 
 .navbar-overlay {
@@ -1221,7 +1275,6 @@ footer {
 .footer-links li {
   font-size: 0.95rem;
   font-family: var(--font-family-2);
-  z-index: 1000;
 }
 
 .footer-links a {
@@ -1375,8 +1428,8 @@ footer {
   }
 
   .navbar-mobile-menu {
-    top: 62px;
     max-height: calc(100vh - 62px);
+    max-height: calc(100dvh - 62px);
   }
 
   .navbar-logo {
@@ -1388,9 +1441,6 @@ footer {
     height: 42px;
   }
 
-  /* Open the menu flush under the 60px bar (62px with its border). A
-     leftover 109px offset left a strip of the page showing between the bar
-     and the menu. */
   .navbar-mobile-menu {
     padding: 12px 24px 32px 24px;
   }
@@ -1573,10 +1623,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
-
   .footer-column-title {
     font-size: 0.9rem;
   }
@@ -1682,7 +1728,6 @@ footer {
   transition:
     background 0.2s ease,
     transform 0.15s ease;
-  white-space: nowrap;
 }
 
 .footer-cta-btn:hover {
@@ -1830,9 +1875,17 @@ footer {
   }
 }
 
-@media (max-width: 400px) {
+/* Phones: two columns while their longest words fit side by side. When a visitor
+   enlarges the text they wrap to one, so the page does not slide sideways. */
+@media (max-width: 480px) {
   .footer-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .footer-column {
+    flex: 1 1 34%;
+    min-width: min-content;
   }
 }
 
@@ -2229,6 +2282,10 @@ body.no-mobile-cta-bar .mobile-cta-bar {
     bottom: 24px !important;
   }
 }
+/* It covered the end of the phone menu's last button. */
+body.menu-open .scroll-to-top {
+  display: none;
+}
 
 /* The header phone button is desktop-only (>968px). On mobile and tablet the
    sticky bottom bar carries Call + Book, so the header number inherits the
@@ -2311,7 +2368,10 @@ html .reveal {
     translate 0.5s ease;
 }
 
-html .reveal.is-visible {
+/* :focus-within because the keyboard can reach a block at the very bottom of
+   the screen before main.js counts it as scrolled into view. */
+html .reveal.is-visible,
+html .reveal:focus-within {
   opacity: 1;
   translate: none;
 }

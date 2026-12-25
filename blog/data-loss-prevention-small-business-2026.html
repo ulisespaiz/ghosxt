@@ -27,9 +27,9 @@
     <link rel="preload" href="/assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ghosxt:roboto-preload -->
     <link rel="preload" href="/assets/fonts/uicons-rs-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-24b" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,7 +44,7 @@
             "author": { "@type": "Person", "name": "Ulises Paiz", "url": "https://ghosxt.com/about", "@id": "https://ghosxt.com/#ulises-paiz" },
             "publisher": { "@id": "https://ghosxt.com/#business" },
             "datePublished": "2026-08-08",
-            "dateModified": "2026-08-08",
+            "dateModified": "2026-12-22",
             "articleSection": "Cybersecurity",
             "keywords": "data loss prevention small business, DLP for small business, what is DLP, Microsoft 365 DLP, Google Workspace DLP, stopping data leaks, insider data loss, Salinas, Monterey, Central Coast"
           },
@@ -80,7 +80,7 @@
                 "name": "Does Microsoft 365 or Google Workspace already include DLP?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Microsoft 365 Business Premium includes Microsoft Purview DLP policies that can detect sensitive data types like Social Security and credit card numbers across email, OneDrive, and SharePoint. Google Workspace Business Plus includes equivalent DLP rules for Gmail and Drive. Most small businesses already pay for this and have never turned it on."
+                  "text": "Yes. Microsoft 365 Business Premium includes Microsoft Purview DLP policies that can detect sensitive data types like Social Security and credit card numbers across email, OneDrive, and SharePoint. Google Workspace has DLP rules for Drive in its Enterprise Standard and Plus and Frontline Standard and Plus editions, not in Business Plus. If you are on one of those plans, you already pay for this, and there is a good chance nobody has turned it on."
                 }
               },
               {
@@ -257,7 +257,7 @@
           </div>
           <div class="author-bio-box">
             <!-- ghosxt:author-bio -->
-            <img src="../assets/img/ulises.avif" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
+            <img src="../assets/img/ulises.webp" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
             <p>Ulises Paiz is the owner and sole engineer at Ghosxt, a Salinas, CA managed IT and cybersecurity provider. He holds an M.S. in Cybersecurity and Information Assurance (WGU, 2026) and nine industry certifications including CompTIA SecurityX, CySA+, and Microsoft AZ-104, with prior DoD and federal contractor infrastructure experience. <a href="/about">More about Ulises &rarr;</a></p>
           </div>
         </div>
@@ -268,7 +268,7 @@
             <span class="quickfix-label">TL;DR: your data doesn't need a hacker to leave</span>
             <h2>Most small business data loss isn't a breach. It's a well-meaning employee emailing a spreadsheet home to finish it over the weekend, uploading a client file to a personal Google Drive, or pasting contract terms into a chatbot. Data loss prevention (DLP) is the set of policies that catches that movement before the data is gone for good.</h2>
             <ul>
-              <li><strong>You probably already pay for it.</strong> Microsoft 365 Business Premium and Google Workspace Business Plus both ship with DLP policies built in. Most small businesses have never turned them on.</li>
+              <li><strong>You probably already pay for it.</strong> Microsoft 365 Business Premium ships with DLP policies built in. Most small businesses have never turned them on.</li>
               <li><strong>Accidental beats malicious, by a wide margin.</strong> A careless file transfer is far more common than a departing employee deliberately stealing a client list, though DLP catches both.</li>
               <li><strong>Alerting is worth as much as blocking.</strong> A policy that tells you the moment a Social Security number leaves the building is valuable even before you get to the point of blocking it outright.</li>
             </ul>
@@ -294,7 +294,7 @@
 
           <h2>What a real DLP setup looks like without a security team</h2>
 
-          <p>For a small business, DLP is not a new product to buy, it's a set of policies to turn on inside tools already being paid for. Microsoft 365 Business Premium includes Microsoft Purview DLP, which can scan outbound email, SharePoint, and OneDrive for patterns like Social Security numbers, credit card numbers, and driver's license formats, and either block the send, warn the user with a policy tip, or quietly log it for review, all before it becomes a fully open question of where the data went. Google Workspace Business Plus includes an equivalent set of rules for Gmail and Drive. Neither requires custom engineering to stand up, just someone deciding which data types matter and turning the relevant rules on, which is exactly the kind of configuration most tenants are eligible for and simply never complete.</p>
+          <p>For a small business, DLP is not a new product to buy, it's a set of policies to turn on inside tools already being paid for. Microsoft 365 Business Premium includes Microsoft Purview DLP, which can scan outbound email, SharePoint, and OneDrive for patterns like Social Security numbers, credit card numbers, and driver's license formats, and either block the send, warn the user with a policy tip, or quietly log it for review, all before it becomes a fully open question of where the data went. On Google Workspace, <a href="https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive" target="_blank" rel="noopener noreferrer">DLP rules for Drive</a> come with the Enterprise and Frontline editions, not with Business Plus. Neither requires custom engineering to stand up, just someone deciding which data types matter and turning the relevant rules on, which is exactly the kind of configuration most tenants are eligible for and simply never complete.</p>
 
           <p>Beyond the built-in email and storage rules, a working setup adds a few more habits: restrict USB write access on workstations that don't need it, route AI usage toward an approved, business-tier tool with logging instead of leaving it to whatever's free and public, and put an alert on unusual mass downloads from SharePoint or Drive, the kind of bulk pull that precedes both a careless mistake and a deliberate one. None of this requires a dedicated analyst watching a dashboard all day. It requires the policies to exist and someone to glance at what they catch.</p>
 
@@ -308,7 +308,7 @@
             <li>The <a href="/blog/employee-offboarding-it-security-checklist-small-business">employee offboarding checklist</a>, for closing the exact window where departing-employee data loss happens.</li>
           </ul>
 
-          <p>We help small businesses across <a href="/salinas">Salinas</a>, <a href="/monterey">Monterey</a>, <a href="/santa-cruz">Santa Cruz</a>, <a href="/watsonville">Watsonville</a>, and <a href="/san-jose">San Jose</a>, and the rest of the Central Coast turn on the DLP controls already sitting unused in Microsoft 365 and Google Workspace, so protecting customer and company data doesn't depend on hoping everyone remembers where files are supposed to go.</p>
+          <p>We help small businesses across <a href="/salinas">Salinas</a>, <a href="/monterey">Monterey</a>, <a href="/santa-cruz">Santa Cruz</a>, <a href="/watsonville">Watsonville</a>, and <a href="/san-jose">San Jose</a>, and the rest of the Central Coast turn on the DLP controls already sitting unused in the Microsoft 365 and Google Workspace plans that include them, so protecting customer and company data doesn't depend on hoping everyone remembers where files are supposed to go.</p>
 
           <h2>FAQs about data loss prevention for small business</h2>
 
@@ -319,7 +319,7 @@
           <p>Small businesses need it more than the marketing around it suggests, because they usually have no dedicated security staff watching where data goes. A single employee emailing a client list to a personal account or pasting contract terms into a chatbot can do as much damage at a 10-person company as at a 1,000-person one, with far less capacity to detect or recover from it.</p>
 
           <h3>Does Microsoft 365 or Google Workspace already include DLP?</h3>
-          <p>Yes. Microsoft 365 Business Premium includes Microsoft Purview DLP policies that can detect sensitive data types like Social Security and credit card numbers across email, OneDrive, and SharePoint. Google Workspace Business Plus includes equivalent DLP rules for Gmail and Drive. Most small businesses already pay for this and have never turned it on.</p>
+          <p>Yes. Microsoft 365 Business Premium includes Microsoft Purview DLP policies that can detect sensitive data types like Social Security and credit card numbers across email, OneDrive, and SharePoint. Google Workspace has DLP rules for Drive in its Enterprise Standard and Plus and Frontline Standard and Plus editions, not in Business Plus. If you are on one of those plans, you already pay for this, and there is a good chance nobody has turned it on.</p>
 
           <h3>What's the difference between DLP and encryption?</h3>
           <p>Encryption protects data if a device or account is stolen, by making the content unreadable without the right key. DLP protects data while it's actively being used, by watching where it moves and stopping or flagging risky transfers before they happen. A business needs both; encryption alone does nothing to stop an authorized employee from emailing a spreadsheet to the wrong place.</p>
@@ -515,7 +515,7 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/main.min.js?v=2026-12-14b" defer></script>
+    <script src="../assets/js/main.min.js?v=2026-12-24b" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <nav class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>

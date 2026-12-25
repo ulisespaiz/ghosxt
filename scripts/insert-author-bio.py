@@ -26,7 +26,7 @@ MARKER = "<!-- ghosxt:author-bio -->"
 BIO_HTML = f"""
           <div class="author-bio-box">
             {MARKER}
-            <img src="../assets/img/ulises.avif" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
+            <img src="../assets/img/ulises.webp" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
             <p>Ulises Paiz is the owner and sole engineer at Ghosxt, a Salinas, CA managed IT and cybersecurity provider. He holds an M.S. in Cybersecurity and Information Assurance (WGU, 2026) and nine industry certifications including CompTIA SecurityX, CySA+, and Microsoft AZ-104, with prior DoD and federal contractor infrastructure experience. <a href="../about.html">More about Ulises &rarr;</a></p>
           </div>"""
 

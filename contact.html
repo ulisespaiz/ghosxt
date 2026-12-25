@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#ffffff" />
 
     <!-- PRIMARY SEO -->
-    <title>Contact Ghosxt | Free IT Assessment – California</title>
-    <meta name="description" content="Contact Ghosxt to schedule a free IT assessment for your California small business, straight answers, no sales scripts.">
+    <title>Contact Ghosxt: Free IT Assessment, Monterey County</title>
+    <meta name="description" content="Book a free IT assessment or a 30-minute call, or send a message. You reach the owner directly, 8am to 6pm Pacific. Monterey County and surrounding areas.">
     <link rel="canonical" href="https://ghosxt.com/contact">
     <link rel="alternate" type="application/rss+xml" title="Ghosxt Blog" href="https://ghosxt.com/feed.xml" />
 
@@ -17,15 +17,15 @@
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ghosxt.com/contact">
-    <meta property="og:title" content="Contact Ghosxt | Free IT Assessment for California Small Businesses">
-    <meta property="og:description" content="Schedule a free IT assessment with Ghosxt. No sales scripts, straight answers from engineers who know your stack.">
+    <meta property="og:title" content="Contact Ghosxt">
+    <meta property="og:description" content="Book a free IT assessment or a 30-minute call, or send a message. You reach the owner directly, 8am to 6pm Pacific. Monterey County and surrounding areas.">
     <meta property="og:image" content="https://ghosxt.com/assets/img/og/contact.png">
     <meta property="og:site_name" content="Ghosxt">
 
     <!-- TWITTER CARD -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contact Ghosxt | Free IT Assessment">
-    <meta name="twitter:description" content="Schedule a free IT assessment with Ghosxt. No sales scripts, straight answers from engineers.">
+    <meta name="twitter:title" content="Contact Ghosxt">
+    <meta name="twitter:description" content="Book a free IT assessment or a 30-minute call, or send a message. You reach the owner directly, 8am to 6pm Pacific. Monterey County and surrounding areas.">
     <meta name="twitter:image" content="https://ghosxt.com/assets/img/og/contact.png">
 
     <!-- FAVICON -->
@@ -43,9 +43,9 @@
     <!-- FONTS -->
 
     <!-- STYLESHEETS -->
-    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-14b">
-    <link rel="stylesheet" href="assets/css/contact.min.css?v=2026-12-14b">
-    <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-14b">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-24b">
+    <link rel="stylesheet" href="assets/css/contact.min.css?v=2026-12-24b">
+    <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-24b">
 
     <!-- STRUCTURED DATA -->
     <script type="application/ld+json">
@@ -152,7 +152,7 @@
           "name": "Do you require long-term contracts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. While we recommend at least 3-6 months to properly architect and stabilize your infrastructure, we don't lock clients into multi-year contracts. Good service should earn your continued business, not a contract."
+            "text": "No multi-year contracts. Our standard agreement is 12 months at the listed price, with no price increases during that first term. Leaving early costs 50% of the remaining months; after the first 12 months, you can cancel anytime with 30 days written notice and no fee. If you want no commitment, month-to-month is available from day one at +15%."
           }
         },
         {
@@ -664,7 +664,7 @@
                         <i class="fi fi-rs-angle-small-down faq-icon"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>No. While we recommend at least 3-6 months to properly architect and stabilize your infrastructure, we don't lock clients into multi-year contracts. Good service should earn your continued business, not a contract.</p>
+                        <p>No multi-year contracts. Our standard agreement is 12 months at the listed price, with no price increases during that first term. Leaving early costs 50% of the remaining months; after the first 12 months, you can cancel anytime with 30 days written notice and no fee. If you want no commitment, month-to-month is available from day one at +15%.</p>
                     </div>
                 </div>
 
@@ -885,7 +885,7 @@
       </div>
     </footer>
 
-    <script src="assets/js/main.min.js?v=2026-12-14b" defer></script>
+    <script src="assets/js/main.min.js?v=2026-12-24b" defer></script>
     <script>
         // FAQ Accordion Functionality
         document.addEventListener('DOMContentLoaded', function() {
@@ -899,7 +899,7 @@
                     faqItems.forEach(otherItem => {
                         if (otherItem !== item && otherItem.classList.contains('active')) {
                             otherItem.classList.remove('active');
-                   
+                            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
                         }
                     });
                     
@@ -925,6 +925,8 @@
             function setStatus(message, kind) {
                 status.textContent = message;
                 status.dataset.kind = kind || '';
+                // It sits under the button, often below the bottom of the screen.
+                if (message) status.scrollIntoView({ block: 'nearest' });
             }
 
             form.addEventListener('submit', async function (e) {
@@ -936,7 +938,9 @@
                 const data = new FormData(form);
                 const token = data.get('cf-turnstile-response');
                 if (!token) {
-                    setStatus('Please complete the security check above.', 'error');
+                    setStatus(window.turnstile
+                        ? 'Please complete the security check above, or email sales@ghosxt.com.'
+                        : 'The security check has not loaded yet. Please wait a moment and try again, or email sales@ghosxt.com.', 'error');
                     return;
                 }
 
@@ -949,16 +953,19 @@
                         body: data,
                         headers: { Accept: 'application/json' },
                     });
+                    // The server accepts a security check answer once, so a retry needs a
+                    // new one. After a dropped connection the old one is usually unused.
+                    if (window.turnstile) window.turnstile.reset();
                     if (res.ok) {
                         form.reset();
-                        if (window.turnstile) window.turnstile.reset();
                         setStatus('Thanks, we received your message. We reply as soon as possible, straight from the owner.', 'success');
                         document.dispatchEvent(new CustomEvent('contact:success'));
                     } else {
                         let msg = 'Something went wrong. Please try again or email sales@ghosxt.com.';
                         try {
                             const body = await res.json();
-                            if (body && body.error) msg = body.error + '. Please try again or email sales@ghosxt.com.';
+                            if (body && body.fields && body.fields.email) msg = 'Please check your email address and send again, or email sales@ghosxt.com.';
+                            else if (body && body.error) msg = body.error + '. Please try again or email sales@ghosxt.com.';
                         } catch (_) {}
                         setStatus(msg, 'error');
                     }

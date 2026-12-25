@@ -27,9 +27,9 @@
     <link rel="preload" href="/assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ghosxt:roboto-preload -->
     <link rel="preload" href="/assets/fonts/uicons-rs-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-14b" />
-    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="../assets/css/main.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="../assets/css/blog.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="../assets/css/icons.min.css?v=2026-12-24b" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -257,7 +257,7 @@
           </div>
           <div class="author-bio-box">
             <!-- ghosxt:author-bio -->
-            <img src="../assets/img/ulises.avif" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
+            <img src="../assets/img/ulises.webp" alt="Ulises Paiz" width="56" height="56" loading="lazy" />
             <p>Ulises Paiz is the owner and sole engineer at Ghosxt, a Salinas, CA managed IT and cybersecurity provider. He holds an M.S. in Cybersecurity and Information Assurance (WGU, 2026) and nine industry certifications including CompTIA SecurityX, CySA+, and Microsoft AZ-104, with prior DoD and federal contractor infrastructure experience. <a href="/about">More about Ulises &rarr;</a></p>
           </div>
         </div>
@@ -304,7 +304,7 @@
 
           <p><strong>On tooling:</strong> KnowBe4 is the dominant platform and prices start around $20&ndash;25 per user per year at the entry tier, roughly $300&ndash;500 per year for a 15&ndash;20 person team. Proofpoint Security Awareness Training and IRONSCALES are strong alternatives with different pricing models. Your managed IT provider likely has a platform license that covers phishing simulation as part of a managed security services package; ask whether it is included before buying separately. The platform matters less than the cadence: a basic quarterly program run consistently outperforms an enterprise platform that sends one campaign and is never reviewed.</p>
 
-          <p>One practical note: do not announce the simulations in advance or tell employees when campaigns are live. The moment your team knows a test is coming, they switch from realistic behavior to test-taking behavior. The value of the simulation is measuring and shaping how your team actually responds to email under normal working conditions.</p>
+          <p>One practical note: do not announce the simulations in advance or tell employees when campaigns are live. The moment your team knows a test is coming, they switch from realistic behavior to test-taking behavior. The value of the simulation is measuring and shaping how your team actually responds to email under normal working conditions. For the habits that have nothing to do with email, our <a href="/find-the-risks">find the 10 risks game</a> takes about two minutes in a staff meeting.</p>
 
           <h2>FAQs about phishing simulations for small business</h2>
 
@@ -515,50 +515,7 @@
         </div>
       </div>
     </footer>
-    <script>
-      // Mobile nav toggle
-      const mobileToggle = document.getElementById("mobileToggle");
-      const mobileMenu = document.getElementById("mobileMenu");
-      const navbarOverlay = document.getElementById("navbarOverlay");
-      function openMenu() {
-        mobileMenu.classList.add("open");
-        navbarOverlay.classList.add("active");
-        mobileToggle.setAttribute("aria-expanded", "true");
-        mobileToggle.setAttribute("aria-label", "Close navigation menu");
-        document.body.style.overflow = "hidden";
-      }
-      function closeMenu() {
-        mobileMenu.classList.remove("open");
-        navbarOverlay.classList.remove("active");
-        mobileToggle.setAttribute("aria-expanded", "false");
-        mobileToggle.setAttribute("aria-label", "Open navigation menu");
-        document.body.style.overflow = "";
-      }
-      mobileToggle.addEventListener("click", () => {
-        if (mobileMenu.classList.contains("open")) closeMenu();
-        else openMenu();
-      });
-      navbarOverlay.addEventListener("click", closeMenu);
-      document.querySelectorAll(".mobile-accordion-trigger").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const expanded = btn.getAttribute("aria-expanded") === "true";
-          document.querySelectorAll(".mobile-accordion-trigger").forEach((b) => {
-            b.setAttribute("aria-expanded", "false");
-            b.nextElementSibling.style.maxHeight = null;
-          });
-          if (!expanded) {
-            btn.setAttribute("aria-expanded", "true");
-            btn.nextElementSibling.style.maxHeight = btn.nextElementSibling.scrollHeight + "px";
-          }
-        });
-      });
-      // Scroll to top
-      const scrollBtn = document.getElementById("scrollToTop");
-      window.addEventListener("scroll", () => {
-        scrollBtn.classList.toggle("visible", window.scrollY > 400);
-      });
-      scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    </script>
+    <script src="../assets/js/main.min.js?v=2026-12-24b" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <nav class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>
