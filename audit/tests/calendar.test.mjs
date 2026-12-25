@@ -499,6 +499,51 @@ for (const file of ['main.js', 'main.min.js']) {
   });
 }
 
+/* ------ The Patch Tuesday banner ------ */
+
+test('patch tuesday: that Tuesday to that Friday, each of 24 months', () => {
+  const line = SEASONS.filter((entry) => entry.id === 'patch-tuesday');
+  assert.equal(line.length, 1);
+  assert.deepEqual([line[0].slot, line[0].file, MOVES[line[0].slot]], ['banner', 'patch-tuesday', false]);
+  for (const tuesday of SECOND_TUESDAYS.slice(0, 24)) {
+    const midnight = (more) => {
+      const d = at(tuesday + 'T00:00');
+      d.setDate(d.getDate() + more);
+      return d;
+    };
+    const on = (moment) => whatsOn(line, { ...visit('2026-12-01'), now: moment });
+    assert.equal(on(new Date(midnight(-1).getTime() + 12 * 36e5)).length, 0, 'the Monday before ' + tuesday);
+    assert.equal(on(new Date(midnight(0) - 1)).length, 0, 'the last moment of Monday ' + tuesday);
+    for (let i = 0; i < 4; i += 1) {
+      for (const moment of [midnight(i), new Date(midnight(i + 1) - 1)]) {
+        const [entry] = on(moment);
+        assert.ok(entry, moment.toString());
+        assert.deepEqual([entry.data.from, entry.until], [+midnight(0), +midnight(4)], moment.toString());
+      }
+    }
+    assert.equal(midnight(4).getDay(), 6);
+    assert.equal(on(midnight(4)).length, 0, 'Saturday after ' + tuesday);
+  }
+});
+
+for (const file of ['main.js', 'main.min.js']) {
+  test(file + ' adds the patch tuesday file with its two times', () => {
+    const ending = file.replace('main', '');
+    const { added, page } = visitPage(file, '2027-01-12');
+    assert.deepEqual(added, [{
+      src: 'https://ghosxt.com/assets/js/patch-tuesday' + ending + '?v=2026-12-24a',
+      data: { from: String(+new Date(2027, 0, 12)), until: String(+new Date(2027, 0, 16)) },
+    }]);
+    assert.equal(page.ghosxtSeason('banner'), 'patch-tuesday');
+    assert.deepEqual(visitPage(file, '2027-01-11').added, []);
+    assert.deepEqual(visitPage(file, '2027-01-16').added, []);
+    assert.deepEqual(visitPage(file, '2027-01-12', { store: { 'patch-tuesday': 'off' } }).added, []);
+    assert.deepEqual(visitPage(file, '2027-01-12', { location: { pathname: '/ransomware-recovery' } }).added, []);
+    // Still text, so reduced motion still gets it.
+    assert.equal(visitPage(file, '2027-01-12', { calm: true }).added.length, 1);
+  });
+}
+
 /* ------ All of the above in other time zones ------ */
 
 // Skipped in the copies it starts, or they would start copies too.
