@@ -7,7 +7,10 @@
 
    It must not move the page. Where a page has the "Existing client" strip, the
    line goes inside it and is taken straight back out if the strip changed
-   height. Elsewhere it is a bar laid over the empty space at the top of the
+   height. Where there is no room for both, on phones, it has the strip to
+   itself on Patch Tuesday and the day after, and the x brings the support line
+   back. To see the two days after that on a preview, add
+   ?season=patch-tuesday&at=late. Elsewhere it is a bar laid over the empty space at the top of the
    page, left out when there is not enough of it. The x keeps it away until the
    tab is closed. Nothing is sent. */
 (function () {
@@ -21,6 +24,17 @@
   const month = from.getFullYear() + '-' + from.getMonth();
   // main.js says when ?season=patch-tuesday is why this is running.
   const preview = document.currentScript.dataset.preview === '1';
+
+  // A preview starts on day one. "at=late" shows it as days three and four.
+  const late = preview && new URLSearchParams(location.search).get('at') === 'late';
+
+  // audit/tests/patch-tuesday.test.mjs cuts out and runs what is between these two marks.
+  // ALONE BEGINS
+  // The first moment the banner may no longer stand in the strip without the
+  // support line: Thursday 00:00. Counted in calendar days, because clocks change.
+  const aloneEnds = (from) => new Date(from.getFullYear(), from.getMonth(), from.getDate() + 2).getTime();
+  const mayStandAlone = (now, from) => now < aloneEnds(from);
+  // ALONE ENDS
 
   const page = (path) => path.replace(/(\.html|\/)$/, '');
 
@@ -125,7 +139,8 @@
         '.ptb-hide{position:absolute;right:0;top:max(0px,calc(50% - 22px));z-index:2;width:44px;height:44px;margin:0;padding:0 0 5px;border:0;background:none;color:#000;font:400 22px/1 Roboto,sans-serif;cursor:pointer;touch-action:manipulation}',
         '.ptb-hide:hover{color:#b71c1c}',
         '.ptb-hide:focus-visible{outline:3px solid #000;outline-offset:-4px}',
-        '@media print{.ptb-bar,.ptb-news,.ptb-hide{display:none}}',
+        // On paper the support line stays. Where the banner stood alone, it does.
+        '@media print{.ptb-bar,.ptb-hide,.ptb-news:has(~.ptb-help){display:none}}',
       ].join('\n'),
     });
 
@@ -138,7 +153,8 @@
       ? [...title(), /[.!?]$/.test(report.title) ? ' ' : '. ', link('Read the report'), '.']
       : [make('strong', {}, 'Patch Tuesday.'), ' ', link('See our report'), '.']));
     const hide = make('button', { type: 'button', className: 'ptb-hide' }, '\u00d7');
-    hide.setAttribute('aria-label', 'Hide the Patch Tuesday notice');
+    const name = 'Hide the Patch Tuesday notice';
+    hide.setAttribute('aria-label', name);
 
     let bar = null;
     let own = null;
@@ -153,16 +169,20 @@
       own = null;
     };
 
-    // The full support line first, the short one next, no banner last. All in
-    // one task, so nothing that does not fit is ever painted.
+    // The full support line first, the short one next, then for two days the
+    // banner by itself, and no banner last. All in one task, so nothing that
+    // does not fit is ever painted.
     const fitStrip = () => {
       restore();
       const height = strip.getBoundingClientRect().height;
       const words = Array.from(strip.childNodes);
-      for (const help of lines) {
+      const choices = !late && mayStandAlone(Date.now(), from) ? [...lines, null] : lines;
+      for (const help of choices) {
         own = words;
         strip.classList.add('ptb-on');
-        strip.replaceChildren(news, ' ', help, hide);
+        strip.replaceChildren(...(help ? [news, ' ', help, hide] : [news, hide]));
+        // Alone, the x is the only way back to the support link.
+        hide.setAttribute('aria-label', help ? name : name + ' and show the support link');
         if (Math.abs(strip.getBoundingClientRect().height - height) < 0.5) return;
         restore();
       }
@@ -229,7 +249,8 @@
       else fitBar();
       if (!held || document.activeElement === focused) return;
       const href = focused.getAttribute('href');
-      const again = focused.isConnected ? focused : home.querySelector(href ? 'a[href="' + href + '"]' : '.ptb-hide');
+      // Where the support link has just made way, the x is what brings it back.
+      const again = focused.isConnected ? focused : (href && home.querySelector('a[href="' + href + '"]')) || home.querySelector('.ptb-hide') || home.querySelector('a');
       if (again) again.focus({ preventScroll: true });
     };
 
@@ -257,8 +278,11 @@
       if (bar) bar.remove();
       style.remove();
     };
+    // A tab left open: gone after Friday, and in the strip the support line is
+    // back from Thursday.
     const expire = () => {
       if (Date.now() >= until) remove();
+      else if (strip) refit();
     };
 
     hide.addEventListener('click', () => {
@@ -310,6 +334,7 @@
     // Pages that animate their first screen get a second look.
     if (bar) setTimeout(refit, 2000);
     setTimeout(remove, until - Date.now());
+    if (strip && mayStandAlone(Date.now(), from)) setTimeout(refit, aloneEnds(from) - Date.now());
     document.addEventListener('visibilitychange', expire);
   };
 

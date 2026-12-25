@@ -78,6 +78,43 @@ test('the newest report as a stand-in, only with the preview flag', () => {
   assert.equal(chosen([EXPLAINER], true, march), null);
 });
 
+/* ------ How long the banner may stand in the strip by itself ------ */
+
+const two = read('patch-tuesday.js').match(/\/\/ ALONE BEGINS([\s\S]*?)\/\/ ALONE ENDS/);
+assert.ok(two, 'patch-tuesday.js has its ALONE BEGINS and ALONE ENDS marks');
+const { aloneEnds, mayStandAlone } = new Function(two[1] + '; return { aloneEnds, mayStandAlone };')();
+
+test('alone on Patch Tuesday and the day after, not from Thursday 00:00', () => {
+  const from = tuesday();
+  assert.equal(mayStandAlone(+new Date(2027, 0, 12, 0, 0, 0), from), true);
+  assert.equal(mayStandAlone(+new Date(2027, 0, 13, 23, 59, 59, 999), from), true);
+  assert.equal(mayStandAlone(+new Date(2027, 0, 14, 0, 0, 0), from), false);
+  assert.equal(mayStandAlone(+new Date(2027, 0, 15, 12), from), false);
+});
+
+test('two calendar days, also in a week when the clocks change', () => {
+  try {
+    // No real second Tuesday holds a change in these zones, so take the days
+    // around one: 47 and 49 hours in California, and Santiago, where a day
+    // starts at 01:00.
+    for (const [zone, month, day, hours] of [
+      ['America/Los_Angeles', 2, 13, 47],
+      ['America/Los_Angeles', 10, 6, 49],
+      ['America/Santiago', 8, 4, 47],
+    ]) {
+      process.env.TZ = zone;
+      const from = new Date(2027, month, day);
+      const end = new Date(2027, month, day + 2);
+      assert.equal(aloneEnds(from), +end, zone + ' ' + month);
+      assert.equal((end - from) / 36e5, hours, zone + ' ' + month);
+      assert.equal(mayStandAlone(+end - 1, from), true);
+      assert.equal(mayStandAlone(+end, from), false);
+    }
+  } finally {
+    process.env.TZ = 'America/Los_Angeles';
+  }
+});
+
 /* ------ The whole file, as a page runs it ------ */
 
 // What the tab keeps after one visit. The stand-in page has no <main>, so
