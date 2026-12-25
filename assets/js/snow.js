@@ -4,7 +4,7 @@
    up to Christmas. The day after is a melt: no new flakes, the piles thin out
    by the visitor's clock and drip, and what is knocked off stays off.
 
-   main.js fetches this file only inside the dates in its SNOW list, so
+   main.js fetches this file only inside the dates in its SEASONS list, so
    outside them nothing here is downloaded and nothing needs to be taken down.
    It is never loaded for visitors who prefer reduced motion or are saving
    data, or on pages about ransomware, where someone may be having a real one.
