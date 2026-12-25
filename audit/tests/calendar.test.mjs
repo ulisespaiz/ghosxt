@@ -532,7 +532,7 @@ for (const file of ['main.js', 'main.min.js']) {
     const { added, page } = visitPage(file, '2027-01-12');
     assert.deepEqual(added, [{
       src: 'https://ghosxt.com/assets/js/patch-tuesday' + ending + '?v=2026-12-24a',
-      data: { from: +new Date(2027, 0, 12), until: +new Date(2027, 0, 16) },
+      data: { from: String(+new Date(2027, 0, 12)), until: String(+new Date(2027, 0, 16)) },
     }]);
     assert.equal(page.ghosxtSeason('banner'), 'patch-tuesday');
     assert.deepEqual(visitPage(file, '2027-01-11').added, []);

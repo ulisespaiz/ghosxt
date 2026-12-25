@@ -19,55 +19,79 @@
   const from = new Date(Number(document.currentScript.dataset.from));
   const until = Number(document.currentScript.dataset.until);
   const month = from.getFullYear() + '-' + from.getMonth();
-  const preview = /^(localhost|127\.0\.0\.1|.+\.workers\.dev)$/.test(location.hostname) &&
-    new URLSearchParams(location.search).get('season') === ID;
+  // main.js says when ?season=patch-tuesday is why this is running.
+  const preview = document.currentScript.dataset.preview === '1';
 
   const page = (path) => path.replace(/(\.html|\/)$/, '');
 
-  /* ------ THE REPORT: the newest one in the feed for this month ------ */
+  /* ------ THE REPORT: this month's, out of the feed ------ */
 
-  const pick = (xml) => {
+  // audit/tests/patch-tuesday.test.mjs cuts out and runs what is between these two marks.
+  // REPORT BEGINS
+  // posts: { path, title, date } from the feed. from: midnight of the run's
+  // Tuesday. The address has to name that month and year, and the post cannot
+  // be older than that Tuesday. Of several, the first published is the report
+  // and the rest are follow-ups.
+  const choose = (posts, from, preview) => {
+    const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    const address = (month, year) => new RegExp('^/blog/' + month + '-' + year + '-patch-tuesday(-[\\w-]*)?(\\.html)?$');
+    const dated = posts.map((post) => ({ path: post.path, title: post.title, time: new Date(post.date).getTime() }))
+      .filter((post) => post.title && !Number.isNaN(post.time))
+      .sort((a, b) => a.time - b.time);
+    // Publishing dates are midnight UTC, so the Tuesday is too: by local time,
+    // California would get the day before.
+    const tuesday = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+    const wanted = address(MONTHS[from.getMonth()], from.getFullYear());
+    const found = dated.find((post) => wanted.test(post.path) && post.time >= tuesday);
+    if (found || !preview) return found || null;
+    // Only for ?season=patch-tuesday: "today" may be in a month with no report
+    // yet, so show the newest there is. Real visits never do.
+    const any = address('(' + MONTHS.join('|') + ')', '\\d{4}');
+    return dated.filter((post) => any.test(post.path)).pop() || null;
+  };
+  // REPORT ENDS
+
+  const read = (xml) => {
     const feed = new DOMParser().parseFromString(xml, 'text/xml');
     if (feed.querySelector('parsererror') || !feed.querySelector('channel')) throw new Error('not a feed');
     const field = (item, name) => ((item.querySelector(name) || {}).textContent || '').trim();
-    const reports = Array.from(feed.querySelectorAll('item')).map((item) => {
+    return Array.from(feed.querySelectorAll('item')).map((item) => {
       let path = '';
       try {
+        // The path alone, so a preview stays on the preview.
         path = new URL(field(item, 'link'), location.origin).pathname;
       } catch (_) {}
-      return { path: path, title: field(item, 'title'), date: new Date(field(item, 'pubDate')) };
-    // The path alone, so a preview stays on the preview.
-    }).filter((one) => /^\/blog\/[\w-]*patch-tuesday[\w-]*(\.html)?$/.test(one.path) && one.title && !Number.isNaN(one.date.getTime()))
-      .sort((a, b) => b.date - a.date);
-    // Publishing dates are midnight UTC: read them in UTC, or California gets
-    // the day before.
-    const found = reports.find((one) => one.date.getUTCFullYear() === from.getFullYear() && one.date.getUTCMonth() === from.getMonth());
-    if (found) return { report: found, keep: true };
-    // Only for ?season=patch-tuesday on a preview: "today" may be in a month
-    // with no report yet, so show the newest there is. Real visits never do.
-    return { report: preview ? reports[0] : null, keep: !preview };
+      return { path: path, title: field(item, 'title'), date: field(item, 'pubDate') };
+    });
   };
 
   // Kept for the tab: a report for the rest of the session, "not published
-  // yet" for an hour.
+  // yet" for an hour, a feed that failed for ten minutes. A preview keeps
+  // nothing, so it always shows what the feed holds now.
+  const remember = (what) => {
+    if (preview) return;
+    try {
+      sessionStorage.setItem(CACHE, JSON.stringify(Object.assign({ month: month }, what)));
+    } catch (_) {}
+  };
+
   const find = async () => {
     try {
-      const kept = JSON.parse(sessionStorage.getItem(CACHE));
-      if (kept && kept.month === month && (kept.path || Date.now() - kept.at < 36e5)) return kept.path ? kept : null;
+      const kept = !preview && JSON.parse(sessionStorage.getItem(CACHE));
+      if (kept && kept.month === month && (kept.path || Date.now() < kept.again)) return kept.path ? kept : null;
     } catch (_) {}
     const giveUp = new AbortController();
     const timer = setTimeout(() => giveUp.abort(), 4000);
     try {
       const answer = await fetch('/feed.xml', { signal: giveUp.signal });
-      if (!answer.ok) return null;
-      const { report, keep } = pick(await answer.text());
-      if (keep) {
-        try {
-          sessionStorage.setItem(CACHE, JSON.stringify({ month: month, at: Date.now(), path: report && report.path, title: report && report.title }));
-        } catch (_) {}
-      }
+      if (!answer.ok) throw new Error('no feed');
+      const report = choose(read(await answer.text()), from, preview);
+      remember(report ? { path: report.path, title: report.title } : { again: Date.now() + 36e5 });
       return report;
     } catch (_) {
+      // A tick later: leaving the page also cuts the fetch off, and that is
+      // not the feed's fault.
+      setTimeout(() => remember({ again: Date.now() + 6e5 }), 0);
       return null;
     } finally {
       clearTimeout(timer);
@@ -90,6 +114,9 @@
 
     const style = make('style', {
       textContent: [
+        // For reduced motion main.css gives everything a very short transition,
+        // and a height read right after a change would be the old one.
+        '.ptb-still,.ptb-still *,.ptb-bar,.ptb-bar *{transition:none!important}',
         '.ptb-on{position:relative;padding-left:46px;padding-right:46px}',
         '.ptb-bar{position:absolute;left:0;width:100%;box-sizing:border-box;z-index:890}',
         '.ptb-news,.ptb-help{display:inline-block;margin:0 .6em}',
@@ -146,22 +173,28 @@
       const box = bar.getBoundingClientRect();
       const bottom = Math.max(box.bottom, hide.getBoundingClientRect().bottom) + 2;
       const inZone = (rect) => rect.width > 1 && rect.height > 1 && rect.top < bottom && rect.bottom > box.top + 0.5;
-      // The menu bar, the cookie notice and the Call bar float above the page.
+      // The cookie notice and the Call bar float above the page.
       const floats = (node) => {
         for (let at = node; at && at !== document.body; at = at.parentElement) {
-          if (at.matches('.navbar') || getComputedStyle(at).position === 'fixed') return true;
+          if (getComputedStyle(at).position === 'fixed') return true;
         }
         return false;
       };
       const range = document.createRange();
-      return Array.from(document.body.querySelectorAll('*')).some((node) => {
-        if (bar.contains(node) || node.matches('script,style,noscript')) return false;
-        const rects = Array.from(node.childNodes).filter((child) => child.nodeType === 3 && child.data.trim()).flatMap((child) => {
-          range.selectNodeContents(child);
-          return Array.from(range.getClientRects());
-        });
+      const inWords = (child) => {
+        if (child.nodeType !== 3 || !child.data.trim()) return false;
+        range.selectNodeContents(child);
+        return Array.from(range.getClientRects()).some(inZone);
+      };
+      const inWay = (node) => {
+        if (node === bar || node.matches('script,style,noscript,.navbar')) return false;
         const rect = node.getBoundingClientRect();
-        let hit = rects.some(inZone);
+        // Only the top of the page can be under the bar: a box that starts well
+        // below it is skipped with all that is in it. This is what keeps the
+        // look short on long pages.
+        if (rect.top > bottom + 200) return false;
+        if (!rect.width && !rect.height && getComputedStyle(node).display === 'none') return false;
+        let hit = Array.from(node.childNodes).some(inWords);
         if (!hit && inZone(rect)) {
           const css = getComputedStyle(node);
           // A full-width background is scenery. A smaller box is something.
@@ -170,18 +203,20 @@
               (css.backgroundImage !== 'none' || !/^(rgba\(0, 0, 0, 0\)|rgb\(255, 255, 255\))$/.test(css.backgroundColor) ||
                 parseFloat(css.borderTopWidth) > 0 || css.boxShadow !== 'none'));
         }
-        return hit && getComputedStyle(node).visibility !== 'hidden' && !floats(node);
-      });
+        if (hit && getComputedStyle(node).visibility !== 'hidden' && !floats(node)) return true;
+        return Array.from(node.children).some(inWay);
+      };
+      return Array.from(document.body.children).some(inWay);
     };
 
     const fitBar = () => {
-      bar.style.top = '';
-      bar.style.visibility = 'hidden';
       // Level with the top of <main>, also where main centres its children
-      // (the 404 page).
+      // (the 404 page). Written only when it is off, so a refit on a page that
+      // has not changed makes no work for the browser.
       const off = main.getBoundingClientRect().top - bar.getBoundingClientRect().top;
-      if (off) bar.style.top = bar.offsetTop + off + 'px';
-      if (!covers()) bar.style.visibility = '';
+      if (Math.abs(off) > 0.5) bar.style.top = bar.offsetTop + off + 'px';
+      const hidden = covers() ? 'hidden' : '';
+      if (bar.style.visibility !== hidden) bar.style.visibility = hidden;
     };
 
     const fit = () => {
@@ -198,6 +233,7 @@
       if (again) again.focus({ preventScroll: true });
     };
 
+    let watch = null;
     let queued = false;
     const refit = () => {
       if (queued) return;
@@ -209,8 +245,15 @@
     };
     const remove = () => {
       window.removeEventListener('resize', refit);
+      document.removeEventListener('visibilitychange', expire);
       if (document.fonts) document.fonts.removeEventListener('loadingdone', refit);
+      if (watch) watch.disconnect();
       restore();
+      if (strip) {
+        // Let the old padding land before transitions come back.
+        strip.getBoundingClientRect();
+        strip.classList.remove('ptb-still');
+      }
       if (bar) bar.remove();
       style.remove();
     };
@@ -224,8 +267,21 @@
       } catch (_) {}
       const held = document.activeElement === hide;
       remove();
-      // A keyboard user lands on the link that was next to the x.
-      if (held && support) support.focus({ preventScroll: true });
+      if (!held) return;
+      // A keyboard user lands on the link that was next to the x, or where
+      // there was none, at the start of the page's content.
+      if (support) {
+        support.focus({ preventScroll: true });
+        return;
+      }
+      main.setAttribute('tabindex', '-1');
+      main.style.outline = 'none';
+      main.addEventListener('blur', () => {
+        main.removeAttribute('tabindex');
+        main.style.outline = '';
+        if (!main.getAttribute('style')) main.removeAttribute('style');
+      }, { once: true });
+      main.focus({ preventScroll: true });
     });
 
     document.head.appendChild(style);
@@ -236,12 +292,20 @@
       const full = make('span', { className: 'ptb-help' }, ...Array.from(strip.childNodes, (node) => node.cloneNode(true)));
       const brief = make('span', { className: 'ptb-help' }, 'Existing client? ', make('a', { href: support.getAttribute('href') }, 'Get support'), '.');
       lines = [full, brief];
+      strip.classList.add('ptb-still');
     } else {
       bar = make('div', { className: 'existing-client-callout ptb-bar' }, news, hide);
       main.prepend(bar);
     }
     fit();
-    window.addEventListener('resize', refit);
+    // A new window width, text made larger, or anything that moves the top of
+    // the page: all of them change the size of one of these.
+    if ('ResizeObserver' in window) {
+      watch = new ResizeObserver(refit);
+      (strip ? [strip] : [bar, main, document.querySelector('.navbar')]).forEach((node) => node && watch.observe(node));
+    } else {
+      window.addEventListener('resize', refit);
+    }
     if (document.fonts) document.fonts.addEventListener('loadingdone', refit);
     // Pages that animate their first screen get a second look.
     if (bar) setTimeout(refit, 2000);
