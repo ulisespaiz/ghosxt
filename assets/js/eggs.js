@@ -347,6 +347,7 @@
     const day = now.getDate();
     const weekday = now.getDay();
     if (now.getMonth() === 9 && day === 31) return ["Happy Halloween. If the lights ever go out for real, know who you're calling first.", 'dark'];
+    if (now.getMonth() === 11 && day >= 23 && day <= 25) return ["Happy holidays. Attackers like an empty office, so lock the screens before you lock the door.", 'frost'];
     if (weekday === 5 && day === 13) return ["Friday the 13th. Skip the ladders and test a backup: restore one real file today.", 'restore'];
     // Patch Tuesday is the second Tuesday of the month.
     if (weekday === 2 && day > 7 && day < 15) return ["It's Patch Tuesday. Microsoft's monthly fixes land today, so save your work and restart when it asks.", 'reboot'];
@@ -357,6 +358,7 @@
   const TITLES = {
     chase: 'Caught me.',
     dark: 'You found me.',
+    frost: 'Thanks. It was cold in there.',
     quiz: 'Good eye.',
     reboot: 'Turned it off and on again.',
     restore: 'Restored from backup.',
@@ -464,7 +466,7 @@
   const CSS = [
     'body{--gx-bottom:24px}',
     // While the ghost is out, its spot in the footer is empty.
-    '.footer-brand img{visibility:hidden}',
+    '.footer-brand img,.footer-brand .snow-hat{visibility:hidden}',
     '.gx-card,.gx-pill{box-sizing:border-box;background:#fff;color:#000;border:1px solid rgba(0,0,0,.14);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.22);font-family:Roboto,sans-serif;font-size:16px;line-height:1.5;font-weight:400;text-align:left}',
     '.gx-card{position:fixed;right:24px;bottom:var(--gx-bottom);z-index:100001;width:370px;padding:54px 20px 14px;border-left:4px solid #b71c1c;animation:gx-rise .35s ease-out}',
     '.gx-card:focus,.gx-card:focus-visible{outline:none;border-radius:12px}',
@@ -498,6 +500,8 @@
     '.gx-find{position:absolute;margin:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}',
     '.gx-stage{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100002;overflow:hidden;touch-action:none;animation:gx-fade .2s ease-out}',
     '.gx-dark{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(0,0,0,0) 70px,rgba(0,0,0,.6) 115px,rgba(0,0,0,.97) 165px)}',
+    '.gx-ice{position:absolute;left:0;top:0;width:100%;height:100%;cursor:grab}',
+    '.gx-behind{position:absolute;left:50%;top:42%;margin:-48px 0 0 -48px}',
     '.gx-run{position:fixed;left:0;top:0;z-index:100002;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}',
 
     '.gx-tv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100002}',
@@ -566,6 +570,8 @@
     svg.appendChild(lids);
     bob.appendChild(el('img', '', { src: LOGO, alt: '', width: '96', height: '96' }));
     bob.appendChild(svg);
+    // Set by snow.js over the holidays.
+    if (window.ghosxtHat) bob.appendChild(window.ghosxtHat());
     ghost.appendChild(bob);
 
     const look = (x, y) => whites.forEach((mover) => {
@@ -633,6 +639,96 @@
       });
       scope.add(stage);
       lights.focus({ preventScroll: true });
+    },
+
+    // The window frosts over with the ghost behind it. Wipe it clear.
+    frost(scope, next) {
+      const stage = el('div', 'gx-stage', { 'role': 'dialog', 'aria-modal': 'true', 'aria-label': 'The window frosted over.' });
+      const behind = el('div', 'gx-behind');
+      const ice = el('canvas', 'gx-ice', { 'aria-hidden': 'true' });
+      const pill = el('div', 'gx-pill');
+      const defrost = button('gx-btn', 'Defrost', () => next());
+      const wide = ice.width = window.innerWidth;
+      const high = ice.height = window.innerHeight;
+      const pen = ice.getContext('2d');
+      const glass = pen.createRadialGradient(wide / 2, high / 2, 0, wide / 2, high / 2, Math.hypot(wide, high) / 2);
+      glass.addColorStop(0, 'rgba(226,237,245,.9)');
+      glass.addColorStop(1, 'rgba(190,213,230,.98)');
+      pen.fillStyle = glass;
+      pen.fillRect(0, 0, wide, high);
+      // Frost ferns: six arms with twigs, thickest near the edges.
+      pen.strokeStyle = '#fff';
+      pen.lineCap = 'round';
+      for (let i = 0; i < Math.min(wide * high / 5000, 260); i += 1) {
+        const edge = Math.random() < 0.6;
+        const side = Math.random() < 0.5;
+        const near = edge ? Math.pow(Math.random(), 2) * 0.25 : Math.random();
+        const flip = Math.random() < 0.5 ? near : 1 - near;
+        const size = between(10, edge ? 58 : 30);
+        pen.save();
+        pen.translate(wide * (side ? flip : Math.random()), high * (side ? Math.random() : flip));
+        pen.rotate(between(0, Math.PI));
+        pen.globalAlpha = between(0.35, 0.9);
+        pen.lineWidth = between(0.8, 2);
+        pen.beginPath();
+        for (let arm = 0; arm < 6; arm += 1) {
+          pen.moveTo(0, 0);
+          pen.lineTo(0, -size);
+          [0.35, 0.55, 0.75].forEach((at) => {
+            const twig = size * (1 - at) * 0.6;
+            pen.moveTo(-twig, -size * at - twig);
+            pen.lineTo(0, -size * at);
+            pen.lineTo(twig, -size * at - twig);
+          });
+          pen.rotate(Math.PI / 3);
+        }
+        pen.stroke();
+        pen.restore();
+      }
+      pen.globalCompositeOperation = 'destination-out';
+      pen.lineWidth = 92;
+      pen.lineJoin = 'round';
+      // Count the 46px squares the hand has crossed. A third is enough.
+      const wiped = new Set();
+      const enough = Math.ceil(wide / 46) * Math.ceil(high / 46) / 3;
+      let from = null;
+      const wipe = (event) => {
+        const to = [event.clientX, event.clientY];
+        const start = from || to;
+        pen.beginPath();
+        pen.moveTo(start[0], start[1]);
+        pen.lineTo(to[0] + 0.01, to[1]);
+        pen.stroke();
+        const steps = Math.ceil(Math.hypot(to[0] - start[0], to[1] - start[1]) / 23) || 1;
+        for (let i = 0; i <= steps; i += 1) {
+          const x = start[0] + (to[0] - start[0]) * i / steps;
+          const y = start[1] + (to[1] - start[1]) * i / steps;
+          [-23, 23].forEach((dx) => [-23, 23].forEach((dy) => {
+            wiped.add(Math.floor((x + dx) / 46) + ',' + Math.floor((y + dy) / 46));
+          }));
+        }
+        from = to;
+      };
+      ice.addEventListener('pointerdown', (event) => {
+        ice.setPointerCapture(event.pointerId);
+        from = null;
+        wipe(event);
+      });
+      // A mouse wipes as it moves. A finger has to touch the glass anyway.
+      ice.addEventListener('pointermove', (event) => {
+        wipe(event);
+        if (wiped.size >= enough) next();
+      });
+      ice.addEventListener('pointerleave', () => { from = null; });
+      stage.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') event.preventDefault();
+      });
+      behind.appendChild(makeGhost(scope));
+      pill.appendChild(el('span', '', {}, 'Wipe the frost.'));
+      pill.appendChild(defrost);
+      [behind, ice, pill].forEach((node) => stage.appendChild(node));
+      scope.add(stage);
+      defrost.focus({ preventScroll: true });
     },
 
     // Old television: the picture collapses to a line, then comes back.
@@ -805,6 +901,10 @@
   ];
 
   const WORDS = {
+    // Not a word anyone types: the Christmas Day gift on the home page asks for it.
+    gift(card, open) {
+      card.say('Merry Christmas.', "I wrapped you a tested backup. Some assembly required: restore one real file and make sure it opens.", [['What else?', open]], true);
+    },
     phish(card, open) {
       const mail = el('div', 'gx-mail', { role: 'group', 'aria-label': 'Practice email' });
       let left = 3;
