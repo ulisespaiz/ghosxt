@@ -544,6 +544,42 @@ for (const file of ['main.js', 'main.min.js']) {
   });
 }
 
+/* ------ New Year's Eve ------ */
+
+test('new year: December 31 00:00 to January 1 23:59, three years running', () => {
+  for (const year of [2026, 2027, 2028]) {
+    const on = (now) => whatsOn(SEASONS, visit(now)).find((entry) => entry.id === 'new-year');
+    assert.equal(on(year + '-12-30T23:59:59'), undefined);
+    assert.equal(on((year + 1) + '-01-02T00:00:00'), undefined);
+    for (const now of [year + '-12-31T00:00:00', year + '-12-31T23:59:59', (year + 1) + '-01-01T00:00:00', (year + 1) + '-01-01T23:59:59']) {
+      const entry = on(now);
+      assert.ok(entry, now);
+      assert.deepEqual([entry.slot, entry.file], ['sky', 'newyear'], now);
+      assert.deepEqual([entry.data.midnight, entry.until], [+new Date(year + 1, 0, 1), +new Date(year + 1, 0, 2)], now);
+    }
+  }
+});
+
+test('new year: it has the sky to itself', () => {
+  for (const now of ['2026-12-31T10:00', '2027-01-01T10:00']) {
+    assert.deepEqual(whatsOn(SEASONS, visit(now)).filter((entry) => entry.slot === 'sky').map((entry) => entry.id), ['new-year'], now);
+  }
+});
+
+for (const file of ['main.js', 'main.min.js']) {
+  test(file + ' adds newyear with midnight and its end', () => {
+    const { added, page, store } = visitPage(file, '2026-12-31');
+    assert.deepEqual(added, [{
+      src: 'https://ghosxt.com/assets/js/newyear' + file.replace('main', '') + '?v=2026-12-24a',
+      data: { midnight: String(+new Date(2027, 0, 1)), until: String(+new Date(2027, 0, 2)) },
+    }]);
+    assert.equal(page.ghosxtSeason('sky'), 'new-year');
+    store['new-year'] = 'off';
+    assert.equal(page.ghosxtSeason('sky'), null);
+    assert.deepEqual(visitPage(file, '2026-12-31', { store: { 'new-year': 'off' } }).added, []);
+  });
+}
+
 /* ------ All of the above in other time zones ------ */
 
 // Skipped in the copies it starts, or they would start copies too.
