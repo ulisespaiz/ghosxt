@@ -4,7 +4,8 @@
 #   static-checks   title and meta length, CSP hash drift, business entity JSON-LD drift
 #                   (scripts/apply-entity.py --check), em dashes, [VERIFY] markers,
 #                   dental targeting, gated as "no worse than the base branch" where
-#                   main is not yet clean.
+#                   main is not yet clean. Also the unit tests for the season calendar and
+#                   Patch Tuesday banner (node --test, audit/tests), which must simply pass.
 #   html-validate   html-validate over every served page with .htmlvalidate.json.
 #   links           local crawl of the built site: broken internal links, sitemap entries
 #                   that do not return 200, orphans, redirect chains.
@@ -66,6 +67,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
       - name: Resolve base ref
         id: base
         run: |
@@ -116,6 +120,8 @@ jobs:
             if grep -niwE 'dental|dentist|dentists' "$f" >/dev/null; then echo "::error file=$f::dental targeting"; bad=1; fi
           done
           exit $bad
+      - name: Unit tests for the season calendar and Patch Tuesday banner
+        run: node --test audit/tests/*.mjs
 
   html-validate:
     name: HTML validation
