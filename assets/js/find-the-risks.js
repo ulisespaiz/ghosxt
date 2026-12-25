@@ -100,13 +100,29 @@
     setTimeout(() => { status.textContent = text; }, 50);
   };
 
+  // How low something may end: above the phone's Call bar, and above anything
+  // floating in its way. The season effects add their controls ("Stop the snow",
+  // the New Year pill) after that bar, once the page has loaded, and a visitor
+  // can stop them at any time, so look each time. Their falling snow and paper
+  // let clicks through and cover the whole screen, so those do not count.
+  const floor = (box) => {
+    const bar = document.querySelector('.mobile-cta-bar');
+    let bottom = window.innerHeight - (bar ? bar.offsetHeight : 0) - 12;
+    document.querySelectorAll('.mobile-cta-bar ~ *').forEach((node) => {
+      const style = getComputedStyle(node);
+      if (style.position !== 'fixed' || style.pointerEvents === 'none') return;
+      const over = node.getBoundingClientRect();
+      if (over.top > window.innerHeight / 2 && over.left < box.right && over.right > box.left) bottom = Math.min(bottom, over.top - 12);
+    });
+    return bottom;
+  };
+
   // Bring something into view, moving the page as little as possible: under the
-  // menu (and the sticky counter on a phone) and above the phone's Call bar.
+  // menu (and the sticky counter on a phone) and above whatever is at the foot.
   const show = (node) => {
     const box = node.getBoundingClientRect();
-    const bar = document.querySelector('.mobile-cta-bar');
     const top = wide.matches ? 84 : find('.find-bar').offsetHeight + 80;
-    const bottom = window.innerHeight - (bar ? bar.offsetHeight : 0) - 12;
+    const bottom = floor(box);
     let by = Math.max(0, box.bottom - bottom);
     if (box.top - by < top) by = box.top - top;
     if (by) window.scrollBy({ top: by, behavior: calm.matches ? 'instant' : 'smooth' });

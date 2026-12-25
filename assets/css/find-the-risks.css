@@ -449,6 +449,12 @@
     z-index: 90;
     padding: 0.5rem 8px;
   }
+  /* The Christmas lights hang a few pixels past the menu bar. Nudge what is on
+     the counter bar below the bulbs. A transform, so nothing on the page moves
+     and nothing counts as a layout shift. */
+  body:has(.snow-lights) .find-bar > * {
+    transform: translateY(6px);
+  }
   .find-card {
     margin: 3px 0 0;
   }
