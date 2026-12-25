@@ -12,17 +12,17 @@
    To look at it early, on a preview address only:
      ?season=new-year               the countdown to tonight's midnight
      ?season=new-year&at=midnight   ten seconds before midnight
-     ?season=new-year&at=day        January 1 */
+     ?season=new-year&at=day        January 1
+   "at" only works when the calendar says this is a preview. */
 (function () {
   const until = Number(document.currentScript.dataset.until);
   const midnight = Number(document.currentScript.dataset.midnight);
 
-  // The preview can move this file's clock. ghosxt.com ignores it.
+  // A preview can move this file's clock. The calendar decides what one is.
   let skew = 0;
-  if (/^(localhost|127\.0\.0\.1|.+\.workers\.dev)$/.test(location.hostname)) {
-    const asked = new URLSearchParams(location.search);
-    const at = { midnight: midnight - 10000, day: midnight + 432e5 }[asked.get('at')];
-    if (asked.get('season') === 'new-year' && at) skew = at - Date.now();
+  if (document.currentScript.dataset.preview === '1') {
+    const at = { midnight: midnight - 10000, day: midnight + 432e5 }[new URLSearchParams(location.search).get('at')];
+    if (at) skew = at - Date.now();
   }
   const now = () => Date.now() + skew;
   if (!midnight || now() >= until) return;
@@ -38,9 +38,8 @@
     '.nye-stop:focus-visible{outline:3px solid #000;outline-offset:2px}',
     // Phones: clear the Call and Book bar where the page has one.
     '@media (max-width:968px){.nye-pill{left:12px;bottom:calc(var(--mobile-cta-bar-height,61px) + 12px + env(safe-area-inset-bottom))}body.no-mobile-cta-bar .nye-pill{bottom:calc(12px + env(safe-area-inset-bottom))}}',
-    // The rack lights stop chasing and show how close midnight is.
-    '.stackedserver-wrapper .led.nye-led{animation:none;background:#fff}',
-    '.stackedserver-wrapper .led.nye-led.nye-lit{background:#b71c1c;box-shadow:0 0 0 1px #b71c1c}',
+    // Rack lights that midnight has reached hold steady. The rest chase as usual.
+    '.stackedserver-wrapper .led.nye-lit{animation:none;background:#b71c1c;box-shadow:0 0 0 1px #b71c1c}',
     '.nye-sky{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;pointer-events:none}',
     '.nye-pile[hidden]{display:none}.nye-pile{position:absolute;pointer-events:none;max-width:none;margin:0}',
     '@media print{.nye-sky,.nye-pile,.nye-pill,.snow-hat{display:none}}',
@@ -50,11 +49,14 @@
 
   const pill = document.createElement('div');
   pill.className = 'nye-pill';
+  pill.setAttribute('role', 'region');
+  pill.setAttribute('aria-label', 'New Year countdown');
   const text = document.createElement('span');
   text.className = 'nye-text';
   // The ticking numbers are not read out. The greeting is, once.
   const counter = document.createElement('span');
   counter.setAttribute('role', 'timer');
+  counter.setAttribute('aria-live', 'off');
   const greeting = document.createElement('span');
   greeting.setAttribute('role', 'status');
   text.append(counter, greeting);
@@ -65,6 +67,31 @@
   stop.setAttribute('aria-label', 'Stop the countdown');
   pill.append(text, stop);
 
+  // The last links on a page cannot be scrolled out from under the pill, so at
+  // the end of the page it moves up to the first space that is free of them. A
+  // transform: the page does not change and nothing counts as a layout shift.
+  let lift = 0;
+  const dodge = () => {
+    let up = 0;
+    const page = document.documentElement;
+    if (pill.isConnected && page.scrollHeight - window.innerHeight - window.scrollY < 120) {
+      const box = pill.getBoundingClientRect();
+      const home = box.top + lift;
+      const links = Array.from(document.querySelectorAll('footer a, footer button'), (link) => link.getBoundingClientRect())
+        .filter((link) => link.width && link.left < box.right + 4 && link.right > box.left - 4)
+        // Lowest first, so one pass climbs past each link in the way.
+        .sort((a, b) => b.bottom - a.bottom);
+      let top = home;
+      links.forEach((link) => {
+        if (link.top < top + box.height + 4 && link.bottom > top - 4) top = link.top - box.height - 6;
+      });
+      up = Math.round(home - top);
+    }
+    if (up === lift) return;
+    lift = up;
+    pill.style.transform = up ? 'translateY(' + -up + 'px)' : '';
+  };
+
   const two = (n) => String(n).padStart(2, '0');
   const clock = (seconds) => two(Math.floor(seconds / 3600)) + ':' + two(Math.floor(seconds / 60) % 60) + ':' + two(seconds % 60);
 
@@ -74,7 +101,7 @@
   let leds = [];
   let lit = 0;
   const unlight = () => {
-    leds.forEach((led) => led.classList.remove('nye-led', 'nye-lit'));
+    leds.forEach((led) => led.classList.remove('nye-lit'));
     leds = [];
   };
   // The lights of the racks this screen shows, in the order they come on: from
@@ -89,7 +116,6 @@
       });
     });
     leds = found.sort((a, b) => a[0] - b[0]).map((one) => one[1]);
-    leds.forEach((led) => led.classList.add('nye-led'));
   };
   const show = (share) => {
     lit = share;
@@ -97,6 +123,7 @@
     leds.forEach((led, i) => led.classList.toggle('nye-lit', i < count));
   };
   // Half the lights fill over December 31, the other half in the last minute.
+  // A light not reached yet is left alone, so no rack is ever darker than usual.
   const shareAt = (time) => {
     const left = midnight - time;
     if (left <= 60000) return 1 - 0.5 * Math.max(0, left) / 60000;
@@ -106,10 +133,8 @@
   /* ------ CONFETTI: paper in the air ------ */
 
   const between = (low, high) => low + Math.random() * (high - low);
-  const paper = (quiet) => {
+  const paper = () => {
     const roll = Math.random();
-    // On the headline black paper is rare: it would change the shape of letters.
-    if (quiet) return roll < 0.55 ? RED : roll < 0.92 ? '#fff' : '#000';
     return roll < 0.46 ? RED : roll < 0.72 ? '#000' : '#fff';
   };
   // One scrap: a flat rectangle, or a curl of ribbon. "face" is how much of a
@@ -165,7 +190,7 @@
     const ribbon = Math.random() < 0.22;
     return {
       ribbon,
-      color: paper(false),
+      color: paper(),
       long: ribbon ? between(18, 28) : between(8, 12),
       wide: ribbon ? between(2, 3.5) : between(5, 7),
       thick: 2.6,
@@ -214,6 +239,14 @@
   const PAD = 32; // room above each ledge
   const FULL = 16; // seconds from bare to full
   const piles = [];
+  // The boxes falling paper lands on, as the screen sees them. Read again only
+  // after something that can move them, not on every frame.
+  let landings = [];
+  let moved = true;
+  const stale = () => {
+    moved = true;
+  };
+  const MOVERS = ['scroll', 'transitionend', 'animationend', 'click', 'toggle'];
 
   // The height of a box's top edge at every pixel across, round corners included.
   const boxGround = (node) => {
@@ -225,9 +258,17 @@
     })];
   };
 
-  // The top of the ink at every pixel across, one list per line of text. Each
-  // letter is redrawn off screen exactly where the browser put it.
-  const textGround = (node) => {
+  // Which of the paper colours a letter is closest to.
+  const hue = (color) => {
+    const [r, g] = color.match(/\d+/g).map(Number);
+    if (g > 180) return '#fff';
+    return r > 100 ? RED : '#000';
+  };
+
+  // The top of the ink at every pixel across the first line of a headline, the
+  // only line paper settles on: on the lines below it read as accent marks.
+  // Each letter is redrawn off screen exactly where the browser put it.
+  const textGround = (node, pile) => {
     const home = node.getBoundingClientRect();
     const lines = new Map();
     const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
@@ -243,14 +284,15 @@
         if (!box || !box.width) continue;
         const key = Math.round(box.top - home.top);
         if (!lines.has(key)) lines.set(key, []);
-        lines.get(key).push([css.textTransform === 'uppercase' ? words.data[i].toUpperCase() : words.data[i], box.left - home.left, box.height, css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily]);
+        lines.get(key).push([css.textTransform === 'uppercase' ? words.data[i].toUpperCase() : words.data[i], box.left - home.left, box.height, css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily, box.width, hue(css.color)]);
       }
     }
     const page = document.createElement('canvas');
     const wide = page.width = Math.ceil(home.width);
     const ink = page.getContext('2d', { willReadFrequently: true });
     const found = [];
-    lines.forEach((letters, top) => {
+    Array.from(lines).slice(0, 1).forEach(([top, letters]) => {
+      pile.letters = letters.map(([, left, , , across, color]) => [left, left + across, color]);
       page.height = Math.ceil(letters[0][2]);
       letters.forEach(([letter, left, , font]) => {
         ink.font = font;
@@ -267,12 +309,49 @@
     return found;
   };
 
+  // A few flat scraps on the tallest letters of a line: capitals and the like.
+  // On the short letters they read as accents. No scrap is ever the colour of a
+  // letter it touches.
+  const lettering = (pile, tops) => {
+    const cap = tops.reduce((high, top) => (top !== null && top < high ? top : high), Infinity);
+    const bits = [];
+    let next = between(0, 20);
+    tops.forEach((top, x) => {
+      if (x < next || top === null || top > cap + 3) return;
+      const long = between(6, 8.5);
+      const wide = between(3, 4);
+      const turn = between(-0.3, 0.3);
+      const under = pile.letters.filter(([from, to]) => from < x + long / 2 + 1 && to > x - long / 2 - 1).map((one) => one[2]);
+      const free = [RED, '#fff', '#000'].filter((color) => !under.includes(color));
+      if (!free.length) return;
+      bits.push({
+        ribbon: false,
+        // Black paper is the last choice: it changes the shape of a letter most.
+        color: free[Math.random() < 0.6 ? 0 : Math.min(1, free.length - 1)],
+        long,
+        wide,
+        x: Math.max(long / 2, Math.min(pile.wide - long / 2, x)),
+        y: top - wide / 2 - Math.abs(Math.sin(turn)) * long / 2 - 0.5,
+        turn,
+        curl: between(0, 6),
+        order: Math.random(),
+      });
+      next = x + between(22, 46);
+    });
+    return bits.sort((a, b) => a.order - b.order);
+  };
+
   // Cut the ground into ledges wherever it stops or drops away, and decide
   // where each scrap of the finished pile will lie.
   const strew = (pile) => {
-    const jump = pile.text ? 3 : 8;
+    const jump = 8;
     const ledges = [];
-    pile.ground().forEach((tops) => {
+    const lines = pile.ground();
+    if (pile.text) {
+      pile.bits = lines.length ? lettering(pile, lines[0]) : [];
+      return;
+    }
+    lines.forEach((tops) => {
       let start = -1;
       for (let x = 0; x <= tops.length; x += 1) {
         const solid = x < tops.length && tops[x] !== null;
@@ -287,43 +366,38 @@
     const bits = [];
     ledges.forEach(([left, tops]) => {
       // Thin on the Call and Book bar: it sits under the pill and over the page.
-      const many = Math.round(tops.length / (pile.text ? 11 : pile.fixed ? 7 : 3.2));
+      const many = Math.round(tops.length / (pile.fixed ? 7 : 3.2));
       for (let n = 0; n < many; n += 1) {
-        const ribbon = Math.random() < (pile.text ? 0.08 : 0.16);
-        const long = pile.text ? (ribbon ? between(10, 14) : between(6, 8.5)) : (ribbon ? between(14, 22) : between(6, 10));
+        const ribbon = Math.random() < 0.16;
+        const long = ribbon ? between(14, 22) : between(6, 10);
         // Spread evenly, then nudged, and kept off the very ends.
         const i = Math.floor(Math.max(0, Math.min(tops.length - 1, (n + Math.random()) / many * tops.length)));
         const x = Math.max(long / 2, Math.min(pile.wide - long / 2, left + i));
         // Deeper in the middle of a ledge than at its ends.
         const heap = Math.min(1, Math.sqrt((Math.min(i, tops.length - 1 - i) + 1) / 14));
         const up = Math.random() * Math.random();
-        const wide = pile.text ? (ribbon ? 1.3 : between(3, 4.2)) : (ribbon ? between(1.5, 2.5) : between(3, 4.8));
+        const wide = ribbon ? between(1.5, 2.5) : between(3, 4.8);
         // Paper heaps up unevenly.
         const lumps = 0.7 + 0.3 * Math.sin(x / 11 + tops.length);
-        // Tipped every which way on a letter, so it reads as paper and not as
-        // an accent mark.
-        const turn = pile.text ? between(-0.7, 0.7) : between(-0.55, 0.55) * (Math.random() < 0.12 ? 2.4 : 1);
-        // How far its lowest corner is under its middle: it rests on the edge,
-        // not across it, so the words stay whole.
-        const rest = pile.text ? wide / 2 + Math.abs(Math.sin(turn)) * long / 2 : (ribbon ? wide : wide / 2);
         bits.push({
           ribbon,
-          color: paper(pile.text),
+          color: paper(),
           long,
           wide,
-          thick: pile.text ? 1.6 : 2.2,
+          thick: 2.2,
           x,
-          y: tops[i] - rest - up * pile.deep * heap * lumps,
-          turn,
+          // Resting on top of the edge, not across it.
+          y: tops[i] - (ribbon ? wide : wide / 2) - up * pile.deep * heap * lumps,
+          turn: between(-0.55, 0.55) * (Math.random() < 0.12 ? 2.4 : 1),
           curl: between(0, 6),
           order: up + Math.random() * 0.5,
         });
       }
       // A ribbon or two hanging over the edge of a box.
-      if (!pile.text && tops.length > 60) {
+      if (tops.length > 60) {
         [[left + 11, 1], [left + tops.length - 12, -1]].forEach(([x, side]) => {
           if (Math.random() < 0.4) return;
-          bits.push({ ribbon: true, color: paper(false), long: 17, wide: 2, thick: 2.2, x, y: tops[x - left] + 4, turn: side * between(1.1, 1.45), curl: between(0, 6), order: between(0.4, 1) });
+          bits.push({ ribbon: true, color: paper(), long: 17, wide: 2, thick: 2.2, x, y: tops[x - left] + 4, turn: side * between(1.1, 1.45), curl: between(0, 6), order: between(0.4, 1) });
         });
       }
     });
@@ -356,7 +430,6 @@
     pile.bits = [];
     pile.shown = 0;
     if (!pile.wide) return;
-    if (pile.text) pile.deep = parseFloat(css.fontSize) * 0.07;
     pile.art.width = pile.wide * scale;
     pile.art.height = pile.high * scale;
     pile.art.style.cssText = 'width:' + pile.wide + 'px;height:' + pile.high + 'px;left:' + -parseFloat(css.borderLeftWidth) + 'px;top:' + (-PAD - parseFloat(css.borderTopWidth)) + 'px';
@@ -394,11 +467,13 @@
 
   const sizes = 'ResizeObserver' in window && new ResizeObserver((entries) => entries.forEach((entry) => {
     const pile = piles.find((one) => one.node === entry.target);
+    stale();
     if (pile && (pile.wide !== pile.node.offsetWidth || pile.tall !== pile.node.offsetHeight)) lay(pile);
   }));
   const views = 'IntersectionObserver' in window && new IntersectionObserver((entries) => entries.forEach((entry) => {
     const pile = piles.find((one) => one.node === entry.target);
     if (pile) pile.seen = entry.isIntersecting;
+    stale();
   }));
 
   const addPile = (node, deep, isText, grown) => {
@@ -414,7 +489,7 @@
       text: isText,
       fixed: node.matches('.mobile-cta-bar'),
       ink: art.getContext('2d'),
-      ground: () => (isText ? textGround(node) : boxGround(node)),
+      ground: () => (isText ? textGround(node, pile) : boxGround(node)),
       placed: getComputedStyle(node).position === 'static',
     };
     lay(pile);
@@ -429,6 +504,7 @@
 
   const clearPiles = () => {
     ['pointermove', 'pointerdown'].forEach((type) => document.removeEventListener(type, touch));
+    MOVERS.forEach((type) => document.removeEventListener(type, stale, true));
     if (sizes) sizes.disconnect();
     if (views) views.disconnect();
     piles.splice(0).forEach((pile) => {
@@ -495,6 +571,8 @@
   let partying = false;
 
   const resized = () => {
+    stale();
+    dodge();
     if (partying) {
       fit();
       fitHat();
@@ -511,6 +589,7 @@
     clearTimeout(release);
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', resized);
+    window.removeEventListener('scroll', dodge);
     document.removeEventListener('visibilitychange', wake);
     unlight();
     uncrown();
@@ -531,13 +610,15 @@
     last = stamp;
     const t = stamp / 1000;
     pen.clearRect(0, 0, width, height);
-    const landings = [];
     piles.forEach((pile) => {
       if (!pile.seen) return;
       if (pile.grown < 1) pile.grown = Math.min(1, pile.grown + step / FULL);
       paint(pile);
-      if (!pile.text) landings.push(pile.node.getBoundingClientRect());
     });
+    if (moved) {
+      moved = false;
+      landings = piles.filter((pile) => pile.seen && !pile.text).map((pile) => pile.node.getBoundingClientRect());
+    }
     // One piece in the air. False once it has landed or left the screen.
     const fly = (bit) => {
       const before = bit.y * height;
@@ -575,6 +656,7 @@
     partying = true;
     counter.textContent = '';
     greeting.textContent = 'Happy New Year.';
+    pill.setAttribute('aria-label', 'New Year greeting');
     stop.setAttribute('aria-label', 'Stop the confetti');
     if (live) {
       // Every light on for a moment, then the racks go back to work.
@@ -597,6 +679,9 @@
     // The headline waits for its web font, or the paper would miss the letters.
     if (sizes && views) {
       ['pointermove', 'pointerdown'].forEach((type) => document.addEventListener(type, touch, { passive: true }));
+      MOVERS.forEach((type) => document.addEventListener(type, stale, { capture: true, passive: true }));
+      // Anything that makes the page taller or shorter moves what is below it.
+      sizes.observe(document.body);
       const grown = live ? 0 : 0.35;
       LEDGES.forEach(([where, deep]) => document.querySelectorAll(where.join()).forEach((node) => addPile(node, deep, false, grown)));
       document.fonts.ready.then(() => {
@@ -640,17 +725,16 @@
     end();
   });
 
-  if (now() < midnight) {
+  const counting = now() < midnight;
+  if (counting) {
     wire();
-    window.addEventListener('resize', resized);
     document.addEventListener('visibilitychange', wake);
     tick();
-    document.head.appendChild(style);
-    document.body.appendChild(pill);
-  } else {
-    document.head.appendChild(style);
-    document.body.appendChild(pill);
-    window.addEventListener('resize', resized);
-    party(false);
   }
+  document.head.appendChild(style);
+  document.body.appendChild(pill);
+  window.addEventListener('resize', resized);
+  window.addEventListener('scroll', dodge, { passive: true });
+  if (!counting) party(false);
+  dodge();
 })();

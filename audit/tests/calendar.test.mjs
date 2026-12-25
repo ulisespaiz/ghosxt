@@ -526,7 +526,7 @@ for (const file of ['main.js', 'main.min.js']) {
     const { added, page, store } = visitPage(file, '2026-12-31');
     assert.deepEqual(added, [{
       src: 'https://ghosxt.com/assets/js/newyear' + file.replace('main', '') + '?v=2026-12-24a',
-      data: { midnight: +new Date(2027, 0, 1), until: +new Date(2027, 0, 2) },
+      data: { midnight: String(+new Date(2027, 0, 1)), until: String(+new Date(2027, 0, 2)) },
     }]);
     assert.equal(page.ghosxtSeason('sky'), 'new-year');
     store['new-year'] = 'off';
