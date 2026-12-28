@@ -267,8 +267,14 @@ class MainContentExtractor(HTMLParser):
             self._emit_top()
 
 
+# A <section data-nosnippet> holds a tool's empty result area, not content. The
+# attribute is the standard one that keeps a block out of search snippets too.
+NOSNIPPET_RE = re.compile(r"<section\b[^>]*\sdata-nosnippet\b[^>]*>.*?</section>", re.IGNORECASE | re.DOTALL)
+
+
 def strip_blocks(html: str) -> str:
     html = COMMENT_RE.sub("", html)
+    html = NOSNIPPET_RE.sub("", html)
     for tag in STRIP_BLOCK_TAGS:
         html = re.sub(rf"<{tag}\b[^>]*>.*?</{tag}>", "", html, flags=re.IGNORECASE | re.DOTALL)
     return html

@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <title>Get IT Support | Ghosxt Client Support</title>
@@ -28,6 +29,7 @@
     <link rel="stylesheet" href="assets/css/main.min.css?v=2026-12-24b" />
     <link rel="stylesheet" href="assets/css/locations.min.css?v=2026-12-24b" />
     <link rel="stylesheet" href="assets/css/icons.min.css?v=2026-12-24b" />
+    <link rel="stylesheet" href="assets/css/before-you-call.min.css?v=2026-12-24b" />
     <!-- ghosxt:remote-session -->
     <style>
       .remote-join-box{background:#fdecea;border:1px solid var(--ghosxt-red-0,#b71c1c);border-left:6px solid var(--ghosxt-red-0,#b71c1c);border-radius:6px;padding:1.5rem 1.5rem 1.75rem;max-width:720px;margin:1.5rem 0 0}
@@ -386,6 +388,38 @@
         </div>
       </section>
 
+      <section class="location-section byc" id="before-you-call" aria-labelledby="byc-title" data-nosnippet>
+        <div class="container">
+          <h2 id="byc-title">Before you call</h2>
+          <p>On a support call it helps to know what you are using. Your browser can answer most of that for you.</p>
+          <p class="byc-note">The card saves nothing and does not send your details to us. You decide whether to share them. Finding your address and testing the connection ask this website for data, the same way loading a page does.</p>
+          <div class="byc-actions">
+            <button type="button" class="location-btn location-btn-secondary byc-btn byc-get">Get my details</button>
+          </div>
+          <p class="byc-heard" role="status"></p>
+          <div class="byc-card" hidden>
+            <div class="byc-sheet">
+              <dl class="byc-rows">
+                <div><dt>Browser</dt><dd data-row="browser"></dd></div>
+                <div><dt>System</dt><dd><span class="byc-sys" data-row="system"></span><span class="byc-small">As your browser reports it.</span></dd></div>
+                <div><dt>Public IP address</dt><dd><span class="byc-ip" data-row="ip"></span><span class="byc-small">With a VPN or a proxy on, the address shown may be its address, not the one your internet provider gave you.</span></dd></div>
+                <div class="byc-connection"><dt>Connection</dt><dd><button type="button" class="location-btn location-btn-secondary byc-btn byc-test">Test my connection</button><button type="button" class="location-btn location-btn-secondary byc-btn byc-stop" hidden>Stop the test</button><span class="byc-small">The test takes up to 12 seconds and uses up to about 21&nbsp;MB of data. It tests downloads, not uploads.</span><span class="byc-out"><span class="byc-result" data-row="connection"></span><span class="byc-small byc-scope"></span></span></dd></div>
+              </dl>
+              <div class="byc-hand" hidden>
+                <p class="byc-why" id="byc-why">Copying was blocked. Select this text and copy it by hand.</p>
+                <textarea class="byc-text" rows="7" readonly aria-label="Your details, to copy by hand" aria-describedby="byc-why"></textarea>
+                <button type="button" class="location-btn location-btn-secondary byc-btn byc-close">Close</button>
+              </div>
+            </div>
+            <div class="byc-actions byc-after">
+              <button type="button" class="location-btn location-btn-secondary byc-btn byc-copy">Copy</button>
+              <p class="byc-say" role="status"></p>
+            </div>
+            <p class="byc-note">Read them out when you call <a href="tel:+18312040501">(831)&nbsp;204-0501</a>, or paste them into a ticket in the <a href="https://ticket.ghosxt.com/" target="_blank" rel="noopener noreferrer">client portal</a> or an <a href="mailto:sales@ghosxt.com">email to us</a>.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="location-section">
         <div class="container">
           <h2>Three ways to reach us</h2>
@@ -697,6 +731,7 @@
     </footer>
 
     <script src="assets/js/main.min.js?v=2026-12-24b" defer></script>
+    <script src="assets/js/before-you-call.min.js?v=2026-12-24b" defer></script>
     <!-- ghosxt:mobile-cta-bar -->
     <nav class="mobile-cta-bar" aria-label="Quick contact">
       <a class="mcta-primary" href="tel:+18312040501">Call (831) 204-0501</a>
