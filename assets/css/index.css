@@ -25,6 +25,16 @@
   z-index: 3;
 }
 
+/* The box's bottom padding lies over the server racks and took their clicks.
+   The box itself lets the pointer through; everything in it still takes it. */
+.hero-container {
+  pointer-events: none;
+}
+
+.hero-container > * {
+  pointer-events: auto;
+}
+
 .hero-badge {
   background: var(--ghosxt-white);
   display: flex;
