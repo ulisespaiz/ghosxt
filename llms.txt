@@ -50,7 +50,7 @@ Key facts:
 - [Network Design & Architecture](https://ghosxt.com/network-design): network design and deployment for small business offices: VLAN segmentation, firewalls, business wireless, and written documentation.
 - [Website Development](https://ghosxt.com/website-development): custom small-business websites and e-commerce that load fast and convert. Built remotely for clients across the United States.
 - [C-TPAT Compliance](https://ghosxt.com/ctpat): IT controls and documentation for supply-chain security certification.
-- [CMMC & NIST 800-171](https://ghosxt.com/cmmc-compliance): Microsoft 365 GCC High setup and hardening for defense contractors; the compliance assessment is arranged through a third-party assessor. From an engineer with DoD infrastructure experience.
+- [CMMC & NIST 800-171](https://ghosxt.com/cmmc-compliance): Microsoft 365 GCC High setup and hardening for defense contractors, with SSP and POA&M writing as a separately quoted project; the compliance assessment is arranged through a third-party assessor. From an engineer with DoD infrastructure experience.
 - [HIPAA IT Compliance](https://ghosxt.com/hipaa-it-compliance): HIPAA technical safeguards for medical practices, covering security risk analysis, access controls, encryption, BAAs, and backup.
 - [PCI DSS Compliance](https://ghosxt.com/pci-compliance): practical PCI compliance for retail, restaurants, and hospitality, covering segmentation, secure POS, and SAQ guidance.
 - [Cyber Insurance Compliance](https://ghosxt.com/cyber-insurance-compliance): cyber insurance readiness and questionnaire help, covering MFA, MDR, cloud backup, and the evidence carriers require at underwriting and claim time.

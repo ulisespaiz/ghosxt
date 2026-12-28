@@ -605,22 +605,28 @@ Members receive tangible trade benefits, including reduced inspections, faster p
 - Trusted Trader Status Mutual recognition with partner programs like AEO (EU), FAST (Canada/Mexico), and others globally.
 - Competitive Advantage Partners and clients increasingly require or prefer working with C-TPAT certified companies.
 ## The Cybersecurity Requirements: And How We Cover Them
-CBP's Minimum Security Criteria include six cybersecurity requirements. Ghosxt addresses every single one.
-### Risk Assessments
-CBP requires members to conduct regular IT security risk assessments to identify vulnerabilities in systems used for supply chain operations.
-We conduct a full network and systems vulnerability assessment, document findings in a format aligned with CBP validation requirements, and provide a remediation roadmap.
-### Access Controls
-Systems must have controls limiting access to authorized users only. Multi-factor authentication, role-based access, and user account management are expected.
-We implement and document MFA, Active Directory policies, privileged access management, and access reviews, then produce the evidence CBP validators look for.
+CBP lists 13 cybersecurity criteria, numbered 4.1 to 4.13: ten required and three recommended. Here is every one, plus the training and business partner rules that go with them. Numbers follow CBP's October 2021 criteria for U.S. importers.
+### Written Policies & Yearly Review
+4.1 Written cybersecurity policies that cover every criterion in this section.
+4.6 A review at least once a year, with updates when needed.
+4.4 Recommended: how you share threat information with the government and business partners.
+4.11 Recommended: rules that keep counterfeit and unlicensed technology out.
+We write the policies and procedures with you, criterion by criterion, and go through them with you in your annual security review.
+### Malware, Firewalls & Recovery
+4.2 Malware protection and firewalls that are kept up to date, policies against social engineering, and procedures to recover systems and data after a breach or loss.
+We deploy managed detection and response, automated patch management, and network segmentation, and we write and test your incident response plan, including tabletop exercises.
+### Access Controls & Accounts
+4.7 Access limited by job, reviewed regularly, and removed when someone leaves.
+4.8 One account per person, protected by strong passwords or other authentication. CBP calls multi-factor the most secure. Passwords changed quickly after a suspected compromise.
+We implement and document MFA, account policies, privileged access management, and access reviews, then produce the evidence CBP validators look for.
+### Remote & Personal Devices
+### Security Testing
+### Monitoring for Misuse
+### Backups & Encryption
+4.12 Data backed up weekly or as appropriate, and sensitive data stored encrypted.
+### Equipment & Media Disposal
 ### Security Awareness Training
-Employees with access to IT systems and supply chain data must receive regular cybersecurity awareness training, including how to identify and report suspicious activity.
-We deliver role-based training covering phishing, social engineering, password hygiene, and incident reporting, with completion records you can show CBP.
-### Incident Response Plan
-Members must maintain a documented incident response plan for cybersecurity breaches and provide evidence of its testing and maintenance.
-We write, implement, and test your incident response plan (including tabletop exercises) and maintain it as part of ongoing managed services. Full documentation provided.
-### IT Infrastructure Security
-Hardware and software used in supply chain operations must be patched, documented, and protected with appropriate security controls, including endpoint protection and network segmentation.
-### Third-Party / Vendor Security
+### Third-Party & Vendor Security
 ## Built for Every C-TPAT Entity Type
 ### Importers
 ### Carriers
@@ -662,7 +668,7 @@ A DoD contract or subcontract now comes with a CMMC requirement, and "we have an
 ### Threat Protection
 ### Ongoing Compliance
 ## Find out exactly what CMMC will take for your business
-## We build the environment, not the paperwork
+## The environment first, then the paperwork that describes it
 ## CMMC & NIST 800-171 FAQs
 Q: Who actually needs CMMC?
 A: Any business in the defense supply chain that handles federal contract information (FCI) or controlled unclassified information (CUI), whether prime contractors or, increasingly, their subcontractors. If your DoD contracts include DFARS clause 252.204-7012, CMMC is coming for you. Level 1 covers FCI; Level 2 covers CUI and maps to the 110 controls of NIST SP 800-171.
@@ -671,11 +677,11 @@ A: Level 1 is 15 basic safeguarding requirements for FCI, met with an annual sel
 Q: We're just a subcontractor: do we still need it?
 A: Very likely yes. Primes are required to flow CMMC requirements down to subcontractors who touch FCI or CUI. Many small subs are now being told by their prime that they need to show compliance to keep the work. Getting ahead of that is how you keep contracts instead of losing them to a compliant competitor.
 Q: Can you get us a SPRS score and write our SSP and POA&M?
-A: No. We do not write your System Security Plan (SSP) or Plan of Action and Milestones (POA&M), and we do not calculate or submit your SPRS score. What we do is set up and harden the Microsoft 365 GCC High environment those documents describe, with Intune, Defender for Business, and Conditional Access, and arrange your compliance assessment through a third-party assessor.
+A: We can write your System Security Plan (SSP) and Plan of Action and Milestones (POA&M) with you, as a separately scoped and quoted project. We do not calculate or submit your SPRS score. We also set up and harden the Microsoft 365 GCC High environment those documents describe, with Intune, Defender for Business, and Conditional Access, and arrange your compliance assessment through a third-party assessor.
 Q: Do you set up Microsoft 365 GCC High?
 A: Yes. We set up and harden Microsoft 365 GCC High for small defense contractors and subcontractors: Intune for device management, Defender for Business for threat protection, and Conditional Access for access policies, configured to what your contracts require.
 Q: Who performs our CMMC assessment?
-A: Not us. Ghosxt does not perform your official CMMC assessment and does not author your SSP, POA&M, or other compliance documentation. Your assessment is arranged through a third-party assessor, and we build and harden the Microsoft 365 GCC High environment that assessment evaluates.
+A: Not us. Ghosxt does not perform your official CMMC assessment. It is arranged through a third-party assessor. Our part comes before it: we build and harden the Microsoft 365 GCC High environment being assessed, and we can write your SSP and POA&M with you.
 Q: Do you perform the official CMMC assessment?
 A: No. The formal Level 2 certification is performed by an accredited C3PAO, and a credible provider should not both prepare you and certify you. We set up and harden the Microsoft 365 GCC High environment being assessed; the assessment itself is arranged through a third-party assessor.
 Q: How long does CMMC readiness take?
@@ -952,13 +958,13 @@ A: Yes, on Secure Growth and Compliance & Continuity. Both include cloud backup 
 Q: Do I have to sign a long contract, and can I cancel?
 A: Our standard agreement is 12 months at the listed price, which locks your rate with no increases during the initial term. Early cancellation during the term costs 50% of the remaining months. After the first 12 months you can cancel anytime with 30 days written notice and no fee. Want zero term commitment from day one? Month-to-month is available at +15%. You own your data and we export it on request.
 Q: What does onboarding cost?
-A: Onboarding is a one-time fee. It's $1,000 for the Tiny Team plan. For the per-user tiers it's based on size: $1,500 for 5–15 users, $2,500 for 15–30 users, $4,000 for 30–50 users, and a custom quote above 50. Those per-user prices are for the Microsoft 365 default onboarding scope; Google Workspace and Apple fleet onboarding are scoped and quoted separately. It covers environment audit, agent deployment, identity and MFA hardening, Microsoft 365 hardening, any needed migration, and team training.
+A: Onboarding is a one-time fee. It's $1,000 for the Tiny Team plan. For the per-user tiers it's based on size: $1,500 for 5–15 users, $2,500 for 16–30 users, $4,000 for 31–50 users, and a custom quote above 50. Those per-user prices are for the Microsoft 365 default onboarding scope; Google Workspace and Apple fleet onboarding are scoped and quoted separately. It covers environment audit, agent deployment, identity and MFA hardening, Microsoft 365 hardening, any needed migration, and team training.
 Q: What's the difference between the three tiers?
 A: Core Managed IT ($125/user/mo) keeps devices patched, monitored, supported, and stable with MFA and security fundamentals built in. Secure Growth ($175/user/mo) is the recommended default and adds advanced email filtering, dark web and DNS filtering, password management, and Microsoft 365 & Google Workspace cloud backup. Compliance & Continuity ($250/user/mo) adds managed detection and response with a 24/7 SOC, vCIO and QBRs, compliance support, compliance-grade backup retention, and a priority escalation queue.
 Q: Are there any hidden fees?
 A: No. Your monthly cost is the per-user tier price plus any infrastructure add-ons you choose (servers, firewalls, switches, access points, NAS, and MDM are all listed with their prices), plus a one-time onboarding fee at the start. There are no surprise monthly charges and no price increases during your initial term.
 Q: How much can I save versus hiring IT in-house?
-A: For most small teams, Ghosxt runs roughly 73–79% less per month than building the equivalent in-house skillset (a helpdesk tech, a systems engineer, and a network engineer in California). Use the calculator above to see your exact monthly cost and side-by-side savings for your user count and tier.
+A: It depends on your team size and plan. On Secure Growth, our calculator shows about 79% less per month at 10 users, 58% less at 20, and 47% less at 25, compared with hiring one IT tech in California. The comparison adds a systems engineer at 30 users and a network engineer at 75. Use the calculator above to see your exact monthly cost and side-by-side savings for your user count and tier.
 ## Still have questions?
 
 ## https://ghosxt.com/managed-it-cost-monterey-county
@@ -997,9 +1003,9 @@ A: On our published pricing, a 10-person office pays $1,250 a month on Core Mana
 Q: What does managed IT cost for a business with 2 or 3 employees?
 A: $600 a month, flat, for 1 to 4 users on our Tiny Team plan. That includes monitoring, help desk, patching, managed detection and response, MFA, email security, cloud backup for Microsoft 365 and Google Workspace, and security awareness training. One-time onboarding is $1,000.
 Q: Is managed IT cheaper than hiring an IT person?
-A: For most small teams, yes. One in-house hire costs a full California salary plus benefits and still leaves you uncovered when that person is sick or on vacation. The calculator on our pricing page compares the two for your headcount, and for most small teams it comes out roughly 73 to 79 percent less than building the same skills in-house.
+A: For most small teams, yes. One in-house hire costs a full California salary plus benefits and still leaves you uncovered when that person is sick or on vacation. The calculator on our pricing page compares the two for your headcount. On Secure Growth it comes out about 79 percent less at 10 users and about 47 percent less at 25, compared with hiring one IT tech in California.
 Q: Is there a setup fee for managed IT?
-A: Yes, a one-time onboarding fee. It's $1,000 for Tiny Team. For the per-user plans it depends on headcount: 5 to 15 users is $1,500, 15 to 30 users is $2,500, 30 to 50 users is $4,000, and above 50 is a custom quote. Those fees cover the Microsoft 365 default scope. Google Workspace and Apple fleet onboarding is scoped and quoted separately.
+A: Yes, a one-time onboarding fee. It's $1,000 for Tiny Team. For the per-user plans it depends on headcount: 5 to 15 users is $1,500, 16 to 30 users is $2,500, 31 to 50 users is $4,000, and above 50 is a custom quote. Those fees cover the Microsoft 365 default scope. Google Workspace and Apple fleet onboarding is scoped and quoted separately.
 Q: Do I have to sign a long-term IT contract?
 A: Our standard agreement is 12 months, with no price increase during the term. Leaving early during that first term costs 50% of the remaining months. After 12 months you can cancel with 30 days' written notice and no fee. If you want no commitment at all, month-to-month is available from day one at 15% more.
 Q: Do you charge more for Google Workspace or Macs?
