@@ -45,17 +45,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # {name}-only boilerplate. Keep each <= ~155 chars. Cities not listed fall
 # back to the generic template below.
 WEB_DESIGN_META_DESC = {
-    "carmel": "Hand-coded, mobile-first web design for Carmel galleries, inns, and tasting rooms: presentation that matches the brand and ranks locally. From $1,800.",
-    "gilroy": "Web design for Gilroy retailers and B2B distributors: sites that convert Highway 101 traffic and win logistics and processing buyers. From $1,800.",
-    "hollister": "Mobile-first web design for Hollister businesses stuck with an outdated site, or none: get found before a competitor does. From $1,800.",
-    "marina": "First websites for Marina startups, ag-tech, and clinics near CSUMB and the Dunes: mobile-first sites built to grow with you. From $1,800.",
-    "monterey": "Web design for Monterey hospitality and visitor-facing businesses: menus, bookings, and galleries that win the trip-planning search. From $1,800.",
-    "pacific-grove": "Mobile-first websites for Pacific Grove inns, cafes, and retreats booked by visitors: clean, personal, and easy to find. From $1,800.",
-    "salinas": "Salinas web design from a local team: campaign, machine-shop, and nonprofit sites in our home-base portfolio, built to rank locally. From $1,800.",
-    "san-jose": "Web design and local SEO for San Jose small businesses fighting page-one competition: hand-coded, fast, mobile-first sites. From $1,800.",
-    "santa-cruz": "Web design for Santa Cruz independents: sites that carry a fiercely local, un-corporate brand and still rank and convert. From $1,800.",
-    "seaside": "No-flash, high-function web design for Seaside shops and services competing across the Peninsula: fast, findable, mobile-first. From $1,800.",
-    "watsonville": "Web design for Watsonville ag, food-processing, and family businesses: bring an invisible economy online with a fast, mobile-first site. From $1,800.",
+    "carmel": "Hand-coded, mobile-first web design for Carmel galleries, inns, and tasting rooms: presentation that matches the brand and ranks locally. From $1,500.",
+    "gilroy": "Web design for Gilroy retailers and B2B distributors: sites that convert Highway 101 traffic and win logistics and processing buyers. From $1,500.",
+    "hollister": "Mobile-first web design for Hollister businesses stuck with an outdated site, or none: get found before a competitor does. From $1,500.",
+    "marina": "First websites for Marina startups, ag-tech, and clinics near CSUMB and the Dunes: mobile-first sites built to grow with you. From $1,500.",
+    "monterey": "Web design for Monterey hospitality and visitor-facing businesses: menus, bookings, and galleries that win the trip-planning search. From $1,500.",
+    "pacific-grove": "Mobile-first websites for Pacific Grove inns, cafes, and retreats booked by visitors: clean, personal, and easy to find. From $1,500.",
+    "salinas": "Salinas web design from a local team: campaign, machine-shop, and nonprofit sites in our home-base portfolio, built to rank locally. From $1,500.",
+    "san-jose": "Web design and local SEO for San Jose small businesses fighting page-one competition: hand-coded, fast, mobile-first sites. From $1,500.",
+    "santa-cruz": "Web design for Santa Cruz independents: sites that carry a fiercely local, un-corporate brand and still rank and convert. From $1,500.",
+    "seaside": "No-flash, high-function web design for Seaside shops and services competing across the Peninsula: fast, findable, mobile-first. From $1,500.",
+    "watsonville": "Web design for Watsonville ag, food-processing, and family businesses: bring an invisible economy online with a fast, mobile-first site. From $1,500.",
 }
 
 CITIES = {
@@ -127,8 +127,8 @@ CONTENT = {
         "card_a": ("Salinas-Proven Portfolio", "We've shipped sites for Salinas organizations you may already know: from advocacy groups to a mayoral campaign to industrial shops. See the live portfolio on the <a href=\"website-development.html\">web development page</a>."),
         "card_b": ("Bilingual Websites", "English/Spanish builds that serve the whole Salinas market: real translated pages that rank in both languages, not a translate widget bolted on."),
         "faq": [
-            ("Do you build websites for businesses in Salinas?", "Yes, Salinas is our home base. We hand-code websites for Salinas small businesses, from starter sites at $1,800 to full e-commerce, and several of our live portfolio projects are Salinas organizations. On-site meetings are easy because we're local."),
-            ("How much does a website cost in Salinas?", "Our packages are published upfront: $1,800 for a 3-5 page Essential site, $3,200 for the 8-12 page Business Pro, and $5,900+ for e-commerce or portals. The instant calculator on our web development page prices your exact project in about a minute, no sales call required."),
+            ("Do you build websites for businesses in Salinas?", "Yes, Salinas is our home base. We hand-code websites for Salinas small businesses, from starter sites at $1,500 to full e-commerce, and several of our live portfolio projects are Salinas organizations. On-site meetings are easy because we're local."),
+            ("How much does a website cost in Salinas?", "Our packages are published upfront: $1,500 for a 3-5 page Essential site, $3,200 for the 8-12 page Business Pro, and $5,900+ for e-commerce or portals. The instant calculator on our web development page prices your exact project in about a minute, no sales call required."),
             ("Can you build a bilingual English/Spanish website?", "Yes. Our multilingual add-on builds real translated pages (not a widget) so your site ranks in Spanish-language searches too. For many Salinas businesses that's the difference between reaching the whole market and half of it."),
             ("Can you make my Salinas business show up on Google?", "That's most of the point. Every build ships with clean on-page SEO, and our SEO package adds schema markup, Search Console setup, and page-speed work so you can compete for 'your service + Salinas' searches instead of being invisible."),
         ],
@@ -142,7 +142,7 @@ CONTENT = {
         "faq": [
             ("Do you build websites for businesses in Monterey?", "Yes. We hand-code websites for Monterey restaurants, inns, tour operators, shops, and professional offices, mobile-first and tuned for the visitor traffic Monterey runs on. We're based on the Central Coast, so meeting in person is easy."),
             ("Can you add online booking or reservations to my site?", "Yes. Our booking add-on ($1,200) integrates scheduling for tours, tastings, appointments, or tables directly into your site, so customers book on your domain instead of a commission platform, and you keep the customer relationship."),
-            ("How much does a website cost in Monterey?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ for e-commerce or booking-heavy builds. Use the instant calculator on our web development page for your exact number."),
+            ("How much does a website cost in Monterey?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ for e-commerce or booking-heavy builds. Use the instant calculator on our web development page for your exact number."),
             ("My site looks fine on my computer. Why is it losing customers?", "Because your customers aren't on your computer. Most Monterey visitors decide on a phone, and a site that takes more than a few seconds to load on cell data loses them to the next search result. We build to Google's Core Web Vitals so the site is fast where it counts."),
         ],
     },
@@ -155,7 +155,7 @@ CONTENT = {
             ("Do you build websites for businesses in Santa Cruz?", "Yes. We hand-code websites for Santa Cruz shops, studios, restaurants, and professionals, sites with enough personality for a design-literate town and the performance to rank and convert. We serve the whole county, from the Westside to Aptos."),
             ("Can you build an online store for my shop?", "Yes. Our e-commerce builds start at $5,900 and include product catalog, payment processing, and a checkout that works on phones. For smaller catalogs, we can often add a compact store to a Business Pro site instead. We'll tell you honestly which fits."),
             ("Will I be able to update the site myself?", "Yes. We set up a clean admin so your team can change menus, events, hours, classes, and products in minutes. Routine updates shouldn't require paying a developer, and our builds are documented so you're never locked in."),
-            ("How much does a website cost in Santa Cruz?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page gives you an exact number in about a minute."),
+            ("How much does a website cost in Santa Cruz?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page gives you an exact number in about a minute."),
         ],
     },
     "watsonville": {
@@ -167,19 +167,19 @@ CONTENT = {
             ("Do you build websites for businesses in Watsonville?", "Yes. We hand-code websites for Watsonville ag companies, processors, manufacturers, and local businesses, including full English/Spanish builds. We're based on the Central Coast, so on-site meetings are a short drive, not a video call with a stranger."),
             ("Can you build our site in English and Spanish?", "Yes, and in Watsonville we recommend it. Our multilingual add-on ($950) builds real translated pages that rank in Spanish-language searches (not a translate widget) so you reach the whole market and the whole labor pool."),
             ("We sell to bigger companies, not the public. Do we still need a real website?", "Yes, arguably more. Buyers, auditors, and prime contractors look you up before they sign, and a dated or missing site reads as risk. A clean capability site with certifications and facilities builds the credibility that wins bids, and a careers page helps recruiting in a tight labor market."),
-            ("How much does a website cost in Watsonville?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ e-commerce or portals. The instant calculator on our web development page prices your exact project in about a minute."),
+            ("How much does a website cost in Watsonville?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ e-commerce or portals. The instant calculator on our web development page prices your exact project in about a minute."),
         ],
     },
     "san-jose": {
         "lead": "San Jose small businesses compete in the hardest local search market in Northern California: every plumber, restaurant, and firm is fighting page one against hundreds of others, plus agencies charging Silicon Valley rates to help. Ghosxt gives San Jose small businesses a different deal: hand-coded, performance-first websites at published Central Coast prices, from an engineer with DoD infrastructure experience, without the agency overhead.",
         "economy": "In a market this dense, the technical margins decide who gets found: page speed, clean structure, real service-area pages, and schema markup are the difference between page one and invisible. Trades and home services need lead-generation sites that make calling effortless. Restaurants and retail need to stand out in map results. Small professional firms need credibility against downtown competitors with ten times the budget.",
         "card_a": ("Compete on Page One", "Deep local SEO (service pages, schema, speed, Search Console) built to compete in San Jose's crowded results, where the technical margins decide who gets the call."),
-        "card_b": ("Small-Business Pricing", "Published prices, not Silicon Valley agency quotes: the same $1,800–$5,900 packages we build on the Central Coast, hand-coded, with no account-manager layer to fund."),
+        "card_b": ("Small-Business Pricing", "Published prices, not Silicon Valley agency quotes: the same $1,500–$5,900 packages we build on the Central Coast, hand-coded, with no account-manager layer to fund."),
         "faq": [
-            ("Do you build websites for businesses in San Jose?", "Yes. We build for San Jose small businesses (trades, restaurants, clinics, firms) with the same published pricing we use everywhere: $1,800 to $5,900+ depending on scope. Most San Jose projects run fully remote with video calls and shared project boards, and it works seamlessly."),
+            ("Do you build websites for businesses in San Jose?", "Yes. We build for San Jose small businesses (trades, restaurants, clinics, firms) with the same published pricing we use everywhere: $1,500 to $5,900+ depending on scope. Most San Jose projects run fully remote with video calls and shared project boards, and it works seamlessly."),
             ("How do we compete with hundreds of similar businesses on Google?", "On technical execution. Most small-business sites in dense markets fail on speed, structure, or missing service pages, so doing those right is a genuine edge. We build individual pages for each service and area you cover, add schema markup, and tune to Core Web Vitals: the margins that decide page one."),
             ("Why hire a Central Coast developer instead of a San Jose agency?", "You get a senior engineer instead of an account manager, and published prices instead of a discovery-phase quote. Agencies in the valley routinely bid five figures for what is structurally a $3,200 site; we put our pricing on the page and let the portfolio argue the quality."),
-            ("How much does a website cost for a San Jose small business?", "The same as everywhere we work: $1,800 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page gives you an exact number in about a minute, no sales call."),
+            ("How much does a website cost for a San Jose small business?", "The same as everywhere we work: $1,500 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page gives you an exact number in about a minute, no sales call."),
         ],
     },
     "carmel": {
@@ -191,7 +191,7 @@ CONTENT = {
             ("Do you build websites for businesses in Carmel?", "Yes. We hand-code websites for Carmel galleries, inns, tasting rooms, and professional offices, designed to the standard the town expects and maintained discreetly. We're local to the Peninsula, so in-person meetings are easy and low-profile."),
             ("Can a beautiful website still be fast?", "Yes, that's precisely the engineering. We build image-heavy pages with modern formats, lazy loading, and hand-tuned code so a gallery or inn site scores well on Google's speed metrics while looking the way Carmel demands. Beauty that costs five seconds of load time loses the customer anyway."),
             ("Can you handle bookings for an inn or tasting room?", "Yes. Our booking add-on integrates reservations directly into your site so guests book on your domain: you keep the relationship and the data, and skip the commission platforms take."),
-            ("How much does a website cost in Carmel?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, and $5,900+ for e-commerce or booking-heavy builds, with a premium custom design add-on at $1,500 for brands that want fully bespoke visuals. The calculator on our web development page prices your exact scope."),
+            ("How much does a website cost in Carmel?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, and $5,900+ for e-commerce or booking-heavy builds, with a premium custom design add-on at $1,500 for brands that want fully bespoke visuals. The calculator on our web development page prices your exact scope."),
         ],
     },
     "gilroy": {
@@ -203,7 +203,7 @@ CONTENT = {
             ("Do you build websites for businesses in Gilroy?", "Yes. We hand-code websites for Gilroy restaurants, retail, and the distribution and food businesses along the 101 corridor. We're based on the Central Coast, so on-site meetings in South County are a short drive."),
             ("Can you get my restaurant or store into the map results travelers see?", "That's local SEO, and it's built into how we work: consistent business data, location schema, fast mobile pages, and a Google Business Profile configured properly. For a business near the outlets, the map pack is worth more than any ad."),
             ("We're a warehouse/processor. What should our site actually do?", "Win credibility checks and hires. Buyers and auditors look you up before awarding contracts; a clean site with capabilities, certifications, and facilities answers their first questions, and a real careers page helps fill driver and line positions."),
-            ("How much does a website cost in Gilroy?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ e-commerce or portals. The instant calculator on our web development page prices your exact project in about a minute."),
+            ("How much does a website cost in Gilroy?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ e-commerce or portals. The instant calculator on our web development page prices your exact project in about a minute."),
         ],
     },
     "hollister": {
@@ -213,9 +213,9 @@ CONTENT = {
         "card_b": ("Shop &amp; Manufacturer Pages", "Capability and equipment pages for machine shops and small manufacturers, so the out-of-county buyer vetting you before a bid finds proof instead of a dead end."),
         "faq": [
             ("Do you build websites for businesses in Hollister?", "Yes. We hand-code websites for Hollister and San Benito County businesses: shops, trades, growers, and family businesses. We're genuinely nearby, so meeting in person is a short drive, not a sales call from the Bay Area."),
-            ("We've never had a website. Where do we start?", "With a free 30-minute call. We'll tell you honestly what you need (usually the $1,800 Essential site: services, photos, hours, contact) and what you don't. You bring what you know about your customers; we handle everything technical including the domain and hosting."),
+            ("We've never had a website. Where do we start?", "With a free 30-minute call. We'll tell you honestly what you need (usually the $1,500 Essential site: services, photos, hours, contact) and what you don't. You bring what you know about your customers; we handle everything technical including the domain and hosting."),
             ("Is a website worth it if most of our business is word of mouth?", "Yes, because word of mouth now ends with a search. When someone gets your name from a friend, they look you up before calling, and finding nothing (or a competitor) loses referrals you never knew you had. The site's job is to confirm the recommendation."),
-            ("How much does a website cost in Hollister?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ for e-commerce. No discovery phases, no surprise line items: the calculator on our web development page shows exactly what your scope costs."),
+            ("How much does a website cost in Hollister?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ for e-commerce. No discovery phases, no surprise line items: the calculator on our web development page shows exactly what your scope costs."),
         ],
     },
     "marina": {
@@ -225,9 +225,9 @@ CONTENT = {
         "card_b": ("Built to Grow", "Architecture that scales from launch site to product site without a rebuild: add pages, a blog, careers, or a store later without starting over."),
         "faq": [
             ("Do you build websites for businesses in Marina?", "Yes. We hand-code websites for Marina startups, clinics, and new storefronts. We're based on the Peninsula, so meeting in person is easy. Builds are designed to grow with you rather than be replaced at your next stage."),
-            ("We're a startup. Do we need a custom site or a template?", "Early on, what matters is credibility and speed, not size. Our $1,800–$3,200 builds get you a fast, professional site that holds up in front of customers and investors, on a foundation you can extend, which beats both a wrestled-with template and a premature five-figure build."),
+            ("We're a startup. Do we need a custom site or a template?", "Early on, what matters is credibility and speed, not size. Our $1,500–$3,200 builds get you a fast, professional site that holds up in front of customers and investors, on a foundation you can extend, which beats both a wrestled-with template and a premature five-figure build."),
             ("Marina is growing fast. How does that affect local search?", "It's a land grab. New residents are forming search habits now, and the businesses that rank early own those habits. A fast site with proper local SEO planted today compounds as the population grows, much cheaper than displacing an incumbent later."),
-            ("How much does a website cost in Marina?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page prices your exact scope in about a minute."),
+            ("How much does a website cost in Marina?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page prices your exact scope in about a minute."),
         ],
     },
     "pacific-grove": {
@@ -236,10 +236,10 @@ CONTENT = {
         "card_a": ("Direct Bookings for Inns", "Reservation flows on your own domain that convert lookers into direct bookings: keeping the guest relationship and the 15-20% a platform would take."),
         "card_b": ("Character That Converts", "Design that carries a PG inn or cafe's personality (honest photography, story, warmth) engineered to load instantly for the traveler deciding from a phone."),
         "faq": [
-            ("Do you build websites for businesses in Pacific Grove?", "Yes. We hand-code websites for PG inns, B&Bs, cafes, retreats, and small offices. We're based on the Peninsula, so meetings are easy and low-key. Builds start at $1,800, published upfront."),
+            ("Do you build websites for businesses in Pacific Grove?", "Yes. We hand-code websites for PG inns, B&Bs, cafes, retreats, and small offices. We're based on the Peninsula, so meetings are easy and low-key. Builds start at $1,500, published upfront."),
             ("Can our inn take direct bookings instead of paying platform commissions?", "Yes. Our booking add-on puts reservations on your own domain, so a guest who finds you directly books directly: you keep the relationship and the 15-20% a platform would take. The platforms can stay as one channel; they just shouldn't be the only one."),
-            ("Our business is tiny. Is a professional website overkill?", "No, it just needs to be sized right. A 3-5 page Essential site at $1,800 (story, rooms or menu, honest photos, booking or contact) is exactly the scale a PG inn or cafe needs. What matters is that it loads fast and books cleanly, not that it's big."),
-            ("How much does a website cost in Pacific Grove?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ for booking-heavy or e-commerce builds. The instant calculator on our web development page gives you an exact number."),
+            ("Our business is tiny. Is a professional website overkill?", "No, it just needs to be sized right. A 3-5 page Essential site at $1,500 (story, rooms or menu, honest photos, booking or contact) is exactly the scale a PG inn or cafe needs. What matters is that it loads fast and books cleanly, not that it's big."),
+            ("How much does a website cost in Pacific Grove?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ for booking-heavy or e-commerce builds. The instant calculator on our web development page gives you an exact number."),
         ],
     },
     "seaside": {
@@ -248,10 +248,10 @@ CONTENT = {
         "card_a": ("'Near Me' Lead Generation", "Local SEO wired end to end (site, schema, Google Business Profile) so a Peninsula customer searching for what you do finds you first and calls in one tap."),
         "card_b": ("Booking for Shops &amp; Studios", "Online scheduling for barbershops, gyms, studios, and repair services that fills the calendar while you work, without double-booking or phone tag."),
         "faq": [
-            ("Do you build websites for businesses in Seaside?", "Yes. We hand-code websites for Seaside shops, trades, restaurants, and services: practical, fast sites built to generate calls and bookings. We're local to the Peninsula, and pricing is published upfront starting at $1,800."),
+            ("Do you build websites for businesses in Seaside?", "Yes. We hand-code websites for Seaside shops, trades, restaurants, and services: practical, fast sites built to generate calls and bookings. We're local to the Peninsula, and pricing is published upfront starting at $1,500."),
             ("What actually gets my shop more calls from Google?", "Three things working together: a fast mobile site with a page for each service, correct schema and business data, and a properly configured Google Business Profile with your reviews. We set up all three: that combination is what wins 'near me' searches on the Peninsula."),
             ("Can customers book appointments on the site?", "Yes. Our booking add-on ($1,200) integrates scheduling for cuts, classes, estimates, or repairs directly into your site, so the calendar fills itself while you're working instead of trading voicemails."),
-            ("How much does a website cost in Seaside?", "Packages are published upfront: $1,800 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page prices your exact project in about a minute, no sales call required."),
+            ("How much does a website cost in Seaside?", "Packages are published upfront: $1,500 Essential, $3,200 Business Pro, $5,900+ e-commerce. The instant calculator on our web development page prices your exact project in about a minute, no sales call required."),
         ],
     },
 }
@@ -262,7 +262,7 @@ SHARED_CARDS = [
     ("Custom Design &amp; Build", "Hand-coded, mobile-first sites: no page builders, no bloated templates. Clean code that loads fast, ranks well, and is yours outright when it's done."),
     ("Local SEO &amp; Google Visibility", "On-page SEO, schema markup, Search Console, and page-speed tuning on every build: the technical work that decides who shows up when your city searches for what you do."),
     ("Hosting, Domain &amp; Email", "Domain, fast managed hosting with SSL, and business email on your own domain with SPF, DKIM, and DMARC configured: everything in accounts you own."),
-    ("Maintenance &amp; Security", "Updates, daily backups, security monitoring, and performance checks from $300/month, run by the same <a href=\"cybersecurity.html\">security team</a> that protects business networks, so your site never becomes the unpatched thing that gets you breached."),
+    ("Maintenance &amp; Security", "Updates, daily backups, security monitoring, and performance checks from $100/month, run by the same <a href=\"cybersecurity.html\">security team</a> that protects business networks, so your site never becomes the unpatched thing that gets you breached."),
 ]
 
 
@@ -331,10 +331,10 @@ def build_page(chrome, slug, city):
     meta_desc = WEB_DESIGN_META_DESC.get(slug) or (
         f"Custom web design and development for {name}, California small business: "
         "hand-coded mobile-first websites, local SEO, e-commerce and booking systems, "
-        "hosting and maintenance. Published pricing from $1,800. Free consultation."
+        "hosting and maintenance. Published pricing from $1,500. Free consultation."
     )
     og_title = f"Web Design &amp; Development in {name}, CA | Ghosxt"
-    og_desc = f"Hand-coded websites for {name} small business: fast, mobile-first, built to rank. Published pricing from $1,800."
+    og_desc = f"Hand-coded websites for {name} small business: fast, mobile-first, built to rank. Published pricing from $1,500."
     schema_desc = (
         f"Custom web design and development for {name}, California small business: "
         "hand-coded mobile-first websites, local SEO, e-commerce and booking systems, "
@@ -369,7 +369,7 @@ def build_page(chrome, slug, city):
               (831) 204-0501
             </a>
           </div>
-          <p class="pricing-trust-callout"><a href="/website-development">Websites from $1,800, published upfront: price your exact project with the instant calculator.</a></p>
+          <p class="pricing-trust-callout"><a href="/website-development">Websites from $1,500, published upfront: price your exact project with the instant calculator.</a></p>
         </div>
       </section>
 
