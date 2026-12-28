@@ -60,6 +60,7 @@ Key facts:
 - [Pricing](https://ghosxt.com/pricing): transparent, published managed IT service plans.
 - [What managed IT costs in Monterey County](https://ghosxt.com/managed-it-cost-monterey-county): published prices ($125 to $250 per user per month, or $600 flat for 1 to 4 users), how MSPs price, and three worked examples with the arithmetic shown.
 - [Find the 10 IT risks (game)](https://ghosxt.com/find-the-risks): a free two-minute game: a drawing of a small office with ten everyday IT risks in it, plus a written list of all ten with why each one matters and how to fix it.
+- [Tech graveyard: Microsoft end of support dates](https://ghosxt.com/tech-graveyard): the end of support dates for Windows, Office, Exchange, Windows Server and SQL Server versions, with how to check what an office runs and what to do about an old one.
 
 ## Industries served
 - [Agriculture & Agribusiness IT](https://ghosxt.com/agriculture-it-services): Salinas Valley growers, food processing, and ag-tech.

@@ -1060,6 +1060,48 @@ Q: Can someone check our real office for these?
 A: Start with a free assessment: 30 minutes, no sales script, no obligation. We look at your current state and give you a written list of what to fix, in order, with the why on each one.
 ## How many of the ten are in your office?
 
+## https://ghosxt.com/tech-graveyard
+
+Title: Microsoft End of Support Dates: Tech Graveyard | Ghosxt
+Meta description: Windows 10, Office 2016 and Exchange 2019 are past the end of support. Windows Server 2016's last day is January 12, 2027. See the dates and what to do.
+
+# Old software doesn't stop on the day it dies. Is yours still running?
+This page is for small offices in Monterey County and surrounding areas. It lists the dates when Microsoft's support ends for versions of Windows, Office, Exchange, Windows Server and SQL Server. After its date a product keeps working, but Microsoft stops its regular security fixes. Find yours, and see what to do about it.
+## The tech graveyard
+Press a stone to see what it was and what to do if you still have one. A plot without a stone has its date set, and the stone goes up on that day.
+The stones only open with JavaScript. The dates and the advice are written out below without it.
+## The same dates, without the graves
+Microsoft's end of support dates, oldest first. The date shown is the last day of support, Pacific time. Some products get extended updates for a while after it, if the computer is enrolled. Those run out too.
+## Is yours still running?
+Old software keeps opening after its date, so you have to look. These checks are quick, and you type nothing into this page.
+- Windows on a PC: press the Windows key, type winver, press Enter. The window shows the Windows edition and version.
+- Office: in Word or Excel, choose File, then Account, then About.
+- Servers and mail: ask whoever looks after your server. Ask which version it runs, when support ends, and what the plan is.
+If the window says Windows 11, look at the version too, because each version has its own date. Home and Pro version 24H2 stopped getting updates on October 13, 2026. For version 25H2 the date is October 12, 2027. The fix is to move to a current version, not to replace the PC.
+## What to do if you find one
+You don't have to fix it today. You do need to know it is there, and to put a date on the plan.
+### An old version of Windows on a PC
+### An old version of Office
+Move to Microsoft 365, or to a version of Office that Microsoft still supports. Your documents can come with you. If you rely on add-ins or macros, try them on one computer before you move everyone.
+### An old mail server
+### An old version of Windows Server
+### An old version of SQL Server
+Tech graveyard: at a glance
+## Questions about end of support
+Q: What happens when Windows Server 2016 support ends?
+A: The last day of support is January 12, 2027, Pacific time. After that, Microsoft stops its regular security fixes for Windows Server 2016. The server keeps running and nothing on it switches off, so the date is easy to miss. Flaws found later stay open unless the server is enrolled in extended updates, and those have a last day of their own. Plan the move while the old server still works: it is easier to copy from a healthy one.
+Q: Is it safe to keep using Windows 10?
+A: Not as a long-term plan. Support for Windows 10 ended on October 14, 2025. A PC that is not enrolled in extended updates no longer gets the regular security fixes, so new flaws found in Windows 10 stay open on it. Extended updates have a last day of their own. Move the PC to a current version of Windows 11 if it can run it, and replace it if it can't.
+Q: Will our software stop working the day support ends?
+A: No. Nothing switches off on the date. It opens, prints and saves the way it did the day before, which is why the date is easy to miss. What stops is the security fixes.
+Q: How do I find out which version of Windows or Office we have?
+A: For Windows, press the Windows key, type winver and press Enter. For Office, open Word or Excel and choose File, then Account, then About. For a server or a mail server, ask whoever looks after it.
+Q: Can we keep one old computer for a program that needs it?
+A: Sometimes you have to for a while. Take it off the internet, keep it away from email and client records, back up what the program holds, and ask the program's maker what it runs on now. That lowers the risk. It does not remove it, so give the computer an end date of your own.
+Q: Can someone check our office for software that is past its date?
+A: Start with a free assessment: 30 minutes, no sales script, no obligation. We look at your current state and give you a written list of what to fix, in order, with the why on each one.
+## Not sure what is still running in your office?
+
 ## https://ghosxt.com/agriculture-it-services
 
 Title: Agriculture IT Services in the Salinas Valley | Ghosxt
