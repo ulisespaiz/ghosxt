@@ -8,7 +8,7 @@
 
   /* ── CONSTANTS ───────────────────────────────────────────── */
   const PROJECT_PRICES = {
-    essential: 1800,
+    essential: 1500,
     business: 3200,
     ecommerce: 5900
   };
@@ -40,7 +40,7 @@
     customDesign: 1500
   };
 
-  const MAINTENANCE_PRICE = 300;
+  const MAINTENANCE_PRICE = 100;
 
   /* ── HELPER FUNCTIONS ────────────────────────────────────── */
   function fmtDollar(n) {
@@ -126,7 +126,7 @@
     if (monthlyRow && monthlyCostEl) {
       if (maintenanceActive) {
         monthlyRow.style.display = 'flex';
-        monthlyCostEl.textContent = fmtDollar(MAINTENANCE_PRICE);
+        monthlyCostEl.textContent = 'From ' + fmtDollar(MAINTENANCE_PRICE) + '/mo';
       } else {
         monthlyRow.style.display = 'none';
       }

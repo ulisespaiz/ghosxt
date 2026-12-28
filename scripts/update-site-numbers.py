@@ -68,7 +68,7 @@ Notes
   * This script deliberately does not touch prose that mentions dollar
     figures with no tier name nearby (market-rate ranges like "$25 to $45
     per user per month" for MDR, Microsoft 365 license prices like "$22
-    per user per month", or web-design project prices like "$1,800
+    per user per month", or web-design project prices like "$1,500
     Essential"): those are outside the scope of "dollar figures adjacent
     to tier names" and are correctly never treated as anchors in the
     first place.

@@ -547,7 +547,7 @@ A: Ulises Paiz, the owner, directly. There is no tier-1 queue and no offshore ca
 ## https://ghosxt.com/website-development
 
 Title: Custom Website Development for Small Business | Ghosxt
-Meta description: Custom websites for small businesses in California, Texas, Florida and beyond. WordPress, e-commerce, and bespoke builds starting at $1,800.
+Meta description: Custom websites for small businesses in California, Texas, Florida and beyond. WordPress, e-commerce, and bespoke builds starting at $1,500.
 
 # Custom Websites for US Small Businesses.
 Hand-coded, mobile-first websites built for performance, SEO, and real business results, serving clients in California, Texas, Florida, and across the United States. No templates. No page builders. Clean, fast, and secure code.
@@ -567,13 +567,13 @@ Hand-coded, mobile-first websites built for performance, SEO, and real business 
 ## Local web design across the Central Coast
 ## Frequently Asked Questions
 Q: How much does a custom website cost in California?
-A: Our custom website packages start at $1,800 for a 3-5 page Essential site, $3,200 for the Business Pro package (8-12 pages with advanced SEO), and $5,900+ for full e-commerce or portal builds. Add-ons like SEO optimization, booking systems, and multilingual support are priced transparently. Use our instant calculator above to get your exact estimate. No sales call required.
+A: Our custom website packages start at $1,500 for a 3-5 page Essential site, $3,200 for the Business Pro package (8-12 pages with advanced SEO), and $5,900+ for full e-commerce or portal builds. Add-ons like SEO optimization, booking systems, and multilingual support are priced transparently. Use our instant calculator above to get your exact estimate. No sales call required.
 Q: Do you build WordPress websites for small businesses?
 A: Yes, the majority of our projects are custom WordPress websites built without page builders. Every theme is hand-coded for speed, security, and SEO. We serve small businesses across California, Texas, Florida, Nevada, and the rest of the United States.
 Q: How long does it take to build a website?
 A: Most Essential and Business Pro websites are completed in 3-6 weeks. E-commerce or custom portal builds typically take 6-10 weeks depending on scope. We'll give you a firm timeline during your free consultation call before any work begins.
 Q: Do you offer website maintenance after launch?
-A: Yes. Our Monthly Maintenance & Backups add-on is $300/month and covers plugin updates, security monitoring, performance checks, and daily backups, so your site stays fast, secure, and up to date without you having to think about it.
+A: Yes. Our Monthly Maintenance & Backups add-on is $100/month for sites we hand-code and $150/month for WordPress sites. It covers updates, security monitoring, performance checks, daily backups, and up to 30 minutes of edits a month, so your site stays fast, secure, and up to date without you having to think about it.
 Q: Can you build websites for businesses outside of California?
 A: Absolutely. We work with clients across the entire United States, including Texas, Florida, Nevada, Arizona, Oregon, Washington, and beyond. All projects are managed remotely with video calls, shared project boards, and regular progress updates. Distance is never an issue.
 Q: What is included in the SEO Optimization Package?
